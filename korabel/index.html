@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Корабел.ру — Судостроение. Судоходство. Судоремонт</title>
+<meta name="description" content="Концепт редизайна главной страницы портала Корабел.ру: новости, аналитика, флот, работа и торговая площадка судостроительной отрасли.">
+<meta name="theme-color" content="#081c2c">
+<meta property="og:title" content="Корабел.ру — портал судостроительной отрасли">
+<meta property="og:description" content="Новости, интервью, флот и деловые сервисы морской отрасли.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!--
+  KORABEL.RU — концепт редизайна главной страницы, декабрь 2026.
+
+  НОВАЯ СТРУКТУРА (блочная, без жёстких трёх колонок):
+  1. Шапка: утилитарная строка, логотип, поиск с выбором раздела, меню, подписка.
+  2. «Главное»: один лид + два второстепенных материала + бегущая строка «Важное».
+  3. Быстрый доступ: чипы ключевых разделов портала.
+  4. «Лента новостей»: единый поток с фильтрами по темам + компактный сайдбар (видео, порты, реклама).
+  5. «Статьи и интервью»: авторская аналитика — главная ценность портала.
+  6. «Сообщество»: блоги экспертов + «Летопись судостроения».
+  7. «Бизнес»: торговая площадка, репутация, презентации.
+  8. «Флот»: витрина судов с фильтром по типу.
+  9. «Карьера»: вакансии по направлениям + крюинг.
+  10. «Журнал и события»: печатный номер и календарь выставок.
+  11. Подвал: навигация, подписка, правовая информация.
+
+  ПРИНЦИПЫ:
+  • Содержимое сгруппировано по смыслу, а не разложено по трём колонкам.
+  • Внутри блока допускаются 2 колонки (контент + сайдбар), но не 3.
+  • Рекламные места сохранены: под «Главным», в сайдбаре ленты и в подвале.
+  • На мобильных всё складывается в один поток; таблицы превращаются в карточки.
+  • Весь текст и изображения взяты с действующего korabel.ru.
+-->
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__left">
+      <span class="topbar__tagline">Судостроение · Судоходство · Судоремонт</span>
+      <span class="topbar__date">Пятница, 4 декабря 2026</span>
+    </div>
+    <div class="topbar__right">
+      <span class="topbar__age">16+</span>
+      <nav class="socials" aria-label="Социальные сети">
+        <a class="soc" href="https://t.me/korabel_news" target="_blank" rel="noopener" aria-label="Telegram">TG</a>
+        <a class="soc" href="https://vk.com/korabel_ru" target="_blank" rel="noopener" aria-label="ВКонтакте">VK</a>
+        <a class="soc" href="https://dzen.ru/korabel" target="_blank" rel="noopener" aria-label="Дзен">ДЗ</a>
+        <a class="soc" href="https://www.youtube.com/channel/UCVZ-bo3yAWldVMBhOGPsAng" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+        <a class="soc" href="https://rutube.ru/channel/14777867/" target="_blank" rel="noopener" aria-label="Rutube">RT</a>
+      </nav>
+      <a class="topbar__login" href="https://www.korabel.ru/users/registr.html">Войти</a>
+      <a class="topbar__reg" href="https://www.korabel.ru/users/regw.html">Регистрация</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <div class="masthead">
+      <a class="brand" href="index.html" aria-label="Корабел.ру — на главную">
+        <img class="brand__logo" src="assets/logo-dark.png" alt="Корабел.ру" width="209" height="25">
+        <span class="brand__tagline">Портал судостроительной отрасли России</span>
+      </a>
+
+      <form class="search" action="https://www.korabel.ru/search.html" method="get" role="search">
+        <input type="hidden" name="action" value="search">
+        <input type="hidden" name="ok" value="1">
+        <label class="search__select">
+          <span class="visually-hidden">Где искать</span>
+          <select name="section" aria-label="Раздел поиска">
+            <option>Везде</option>
+            <option>Новости</option>
+            <option>Компании</option>
+            <option>Оборудование</option>
+            <option>Флот</option>
+            <option>Сделки</option>
+          </select>
+        </label>
+        <label class="search__field">
+          <span class="visually-hidden">Поисковый запрос</span>
+          <input type="search" name="q" placeholder="Поиск по всем разделам сайта" autocomplete="off">
+        </label>
+        <button class="search__btn" type="submit" aria-label="Найти">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        </button>
+      </form>
+
+      <div class="masthead__actions">
+        <a class="btn btn--primary btn--sm" href="#subscribe">Подписаться</a>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-wrap">
+    <div class="container nav-wrap__inner">
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <button class="nav__close" id="navClose" type="button" aria-label="Закрыть меню">×</button>
+        <a class="nav__link" href="https://www.korabel.ru/news.html">Новости</a>
+        <a class="nav__link" href="https://www.korabel.ru/shipbuilding.html">Судостроение</a>
+        <a class="nav__link" href="https://www.korabel.ru/catalogue/catalog/0/58.html">Судоходство</a>
+        <a class="nav__link" href="https://www.korabel.ru/catalogue.html">Компании</a>
+        <a class="nav__link" href="https://www.korabel.ru/fleet.html">Флот</a>
+        <a class="nav__link" href="https://www.korabel.ru/trade.html">Торговая площадка</a>
+        <a class="nav__link" href="https://www.korabel.ru/jobs.html">Работа</a>
+        <a class="nav__link" href="https://www.korabel.ru/crewing.html">Крюинг</a>
+        <a class="nav__link" href="https://www.korabel.ru/journal.html">Журнал</a>
+        <div class="nav__more">
+          <button class="nav__link nav__more-btn" type="button" aria-expanded="false" aria-haspopup="true">
+            Ещё
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="nav__dropdown" role="menu">
+            <a href="https://www.korabel.ru/pulse.html">Пульс отрасли</a>
+            <a href="https://www.korabel.ru/reputation.html">Репутация</a>
+            <a href="https://www.korabel.ru/exhib.html">Выставки и семинары</a>
+            <a href="https://www.korabel.ru/conference.html">Конференции</a>
+            <a href="https://www.korabel.ru/persones.html">Личности</a>
+            <a href="https://www.korabel.ru/dictionary.html">Словарь</a>
+            <a href="https://www.korabel.ru/forum.html">Форум</a>
+            <a href="https://www.korabel.ru/rating.html">Отзывы</a>
+            <a href="https://www.korabel.ru/map.html">Все службы</a>
+          </div>
+        </div>
+        <a class="nav__link nav__link--accent" href="https://www.korabel.ru/reklama.html">Реклама</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. ГЛАВНОЕ -->
+  <section class="section section--hero" aria-labelledby="heroTitle">
+    <div class="container">
+      <div class="section-head section-head--tight">
+        <div class="section-head__left">
+          <span class="kicker"><span class="kicker__dot"></span>Главное</span>
+          <h1 class="section-head__title" id="heroTitle">Повестка дня</h1>
+        </div>
+        <div class="section-head__right">
+          <span class="updated"><span class="live-dot"></span>Обновлено 12:40</span>
+        </div>
+      </div>
+
+      <div class="hero">
+        <article class="lead">
+          <img class="lead__img" src="assets/leningrad.webp" alt="Атомный ледокол «Ленинград» проекта 22220" fetchpriority="high">
+          <div class="lead__body">
+            <div class="meta meta--light">
+              <a class="tag tag--teal" href="https://www.korabel.ru/fleet.html">Флот</a>
+              <span>Судостроение</span>
+              <span class="meta__sep">·</span>
+              <time datetime="2026-12-04">4 декабря 2026</time>
+            </div>
+            <h2 class="lead__title">
+              <a href="https://www.korabel.ru/news/comments/atomohod_leningrad_proekta_22220_spustyat_na_vodu_4_dekabrya.html">
+                Атомоход «Ленинград» проекта 22220 спустят на воду 5 декабря
+              </a>
+            </h2>
+            <p class="lead__excerpt">Спуск на воду серийного универсального атомного ледокола проекта 22220 «Ленинград» на «Балтийском заводе» ОСК в Санкт-Петербурге запланирован на ближайшую пятницу.</p>
+            <div class="lead__foot">
+              <a class="btn btn--light" href="https://www.korabel.ru/news/comments/atomohod_leningrad_proekta_22220_spustyat_na_vodu_4_dekabrya.html">Читать материал <span class="arrow">→</span></a>
+              <span class="lead__read">2 мин чтения</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="hero-side">
+          <article class="side-card">
+            <img src="assets/osk-center.webp" alt="Инжиниринговый центр гражданского судостроения ОСК" loading="lazy">
+            <div class="side-card__body">
+              <div class="meta meta--light">
+                <a class="tag tag--teal" href="https://www.korabel.ru/shipbuilding.html">Судостроение</a>
+                <time datetime="2026-12-04">11:17</time>
+              </div>
+              <h3><a href="https://www.korabel.ru/news/comments/osk_sozdala_inzhiniringovyy_centr_grazhdanskogo_sudostroeniya.html">ОСК создала Инжиниринговый центр гражданского судостроения</a></h3>
+            </div>
+          </article>
+
+          <article class="side-card">
+            <img src="assets/moskva.webp" alt="Электросудно проекта «Москва 1.0»" loading="lazy">
+            <div class="side-card__body">
+              <div class="meta meta--light">
+                <a class="tag tag--teal" href="https://www.korabel.ru/shipbuilding.html">Судостроение</a>
+                <time datetime="2026-12-04">10:29</time>
+              </div>
+              <h3><a href="https://www.korabel.ru/news/comments/esche_chetyre_elektrosudna_proekta_moskva_1_0_spustyat_na_vodu_do_konca_goda.html">Еще четыре электросудна проекта «Москва 1.0» спустят на воду до конца года</a></h3>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="ticker" aria-label="Важное">
+        <div class="ticker__label"><span class="ticker__pulse"></span>Важное</div>
+        <div class="ticker__viewport">
+          <div class="ticker__track">
+            <div class="ticker__items">
+              <a href="https://www.korabel.ru/news/comments/osk_sozdala_inzhiniringovyy_centr_grazhdanskogo_sudostroeniya.html">ОСК создала Инжиниринговый центр гражданского судостроения</a>
+              <span class="ticker__sep"></span>
+              <a href="https://www.korabel.ru/news/comments/esche_chetyre_elektrosudna_proekta_moskva_1_0_spustyat_na_vodu_do_konca_goda.html">Еще четыре электросудна проекта «Москва 1.0» спустят на воду до конца года</a>
+              <span class="ticker__sep"></span>
+              <a href="https://www.korabel.ru/news/comments/utverzhden_osobyy_poryadok_registracii_morskih_sudov_pod_rossiyskim_flagom.html">Утвержден особый порядок регистрации морских судов под российским флагом</a>
+              <span class="ticker__sep"></span>
+              <a href="https://www.korabel.ru/news/comments/glava_rosatoma_ocenil_potrebnost_sevmorputi_v_ledokolah.html">Глава «Росатома» оценил потребность Севморпути в ледоколах</a>
+              <span class="ticker__sep"></span>
+              <a href="https://www.korabel.ru/news/comments/dlya_morspassluzhby_do_2035_goda_postroyat_esche_30_sudov.html">Для Морспасслужбы до 2035 года построят еще 30 судов</a>
+            </div>
+            <div class="ticker__items" aria-hidden="true">
+              <a href="https://www.korabel.ru/news/comments/osk_sozdala_inzhiniringovyy_centr_grazhdanskogo_sudostroeniya.html">ОСК создала Инжиниринговый центр гражданского судостроения</a>
+              <span class="ticker__sep"></span>
+              <a href="https://www.korabel.ru/news/comments/esche_chetyre_elektrosudna_proekta_moskva_1_0_spustyat_na_vodu_do_konca_goda.html">Еще четыре электросудна проекта «Москва 1.0» спустят на воду до конца года</a>
+              <span class="ticker__sep"></span>
+              <a href="https://www.korabel.ru/news/comments/utverzhden_osobyy_poryadok_registracii_morskih_sudov_pod_rossiyskim_flagom.html">Утвержден особый порядок регистрации морских судов под российским флагом</a>
+              <span class="ticker__sep"></span>
+              <a href="https://www.korabel.ru/news/comments/glava_rosatoma_ocenil_potrebnost_sevmorputi_v_ledokolah.html">Глава «Росатома» оценил потребность Севморпути в ледоколах</a>
+              <span class="ticker__sep"></span>
+              <a href="https://www.korabel.ru/news/comments/dlya_morspassluzhby_do_2035_goda_postroyat_esche_30_sudov.html">Для Морспасслужбы до 2035 года построят еще 30 судов</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. БЫСТРЫЙ ДОСТУП -->
+  <section class="quickbar" aria-label="Быстрый доступ к разделам">
+    <div class="container">
+      <div class="quickbar__grid">
+        <a class="quick" href="https://www.korabel.ru/shipbuilding.html"><span class="quick__label">Судостроение</span><span class="quick__hint">Верфи и проекты</span><span class="arrow">→</span></a>
+        <a class="quick" href="https://www.korabel.ru/catalogue/catalog/0/58.html"><span class="quick__label">Судоходство</span><span class="quick__hint">Компании и фрахт</span><span class="arrow">→</span></a>
+        <a class="quick" href="https://www.korabel.ru/news/list/news_port.html"><span class="quick__label">Порты</span><span class="quick__hint">Грузооборот и логистика</span><span class="arrow">→</span></a>
+        <a class="quick" href="https://www.korabel.ru/fleet.html"><span class="quick__label">Флот</span><span class="quick__hint">43 957 судов в базе</span><span class="arrow">→</span></a>
+        <a class="quick" href="https://www.korabel.ru/trade.html"><span class="quick__label">Торговая площадка</span><span class="quick__hint">Заявки и предложения</span><span class="arrow">→</span></a>
+        <a class="quick" href="https://www.korabel.ru/jobs.html"><span class="quick__label">Работа</span><span class="quick__hint">Вакансии отрасли</span><span class="arrow">→</span></a>
+        <a class="quick" href="https://www.korabel.ru/crewing.html"><span class="quick__label">Крюинг</span><span class="quick__hint">Экипажи и резюме</span><span class="arrow">→</span></a>
+        <a class="quick" href="https://www.korabel.ru/journal.html"><span class="quick__label">Журнал</span><span class="quick__hint">Свежий номер</span><span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕКЛАМНОЕ МЕСТО 1 -->
+  <div class="ad-slot ad-slot--leader">
+    <div class="container">
+      <a class="ad ad--house" href="https://www.korabel.ru/journal.html">
+        <span class="ad__label">Реклама · 16+</span>
+        <img class="ad__cover" src="assets/journal.jpg" alt="Журнал Корабел.ру, номер 5 (79) 2026" loading="lazy">
+        <span class="ad__text">
+          <span class="ad__eyebrow">Новый номер «Корабел.ру»</span>
+          <strong>ВОД и МОД — что нового на рынке судового двигателестроения</strong>
+        </span>
+        <span class="btn btn--dark btn--sm">Смотреть номер <span class="arrow">→</span></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 3. ЛЕНТА НОВОСТЕЙ -->
+  <section class="section section--news" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="kicker"><span class="kicker__dot"></span>Лента</span>
+          <h2 class="section-head__title" id="newsTitle">Новости</h2>
+        </div>
+        <div class="section-head__right">
+          <a class="link-arrow" href="https://www.korabel.ru/news.html">Все новости <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="news-layout">
+        <div class="news-main">
+          <div class="tabs" data-tabs="news">
+            <button class="tab is-active" type="button" data-filter="all">Все</button>
+            <button class="tab" type="button" data-filter="sudostroenie">Судостроение</button>
+            <button class="tab" type="button" data-filter="sudohodstvo">Судоходство</button>
+            <button class="tab" type="button" data-filter="porty">Порты</button>
+            <button class="tab" type="button" data-filter="kitay">Китай</button>
+          </div>
+
+          <div class="news-list" id="newsList">
+            <article class="news-item" data-cat="sudostroenie">
+              <a class="news-item__thumb" href="https://www.korabel.ru/news/comments/produkciyu_zavoda_ecomast_predstavyat_na_vystavke_neva_2027.html">
+                <img src="assets/news-ecomast.webp" alt="Продукция завода Ecomast на выставке НЕВА 2027" loading="lazy">
+              </a>
+              <div class="news-item__body">
+                <div class="news-item__meta">
+                  <time class="news-item__time" datetime="2026-12-04T10:57">10:57</time>
+                  <span class="news-item__date">4 дек</span>
+                  <a class="tag tag--ghost" href="https://www.korabel.ru/exhib.html">Выставки</a>
+                </div>
+                <h3 class="news-item__title"><a href="https://www.korabel.ru/news/comments/produkciyu_zavoda_ecomast_predstavyat_na_vystavke_neva_2027.html">Продукцию завода Ecomast представят на выставке «НЕВА 2027»</a></h3>
+                <p class="news-item__excerpt">Российский производитель морских ледостойких красок и антикоррозионных покрытий покажет новые решения для флота.</p>
+              </div>
+            </article>
+
+            <article class="news-item" data-cat="sudohodstvo">
+              <a class="news-item__thumb" href="https://www.korabel.ru/news/comments/kareliya_pribavlyaet_v_cene_i_srokah_obzor_pressy_za_4_12_2026.html">
+                <img src="assets/news-press.webp" alt="Обзор прессы Корабел.ру" loading="lazy">
+              </a>
+              <div class="news-item__body">
+                <div class="news-item__meta">
+                  <time class="news-item__time" datetime="2026-12-04T10:46">10:46</time>
+                  <span class="news-item__date">4 дек</span>
+                  <a class="tag tag--ghost" href="https://www.korabel.ru/catalogue/catalog/0/58.html">Судоходство</a>
+                </div>
+                <h3 class="news-item__title"><a href="https://www.korabel.ru/news/comments/kareliya_pribavlyaet_v_cene_i_srokah_obzor_pressy_za_4_12_2026.html">«Карелия» прибавляет в цене и сроках: обзор прессы за 4.12.2026</a></h3>
+                <p class="news-item__excerpt">Строительство трех круизных лайнеров проекта 00840 может подорожать на 15%, десять сухогрузов RSD59 перешли заказчику, на Севморпути завершается рекордный сезон перевозок СПГ.</p>
+              </div>
+            </article>
+
+            <article class="news-item" data-cat="sudostroenie">
+              <a class="news-item__thumb" href="https://www.korabel.ru/news/comments/minenergo_predlozhilo_avansirovat_stroitelstvo_pyati_plavuchih_atomnyh_energoblokov.html">
+                <img src="assets/news-minenergo.webp" alt="Плавучие атомные энергоблоки" loading="lazy">
+              </a>
+              <div class="news-item__body">
+                <div class="news-item__meta">
+                  <time class="news-item__time" datetime="2026-12-04T10:14">10:14</time>
+                  <span class="news-item__date">4 дек</span>
+                  <a class="tag tag--ghost" href="https://www.korabel.ru/shipbuilding.html">Судостроение</a>
+                </div>
+                <h3 class="news-item__title"><a href="https://www.korabel.ru/news/comments/minenergo_predlozhilo_avansirovat_stroitelstvo_pyati_plavuchih_atomnyh_energoblokov.html">Минэнерго предложило авансировать строительство пяти плавучих атомных энергоблоков</a></h3>
+              </div>
+            </article>
+
+            <article class="news-item" data-cat="sudohodstvo">
+              <a class="news-item__thumb" href="https://www.korabel.ru/news/comments/fesco_budet_razvivat_morskie_gruzoperevozki_mezhdu_rossiey_i_kitayskim_shantou.html">
+                <img src="assets/news-fesco.webp" alt="FESCO" loading="lazy">
+              </a>
+              <div class="news-item__body">
+                <div class="news-item__meta">
+                  <time class="news-item__time" datetime="2026-12-04T09:58">09:58</time>
+                  <span class="news-item__date">4 дек</span>
+                  <a class="tag tag--ghost" href="https://www.korabel.ru/catalogue/catalog/0/58.html">Судоходство</a>
+                </div>
+                <h3 class="news-item__title"><a href="https://www.korabel.ru/news/comments/fesco_budet_razvivat_morskie_gruzoperevozki_mezhdu_rossiey_i_kitayskim_shantou.html">FESCO будет развивать морские грузоперевозки между Россией и китайским Шаньтоу</a></h3>
+              </div>
+            </article>
+
+            <article class="news-item" data-cat="sudostroenie">
+              <a class="news-item__thumb" href="https://www.korabel.ru/news/comments/vostochniki_-_na_pervoy_doske_pocheta_primorskogo_kraya.html">
+                <img src="assets/news-vostochniki.webp" alt="«Восточники» на Доске почета Приморского края" loading="lazy">
+              </a>
+              <div class="news-item__body">
+                <div class="news-item__meta">
+                  <time class="news-item__time" datetime="2026-12-04T09:28">09:28</time>
+                  <span class="news-item__date">4 дек</span>
+                  <a class="tag tag--ghost" href="https://www.korabel.ru/shipbuilding.html">Компании</a>
+                </div>
+                <h3 class="news-item__title"><a href="https://www.korabel.ru/news/comments/vostochniki_-_na_pervoy_doske_pocheta_primorskogo_kraya.html">«Восточники» — на первой Доске почета Приморского края</a></h3>
+                <p class="news-item__excerpt">Сотрудники «Восточного Порта» отмечены за вклад в развитие региона и социальные проекты предприятия.</p>
+              </div>
+            </article>
+
+            <article class="news-item" data-cat="porty">
+              <a class="news-item__thumb" href="https://www.korabel.ru/news/comments/novyy_zakon_uskorit_rekonstrukciyu_korsakovskogo_porta.html">
+                <img src="assets/port-korsakov.webp" alt="Корсаковский порт" loading="lazy">
+              </a>
+              <div class="news-item__body">
+                <div class="news-item__meta">
+                  <time class="news-item__time" datetime="2026-12-02T13:23">13:23</time>
+                  <span class="news-item__date">2 дек</span>
+                  <a class="tag tag--ghost" href="https://www.korabel.ru/news/list/news_port.html">Порты</a>
+                </div>
+                <h3 class="news-item__title"><a href="https://www.korabel.ru/news/comments/novyy_zakon_uskorit_rekonstrukciyu_korsakovskogo_porta.html">Новый закон ускорит реконструкцию Корсаковского порта</a></h3>
+                <p class="news-item__excerpt">Изменения в законодательстве позволят быстрее пройти согласования и начать модернизацию портовой инфраструктуры.</p>
+              </div>
+            </article>
+
+            <article class="news-item" data-cat="kitay">
+              <a class="news-item__thumb" href="https://www.korabel.ru/news/comments/v_kitae_postroili_krupneyshiy_v_mire_elektricheskiy_balker.html">
+                <img src="assets/china-bulker.jpg" alt="Крупнейший в мире электрический балкер" loading="lazy">
+              </a>
+              <div class="news-item__body">
+                <div class="news-item__meta">
+                  <time class="news-item__time" datetime="2026-12-04T12:00">12:00</time>
+                  <span class="news-item__date">4 дек</span>
+                  <a class="tag tag--ghost" href="https://www.korabel.ru/news/list/news_kitay.html">Китай</a>
+                </div>
+                <h3 class="news-item__title"><a href="https://www.korabel.ru/news/comments/v_kitae_postroili_krupneyshiy_v_mire_elektricheskiy_balker.html">В Китае построили крупнейший в мире электрический балкер</a></h3>
+                <p class="news-item__excerpt">Норвежская Berge Rederi получила судно BRF Froan дедвейтом 13,25 тыс. тонн — крупнейший в мире сухогруз с аккумуляторной силовой установкой.</p>
+              </div>
+            </article>
+
+            <article class="news-item" data-cat="sudostroenie">
+              <a class="news-item__thumb" href="https://www.korabel.ru/news/comments/stroitelstvo_treh_kruiznyh_sudov_proekta_00840_kareliya_mozhet_podorozhat_na_2_25_mlrd_rubley_-_smi.html">
+                <img src="assets/news-karelia.webp" alt="Круизные суда проекта «Карелия»" loading="lazy">
+              </a>
+              <div class="news-item__body">
+                <div class="news-item__meta">
+                  <time class="news-item__time" datetime="2026-12-04T09:17">09:17</time>
+                  <span class="news-item__date">4 дек</span>
+                  <a class="tag tag--ghost" href="https://www.korabel.ru/shipbuilding.html">Судостроение</a>
+                </div>
+                <h3 class="news-item__title"><a href="https://www.korabel.ru/news/comments/stroitelstvo_treh_kruiznyh_sudov_proekta_00840_kareliya_mozhet_podorozhat_na_2_25_mlrd_rubley_-_smi.html">Строительство трех круизных судов проекта 00840 «Карелия» может подорожать на 2,25 млрд рублей</a></h3>
+              </div>
+            </article>
+
+            <article class="news-item" data-cat="sudostroenie">
+              <a class="news-item__thumb news-item__thumb--fallback" href="https://www.korabel.ru/news/comments/osk_peredala_zakazchiku_dva_novyh_suhogruza_proekta_rsd59.html">
+                <span>RSD59</span>
+              </a>
+              <div class="news-item__body">
+                <div class="news-item__meta">
+                  <time class="news-item__time" datetime="2026-12-03T19:20">19:20</time>
+                  <span class="news-item__date">3 дек</span>
+                  <a class="tag tag--ghost" href="https://www.korabel.ru/shipbuilding.html">Судостроение</a>
+                </div>
+                <h3 class="news-item__title"><a href="https://www.korabel.ru/news/comments/osk_peredala_zakazchiku_dva_novyh_suhogruza_proekta_rsd59.html">ОСК передала заказчику два новых сухогруза проекта RSD59</a></h3>
+              </div>
+            </article>
+
+            <article class="news-item" data-cat="porty">
+              <a class="news-item__thumb news-item__thumb--fallback" href="https://www.korabel.ru/news/comments/vladmorrybport_planiruet_v_2027_godu_uvelichit_gruzooborot_minimum_na_10.html">
+                <span>ВМРП</span>
+              </a>
+              <div class="news-item__body">
+                <div class="news-item__meta">
+                  <time class="news-item__time" datetime="2026-12-02T09:16">09:16</time>
+                  <span class="news-item__date">2 дек</span>
+                  <a class="tag tag--ghost" href="https://www.korabel.ru/news/list/news_port.html">Порты</a>
+                </div>
+                <h3 class="news-item__title"><a href="https://www.korabel.ru/news/comments/vladmorrybport_planiruet_v_2027_godu_uvelichit_gruzooborot_minimum_na_10.html">Владморрыбпорт планирует в 2027 году увеличить грузооборот минимум на 10%</a></h3>
+                <p class="news-item__excerpt">Порт продолжает наращивать перевалку рыбной продукции и развивать холодильную инфраструктуру.</p>
+              </div>
+            </article>
+          </div>
+
+          <a class="load-more" href="https://www.korabel.ru/news.html">Загрузить ещё <span class="arrow">↓</span></a>
+        </div>
+
+        <aside class="news-rail" aria-label="Видео, порты и реклама">
+          <section class="rail-card rail-card--video">
+            <div class="rail-card__head">
+              <h3 class="rail-card__title">Видео</h3>
+              <a class="rail-card__more" href="https://www.korabel.ru/news/list/video.html">Все видео</a>
+            </div>
+            <a class="video-lead" href="https://www.korabel.ru/news/comments/video_podrobnyy_obzor_elektrosudna_minin_gotov_smotrim.html">
+              <span class="video-lead__media">
+                <img src="assets/video-minin.webp" alt="Обзор электросудна «Минин»" loading="lazy">
+                <span class="play" aria-hidden="true"></span>
+              </span>
+              <span class="video-lead__title">Видео: подробный обзор электросудна «Минин» готов. Смотрим!</span>
+            </a>
+            <ul class="video-list">
+              <li><a href="https://www.korabel.ru/news/comments/video_rossiyskoe_proizvodstvo_gruzopodemnogo_oborudovaniya.html"><span class="video-list__thumb"><img src="assets/video-crane.webp" alt="" loading="lazy"><span class="play play--sm"></span></span><span>Российское производство грузоподъемного оборудования</span></a></li>
+              <li><a href="https://www.korabel.ru/news/comments/video_vsya_pravda_o_podeme_buksira_kapitan_ushakov.html"><span class="video-list__thumb"><img src="assets/video-ushakov.webp" alt="" loading="lazy"><span class="play play--sm"></span></span><span>Вся правда о подъеме буксира «Капитан Ушаков»</span></a></li>
+              <li><a href="https://www.korabel.ru/news/comments/video_ekobasy_znayut_tolk_v_energoeffektivnosti_elektrodvizheniya.html"><span class="video-list__thumb"><img src="assets/video-ekobasy.webp" alt="" loading="lazy"><span class="play play--sm"></span></span><span>«Экобасы» знают толк в энергоэффективности электродвижения</span></a></li>
+            </ul>
+          </section>
+
+          <section class="rail-card">
+            <div class="rail-card__head">
+              <h3 class="rail-card__title">Порты</h3>
+              <a class="rail-card__more" href="https://www.korabel.ru/news/list/news_port.html">Далее</a>
+            </div>
+            <ul class="compact-list">
+              <li><a href="https://www.korabel.ru/news/comments/port_anadyr_za_navigaciyu_2026_goda_uvelichil_gruzooborot_pochti_na_10.html"><time>11:17 · 03.12</time><span>Порт Анадырь за навигацию 2026 года увеличил грузооборот почти на 10%</span></a></li>
+              <li><a href="https://www.korabel.ru/news/comments/vladmorrybport_planiruet_v_2027_godu_uvelichit_gruzooborot_minimum_na_10.html"><time>09:16 · 02.12</time><span>Владморрыбпорт планирует в 2027 году увеличить грузооборот минимум на 10%</span></a></li>
+              <li><a href="https://www.korabel.ru/news/comments/murmanskiy_morskoy_torgovyy_port_otpravil_v_afriku_vtoroy_balker_s_30_5_tys_tonn_rossiyskoy_pshenicy.html"><time>17:28 · 01.12</time><span>Мурманский морской торговый порт отправил в Африку второй балкер с пшеницей</span></a></li>
+              <li><a href="https://www.korabel.ru/news/comments/morskoy_port_anadyr_v_navigaciyu_2026_goda_prinyal_pochti_200_sudov.html"><time>11:46 · 01.12</time><span>Морской порт Анадырь в навигацию 2026 года принял почти 200 судов</span></a></li>
+            </ul>
+          </section>
+
+          <section class="rail-card">
+            <div class="rail-card__head">
+              <h3 class="rail-card__title">Китай</h3>
+              <a class="rail-card__more" href="https://www.korabel.ru/news/list/news_kitay.html">Далее</a>
+            </div>
+            <ul class="compact-list">
+              <li><a href="https://www.korabel.ru/news/comments/na_kitayskoy_verfi_zavershaetsya_remont_traulera_sergey_novoselov.html"><time>04.12</time><span>На китайской верфи завершается ремонт траулера «Сергей Новоселов»</span></a></li>
+              <li><a href="https://www.korabel.ru/news/comments/eksport_rossiyskoy_rybnoy_produkcii_v_kitay_za_10_mesyacev_priblizilsya_k_4_mlrd.html"><time>03.12</time><span>Экспорт российской рыбной продукции в Китай за 10 месяцев приблизился к $4 млрд</span></a></li>
+              <li><a href="https://www.korabel.ru/news/comments/proekt_glubokovodnogo_rayona_porta_arhangelsk_predstavili_kitayskim_investoram.html"><time>02.12</time><span>Проект глубоководного района порта Архангельск представили китайским инвесторам</span></a></li>
+            </ul>
+          </section>
+
+          <div class="ad-slot ad-slot--rail">
+            <a class="ad ad--placeholder" href="https://www.korabel.ru/reklama.html">
+              <span class="ad__label">Реклама · 16+</span>
+              <span class="ad__placeholder-title">Место для баннера</span>
+              <span class="ad__placeholder-size">300 × 250</span>
+              <span class="ad__placeholder-link">Разместить рекламу →</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. СТАТЬИ И ИНТЕРВЬЮ -->
+  <section class="section section--articles" aria-labelledby="articlesTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="kicker"><span class="kicker__dot"></span>Редакция</span>
+          <h2 class="section-head__title" id="articlesTitle">Статьи и интервью</h2>
+        </div>
+        <div class="section-head__right">
+          <a class="link-arrow" href="https://www.korabel.ru/news/list/autor.html">Все материалы <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="articles-grid">
+        <article class="article-feature">
+          <img src="assets/blog-volga.webp" alt="Судостроительный завод «Волга»" loading="lazy">
+          <div class="article-feature__body">
+            <div class="meta meta--light">
+              <span class="tag tag--teal">Репортаж</span>
+              <span>Судостроение</span>
+              <span class="meta__sep">·</span>
+              <span>28 ноября 2026</span>
+            </div>
+            <h3><a href="https://www.korabel.ru/news/comments/korabelovna_pobyvala_na_sudostroitelnom_zavode_volga.html">Корабеловна побывала на судостроительном заводе «Волга»</a></h3>
+            <p>Морской блогер Виктория Корабеловна посетила судостроительный завод «Волга»: производство, люди и новые проекты предприятия — в репортаже с места.</p>
+            <div class="article-feature__foot">
+              <span class="author"><span class="author__ava">ВК</span>Виктория Корабеловна</span>
+              <span class="read-time">9 мин чтения</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="article-list">
+          <article class="article-row">
+            <a class="article-row__thumb" href="https://www.korabel.ru/news/comments/bgtu_voenmeh_gotovy_pomoch_v_sozdanii_mobilnogo_svarochnogo_robota_dlya_sudostroeniya.html"><img src="assets/lead-voenmeh.webp" alt="Ректор БГТУ «ВОЕНМЕХ» Александр Шашурин" loading="lazy"></a>
+            <div class="article-row__body">
+              <div class="meta"><span class="tag tag--line">Интервью</span><time>04.12</time></div>
+              <h3><a href="https://www.korabel.ru/news/comments/bgtu_voenmeh_gotovy_pomoch_v_sozdanii_mobilnogo_svarochnogo_robota_dlya_sudostroeniya.html">БГТУ «ВОЕНМЕХ»: «Готовы помочь в создании мобильного сварочного робота для судостроения»</a></h3>
+              <span class="article-row__author">Александр Шашурин, БГТУ «ВОЕНМЕХ»</span>
+            </div>
+          </article>
+
+          <article class="article-row">
+            <a class="article-row__thumb" href="https://www.korabel.ru/news/comments/odno_stroim_tri_-_v_ume_pochemu_sudohodnaya_kompaniya_iz_peterburga_delaet_stavku_na_katamarany.html"><img src="assets/katamarany.webp" alt="Катамаран «Форт Кроншлот»" loading="lazy"></a>
+            <div class="article-row__body">
+              <div class="meta"><span class="tag tag--line">Интервью</span><time>01.12</time></div>
+              <h3><a href="https://www.korabel.ru/news/comments/odno_stroim_tri_-_v_ume_pochemu_sudohodnaya_kompaniya_iz_peterburga_delaet_stavku_na_katamarany.html">Одно строим, три — в уме? Почему «Форт Кроншлот» делает ставку на катамараны</a></h3>
+              <span class="article-row__author">Юрий Набатов</span>
+            </div>
+          </article>
+
+          <article class="article-row">
+            <a class="article-row__thumb" href="https://www.korabel.ru/news/comments/na_gorizonte_10-15_let_rossiya_sposobna_uvelichit_vylov_vtroe.html"><img src="assets/vylov.webp" alt="Вылов рыбы" loading="lazy"></a>
+            <div class="article-row__body">
+              <div class="meta"><span class="tag tag--line">Аналитика</span><time>27.11</time></div>
+              <h3><a href="https://www.korabel.ru/news/comments/na_gorizonte_10-15_let_rossiya_sposobna_uvelichit_vylov_vtroe.html">На горизонте 10–15 лет Россия способна увеличить вылов втрое</a></h3>
+              <span class="article-row__author">Михаил Глубоковский, ВНИРО</span>
+            </div>
+          </article>
+
+          <article class="article-row">
+            <a class="article-row__thumb" href="https://www.korabel.ru/news/comments/boris_bogomolov_osk_konsolidiruyuschaya_rol_inzhiniringa_krayne_vazhna.html"><img src="assets/bogomolov.webp" alt="Борис Богомолов" loading="lazy"></a>
+            <div class="article-row__body">
+              <div class="meta"><span class="tag tag--line">Интервью</span><time>24.11</time></div>
+              <h3><a href="https://www.korabel.ru/news/comments/boris_bogomolov_osk_konsolidiruyuschaya_rol_inzhiniringa_krayne_vazhna.html">Борис Богомолов, ОСК: «Консолидирующая роль инжиниринга крайне важна»</a></h3>
+              <span class="article-row__author">Борис Богомолов, ОСК</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. СООБЩЕСТВО -->
+  <section class="section section--community" aria-labelledby="communityTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="kicker"><span class="kicker__dot"></span>Эксперты и история</span>
+          <h2 class="section-head__title" id="communityTitle">Сообщество</h2>
+        </div>
+        <div class="section-head__right">
+          <a class="link-arrow" href="https://www.korabel.ru/pulse.html">Пульс отрасли <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="community-grid">
+        <div class="community-main">
+          <div class="community-main__head">
+            <h3 class="block-title">Блоги</h3>
+            <a class="link-arrow link-arrow--sm" href="https://www.korabel.ru/pulse.html">Все блоги <span class="arrow">→</span></a>
+          </div>
+
+          <div class="blog-grid">
+            <article class="blog-card">
+              <div class="blog-card__top">
+                <span class="tag tag--soft">Все о «НЕВЕ»</span>
+                <span class="blog-card__date">04.12.2026</span>
+              </div>
+              <h4><a href="https://www.korabel.ru/news/comments/produkciyu_zavoda_ecomast_predstavyat_na_vystavke_neva_2027.html">Продукцию завода Ecomast представят на выставке «НЕВА 2027»</a></h4>
+              <p>Завод Ecomast — российский производитель морских ледостойких красок, противообрастающих и антикоррозионных покрытий.</p>
+              <div class="blog-card__foot">
+                <span class="author"><span class="author__ava">EC</span>Завод Ecomast</span>
+                <span class="comments">0 комментариев</span>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-card__top">
+                <span class="tag tag--soft">Обзор прессы</span>
+                <span class="blog-card__date">04.12.2026</span>
+              </div>
+              <h4><a href="https://www.korabel.ru/news/comments/kareliya_pribavlyaet_v_cene_i_srokah_obzor_pressy_za_4_12_2026.html">«Карелия» прибавляет в цене и сроках: обзор прессы за 4.12.2026</a></h4>
+              <p>Строительство трех круизных лайнеров проекта 00840 может подорожать на 15%, десять сухогрузов RSD59 перешли заказчику.</p>
+              <div class="blog-card__foot">
+                <span class="author"><span class="author__ava">КР</span>Корабел.ру</span>
+                <span class="comments">0 комментариев</span>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-card__top">
+                <span class="tag tag--soft">Эксклюзив</span>
+                <span class="blog-card__date">27.11.2026</span>
+              </div>
+              <h4><a href="https://www.korabel.ru/pulse.html">Логистика — залог успеха. Как и где достать нужную запчасть?</a></h4>
+              <p>В разделе публикуется эксклюзивная информация по текущим событиям от специалистов и экспертов отрасли.</p>
+              <div class="blog-card__foot">
+                <span class="author"><span class="author__ava">МЭ</span>Морской эксперт</span>
+                <span class="comments">0 комментариев</span>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-card__top">
+                <span class="tag tag--soft">Мнение</span>
+                <span class="blog-card__date">19.11.2026</span>
+              </div>
+              <h4><a href="https://www.korabel.ru/pulse.html">«Морские Комплексные Системы» и «АК Барс» рассматривают перспективы совместных проектов</a></h4>
+              <p>Павел Зубков, генеральный директор ООО «МКС», — о кооперации, импортозамещении и новых заказах.</p>
+              <div class="blog-card__foot">
+                <span class="author"><span class="author__ava">ПЗ</span>Павел Зубков</span>
+                <span class="comments">0 комментариев</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="letopis">
+          <div class="letopis__head">
+            <h3 class="block-title">Летопись судостроения</h3>
+            <a class="link-arrow link-arrow--sm" href="https://www.korabel.ru/shipbuilding.html">Все записи <span class="arrow">→</span></a>
+          </div>
+          <ol class="timeline">
+            <li>
+              <time datetime="2026-12-04">04.12.2026</time>
+              <a href="https://www.korabel.ru/news/comments/plavuchiy_dok_proekta_28140s_poluchil_dokumenty_na_klass_rs.html">Плавучий док проекта 28140С получил документы на класс РС</a>
+            </li>
+            <li>
+              <time datetime="2026-12-03">03.12.2026</time>
+              <a href="https://www.korabel.ru/news/comments/v_petrozavodske_spuschen_na_vodu_buksir_baykal_proekta_ne038.html">В Петрозаводске спущен на воду буксир «Байкал» проекта NE038</a>
+            </li>
+            <li>
+              <time datetime="2026-12-02">02.12.2026</time>
+              <a href="https://www.korabel.ru/news/comments/naznachen_novyy_gendirektor_zavoda_osk_yantar.html">Назначен новый гендиректор завода ОСК «Янтарь»</a>
+            </li>
+            <li>
+              <time datetime="2026-12-01">01.12.2026</time>
+              <a href="https://www.korabel.ru/news/comments/naznacheny_novye_rukovoditeli_zavodov_osk_severnaya_verf_i_yantar.html">Илья Самарин возглавил «Северную верфь» ОСК</a>
+            </li>
+            <li>
+              <time datetime="2026-11-28">28.11.2026</time>
+              <a href="https://www.korabel.ru/news/comments/vyvedeny_iz_ceha_novye_bloki_plavuchego_doka_amur_proekta_17574.html">Выведены из цеха новые блоки плавучего дока «Амур» проекта 17574</a>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. БИЗНЕС -->
+  <section class="section section--business" aria-labelledby="businessTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="kicker"><span class="kicker__dot"></span>Сделки и репутация</span>
+          <h2 class="section-head__title" id="businessTitle">Бизнес</h2>
+        </div>
+        <div class="section-head__right">
+          <a class="btn btn--outline btn--sm" href="https://www.korabel.ru/trade.html">Создать заявку <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="business-grid">
+        <div class="panel trade">
+          <div class="panel__head">
+            <div>
+              <h3 class="block-title">Торговая площадка</h3>
+              <p class="panel__sub">Актуальные заявки покупателей и предложения поставщиков</p>
+            </div>
+            <a class="link-arrow link-arrow--sm" href="https://www.korabel.ru/trade.html">Все заявки <span class="arrow">→</span></a>
+          </div>
+
+          <div class="trade__scroll">
+            <table class="trade-table">
+              <thead>
+                <tr>
+                  <th>Время</th>
+                  <th>Заявка</th>
+                  <th>До</th>
+                  <th>Позиций</th>
+                  <th>Предложений</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Время">04.12 · 11:22</td>
+                  <td data-label="Заявка"><a href="https://www.korabel.ru/trade.html">Коуши С400</a><span class="trade-table__sub">Поставщик оборудования</span></td>
+                  <td data-label="До">31.12.2026</td>
+                  <td data-label="Позиций">1</td>
+                  <td data-label="Предложений"><span class="count">2</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Время">04.12 · 11:19</td>
+                  <td data-label="Заявка"><a href="https://www.korabel.ru/trade.html">Редуктор поворота КПЛ 5/30 проект Р99</a><span class="trade-table__sub">Поставщик оборудования</span></td>
+                  <td data-label="До">08.12.2026</td>
+                  <td data-label="Позиций">1</td>
+                  <td data-label="Предложений"><span class="count">1</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Время">04.12 · 11:17</td>
+                  <td data-label="Заявка"><a href="https://www.korabel.ru/trade.html">НВД 48А2у</a><span class="trade-table__sub">Подрядное предприятие</span></td>
+                  <td data-label="До">09.12.2026</td>
+                  <td data-label="Позиций">1</td>
+                  <td data-label="Предложений"><span class="count">5</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Время">04.12 · 11:08</td>
+                  <td data-label="Заявка"><a href="https://www.korabel.ru/trade.html">8NVD36U</a><span class="trade-table__sub">Поставщик оборудования</span></td>
+                  <td data-label="До">09.12.2026</td>
+                  <td data-label="Позиций">10</td>
+                  <td data-label="Предложений"><span class="count">11</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Время">04.12 · 11:07</td>
+                  <td data-label="Заявка"><a href="https://www.korabel.ru/trade.html">Автомат разрузки насоса АР95/125-1</a><span class="trade-table__sub">Поставщик оборудования</span></td>
+                  <td data-label="До">08.12.2026</td>
+                  <td data-label="Позиций">1</td>
+                  <td data-label="Предложений"><span class="count count--zero">0</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Время">04.12 · 11:02</td>
+                  <td data-label="Заявка"><a href="https://www.korabel.ru/trade.html">Крышка цилиндра VD 26/20</a><span class="trade-table__sub">Поставщик оборудования</span></td>
+                  <td data-label="До">10.12.2026</td>
+                  <td data-label="Позиций">1</td>
+                  <td data-label="Предложений"><span class="count">15</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Время">04.12 · 10:18</td>
+                  <td data-label="Заявка"><a href="https://www.korabel.ru/trade.html">6VDS24/29AL-1</a><span class="trade-table__sub">Подрядное предприятие</span></td>
+                  <td data-label="До">08.12.2026</td>
+                  <td data-label="Позиций">14</td>
+                  <td data-label="Предложений"><span class="count">8</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Время">04.12 · 10:13</td>
+                  <td data-label="Заявка"><a href="https://www.korabel.ru/trade.html">6ДР30/50 Крышка цилиндра</a><span class="trade-table__sub">Поставщик оборудования</span></td>
+                  <td data-label="До">05.12.2026</td>
+                  <td data-label="Позиций">1</td>
+                  <td data-label="Предложений"><span class="count">5</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="business-side">
+          <section class="panel panel--soft">
+            <div class="panel__head panel__head--stack">
+              <h3 class="block-title">Репутация</h3>
+              <p class="panel__sub">Подтвержденные сделки компаний</p>
+            </div>
+            <ul class="deal-list">
+              <li>
+                <a href="https://www.korabel.ru/reputation.html">
+                  <span class="deal-list__title">Поставка HARDNESS TREATMENT 7208</span>
+                  <span class="deal-list__meta">02.11.2026 · Исполнитель: «АТЛАС ФЛОТ», ООО</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.korabel.ru/reputation.html">
+                  <span class="deal-list__title">Поставка контрольно-измерительных приборов</span>
+                  <span class="deal-list__meta">23.03.2026 · Исполнитель: «Термосенсор», ООО</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.korabel.ru/reputation.html">
+                  <span class="deal-list__title">Перерасчет информации об остойчивости буксира «Ирбис»</span>
+                  <span class="deal-list__meta">27.05.2025 · Исполнитель: «РЦПКБ «Стапель», АО</span>
+                </a>
+              </li>
+            </ul>
+            <a class="panel__link" href="https://www.korabel.ru/reputation.html">Все сделки <span class="arrow">→</span></a>
+          </section>
+
+          <section class="panel panel--present">
+            <span class="tag tag--teal">Презентация клиентов</span>
+            <a class="present__media" href="https://www.korabel.ru/news/comments/v_ramkah_rabochey_poezdki_v_nizhniy_novgorod_zaehali_na_r-flot.html">
+              <img src="assets/blog-rflot.webp" alt="ГК «Р-Флот»" loading="lazy">
+            </a>
+            <h4><a href="https://www.korabel.ru/news/comments/v_ramkah_rabochey_poezdki_v_nizhniy_novgorod_zaehali_na_r-flot.html">В ГК «Р-Флот» рассказали об особенностях шаланды проекта RHB4308</a></h4>
+            <p>Саморазгружающаяся шаланда RHB4308 стала современной альтернативой проекту 711.</p>
+            <div class="present__foot">
+              <span class="comments">0 комментариев</span>
+              <a class="link-arrow link-arrow--sm" href="https://www.korabel.ru/news/comments/v_ramkah_rabochey_poezdki_v_nizhniy_novgorod_zaehali_na_r-flot.html">Далее <span class="arrow">→</span></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ФЛОТ -->
+  <section class="section section--fleet" aria-labelledby="fleetTitle">
+    <div class="container">
+      <div class="section-head section-head--light">
+        <div class="section-head__left">
+          <span class="kicker kicker--light"><span class="kicker__dot"></span>База судов</span>
+          <h2 class="section-head__title" id="fleetTitle">Флот</h2>
+          <p class="section-head__sub">43 957 судов, проектов и единиц флота в базе портала</p>
+        </div>
+        <div class="section-head__right section-head__right--row">
+          <button class="scroll-btn" type="button" data-scroll="fleetTrack" data-dir="-1" aria-label="Предыдущие суда">←</button>
+          <button class="scroll-btn" type="button" data-scroll="fleetTrack" data-dir="1" aria-label="Следующие суда">→</button>
+          <a class="link-arrow link-arrow--light" href="https://www.korabel.ru/fleet.html">Вся база <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="fleet-filter" aria-label="Тип судна">
+        <button class="chip is-active" type="button">Все</button>
+        <button class="chip" type="button">Буксир</button>
+        <button class="chip" type="button">Баржа</button>
+        <button class="chip" type="button">Балкер</button>
+        <button class="chip" type="button">Танкер</button>
+        <button class="chip" type="button">Пассажирское</button>
+        <button class="chip" type="button">Катер</button>
+        <button class="chip" type="button">Контейнеровоз</button>
+        <a class="chip chip--link" href="https://www.korabel.ru/fleet/type.html">Все типы <span class="arrow">→</span></a>
+      </div>
+
+      <div class="fleet-track" id="fleetTrack">
+        <article class="fleet-card">
+          <a class="fleet-card__media" href="https://www.korabel.ru/fleet/view/94199.html"><img src="assets/fleet-1.webp" alt="Земснаряд «Петр Ведерников»" loading="lazy"></a>
+          <div class="fleet-card__body">
+            <div class="fleet-card__flag"><span class="flag">RU</span><span class="fleet-card__type">Дноуглубительное</span></div>
+            <h3><a href="https://www.korabel.ru/fleet/view/94199.html">ПЕТР ВЕДЕРНИКОВ</a></h3>
+            <span class="fleet-card__link">Карточка судна <span class="arrow">→</span></span>
+          </div>
+        </article>
+
+        <article class="fleet-card">
+          <a class="fleet-card__media" href="https://www.korabel.ru/fleet/view/28950.html"><img src="assets/fleet-2.jpg" alt="Плавкран ПК-581" loading="lazy"></a>
+          <div class="fleet-card__body">
+            <div class="fleet-card__flag"><span class="flag">RU</span><span class="fleet-card__type">Плавкран</span></div>
+            <h3><a href="https://www.korabel.ru/fleet/view/28950.html">ПК-581</a></h3>
+            <span class="fleet-card__link">Карточка судна <span class="arrow">→</span></span>
+          </div>
+        </article>
+
+        <article class="fleet-card">
+          <a class="fleet-card__media" href="https://www.korabel.ru/fleet/view/78168.html"><img src="assets/fleet-3.jpg" alt="Танкер «Алдан»" loading="lazy"></a>
+          <div class="fleet-card__body">
+            <div class="fleet-card__flag"><span class="flag">RU</span><span class="fleet-card__type">Нефтеналивной танкер</span></div>
+            <h3><a href="https://www.korabel.ru/fleet/view/78168.html">АЛДАН</a></h3>
+            <span class="fleet-card__link">Карточка судна <span class="arrow">→</span></span>
+          </div>
+        </article>
+
+        <article class="fleet-card">
+          <a class="fleet-card__media" href="https://www.korabel.ru/fleet/view/1942.html"><img src="assets/fleet-4.jpg" alt="Танкер «Карбон»" loading="lazy"></a>
+          <div class="fleet-card__body">
+            <div class="fleet-card__flag"><span class="flag">RU</span><span class="fleet-card__type">Танкер</span></div>
+            <h3><a href="https://www.korabel.ru/fleet/view/1942.html">КАРБОН</a></h3>
+            <span class="fleet-card__link">Карточка судна <span class="arrow">→</span></span>
+          </div>
+        </article>
+
+        <article class="fleet-card">
+          <a class="fleet-card__media" href="https://www.korabel.ru/fleet/view/3525.html"><img src="assets/fleet-5.jpg" alt="Судно «Селенга»" loading="lazy"></a>
+          <div class="fleet-card__body">
+            <div class="fleet-card__flag"><span class="flag">RU</span><span class="fleet-card__type">Генеральный груз</span></div>
+            <h3><a href="https://www.korabel.ru/fleet/view/3525.html">SELENGA</a></h3>
+            <span class="fleet-card__link">Карточка судна <span class="arrow">→</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. КАРЬЕРА -->
+  <section class="section section--career" aria-labelledby="careerTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="kicker"><span class="kicker__dot"></span>Работа в отрасли</span>
+          <h2 class="section-head__title" id="careerTitle">Карьера</h2>
+        </div>
+        <div class="section-head__right section-head__right--row">
+          <a class="btn btn--outline btn--sm" href="https://www.korabel.ru/jobs.html">Разместить вакансию</a>
+          <a class="btn btn--ghost btn--sm" href="https://www.korabel.ru/crewing.html">Разместить резюме</a>
+        </div>
+      </div>
+
+      <div class="career-grid">
+        <div class="panel career-vacancies">
+          <div class="panel__head">
+            <div>
+              <h3 class="block-title">Вакансии</h3>
+              <p class="panel__sub">Предприятия судостроения и судоремонта</p>
+            </div>
+            <a class="link-arrow link-arrow--sm" href="https://www.korabel.ru/jobs.html">Все вакансии <span class="arrow">→</span></a>
+          </div>
+
+          <div class="tabs" data-tabs="career">
+            <button class="tab is-active" type="button" data-filter="sudostroenie">Судостроение</button>
+            <button class="tab" type="button" data-filter="sudoremont">Судоремонт</button>
+            <button class="tab" type="button" data-filter="kb">КБ</button>
+            <button class="tab" type="button" data-filter="proizvodstvo">Производство</button>
+          </div>
+
+          <div class="vacancy-panels">
+            <ul class="vacancy-list is-active" data-panel="sudostroenie">
+              <li><a href="https://www.korabel.ru/jobs.html"><span>Вакансии ноября: Пролетарский завод ОСК</span><span class="vacancy-list__tag">Судостроение</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>ОСК Завод «Красное Сормово» — вакансии октября</span><span class="vacancy-list__tag">Судостроение</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>Вакансии октября: ПАО «Пролетарский завод» ОСК</span><span class="vacancy-list__tag">Судостроение</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>Вакансии октября: ССК «Звезда»</span><span class="vacancy-list__tag">Судостроение</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>Вакансии в ОСК «Северная верфь»</span><span class="vacancy-list__tag">Судостроение</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>Вакансии октября: ОСК «Концерн ЦНИИ Электроприбор»</span><span class="vacancy-list__tag">Судостроение</span><span class="arrow">→</span></a></li>
+            </ul>
+
+            <ul class="vacancy-list" data-panel="sudoremont">
+              <li><a href="https://www.korabel.ru/jobs.html"><span>На Канонерский судоремонтный завод требуется сборщик корпусов металлических судов</span><span class="vacancy-list__tag">Судоремонт</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>На «Атомфлот» требуется судокорпусник-ремонтник 2 разряда</span><span class="vacancy-list__tag">Судоремонт</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>На судоремонтное предприятие «Техфлот» требуется слесарь судовой (дизелист)</span><span class="vacancy-list__tag">Судоремонт</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>На Кольское предприятие «ЭРА» требуется слесарь-судоремонтник 2–5 разряда</span><span class="vacancy-list__tag">Судоремонт</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>На «Атомфлот» требуется слесарь-судоремонтник</span><span class="vacancy-list__tag">Судоремонт</span><span class="arrow">→</span></a></li>
+            </ul>
+
+            <ul class="vacancy-list" data-panel="kb">
+              <li><a href="https://www.korabel.ru/jobs.html"><span>На Р-ФЛОТ требуется главный конструктор проекта</span><span class="vacancy-list__tag">КБ</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>«КБ «Ситех» в поисках конструкторов различных категорий</span><span class="vacancy-list__tag">КБ</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>В РЦПКБ «Стапель» требуется инженер-конструктор</span><span class="vacancy-list__tag">КБ</span><span class="arrow">→</span></a></li>
+            </ul>
+
+            <ul class="vacancy-list" data-panel="proizvodstvo">
+              <li><a href="https://www.korabel.ru/jobs.html"><span>«НЭМО» требуется специалист по контролю качества</span><span class="vacancy-list__tag">Производство</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>В ООО «ВП» требуется менеджер по техническим продажам</span><span class="vacancy-list__tag">Производство</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>ГК «Р-Флот» открывает набор в команду</span><span class="vacancy-list__tag">Производство</span><span class="arrow">→</span></a></li>
+              <li><a href="https://www.korabel.ru/jobs.html"><span>«НЭМО» требуется инженер-технолог</span><span class="vacancy-list__tag">Производство</span><span class="arrow">→</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel panel--soft crewing">
+          <div class="panel__head">
+            <div>
+              <h3 class="block-title">Крюинг</h3>
+              <p class="panel__sub">Экипажи и морские специалисты</p>
+            </div>
+            <a class="link-arrow link-arrow--sm" href="https://www.korabel.ru/crewing.html">Все объявления <span class="arrow">→</span></a>
+          </div>
+
+          <div class="tabs" data-tabs="crewing">
+            <button class="tab is-active" type="button" data-filter="vacancy">Вакансии</button>
+            <button class="tab" type="button" data-filter="resume">Резюме</button>
+          </div>
+
+          <ul class="crew-list is-active" data-panel="vacancy">
+            <li><a href="https://www.korabel.ru/crewing.html"><span class="crew-list__title">Welder/Fitter <small>[судовой моторист/токарь/сварщик]</small></span><span class="crew-list__meta">«Новый Век плюс», ООО · до 09.12</span></a></li>
+            <li><a href="https://www.korabel.ru/crewing.html"><span class="crew-list__title">Вахтенный матрос</span><span class="crew-list__meta">«Новый Век плюс», ООО · до 09.12</span></a></li>
+            <li><a href="https://www.korabel.ru/crewing.html"><span class="crew-list__title">Able seafarer deck <small>(II/4, II/5)</small></span><span class="crew-list__meta">«Новый Век плюс», ООО · до 09.12</span></a></li>
+            <li><a href="https://www.korabel.ru/crewing.html"><span class="crew-list__title">Boatswain, Bosun <small>[Боцман]</small></span><span class="crew-list__meta">«Сахалинское морское пароходство», ПАО · до 08.11</span></a></li>
+          </ul>
+
+          <ul class="crew-list" data-panel="resume">
+            <li><a href="https://www.korabel.ru/crewing.html"><span class="crew-list__title">2nd Engineer <small>[Второй механик]</small></span><span class="crew-list__meta">Резюме · Плавсостав · 03.12.2026</span></a></li>
+            <li><a href="https://www.korabel.ru/crewing.html"><span class="crew-list__title">Капитан — см. механик, капитан — 1-й помощник механика</span><span class="crew-list__meta">Резюме · Плавсостав, река · 03.12.2026</span></a></li>
+            <li><a href="https://www.korabel.ru/crewing.html"><span class="crew-list__title">Chief Engineer <small>[Старший механик]</small></span><span class="crew-list__meta">Резюме · Плавсостав · 03.12.2026</span></a></li>
+            <li><a href="https://www.korabel.ru/crewing.html"><span class="crew-list__title">Boatswain, Bosun <small>[Боцман]</small></span><span class="crew-list__meta">Резюме · Плавсостав · 03.12.2026</span></a></li>
+          </ul>
+
+          <div class="crew-actions">
+            <a class="btn btn--primary btn--sm" href="https://www.korabel.ru/crewing.html">Разместить вакансию</a>
+            <a class="btn btn--ghost btn--sm" href="https://www.korabel.ru/crewing.html">Разместить резюме</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ЖУРНАЛ И СОБЫТИЯ -->
+  <section class="section section--media" aria-labelledby="mediaTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="kicker"><span class="kicker__dot"></span>Медиа и календарь</span>
+          <h2 class="section-head__title" id="mediaTitle">Журнал и события</h2>
+        </div>
+        <div class="section-head__right">
+          <a class="link-arrow" href="https://www.korabel.ru/exhib.html">Все события <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="media-grid">
+        <article class="journal-card">
+          <a class="journal-card__cover" href="https://www.korabel.ru/journal.html">
+            <img src="assets/journal.jpg" alt="Журнал «Корабел.ру» № 5 (79) 2026" loading="lazy">
+          </a>
+          <div class="journal-card__body">
+            <span class="tag tag--teal">Свежий номер</span>
+            <span class="journal-card__issue">5 (79) · 2026</span>
+            <h3><a href="https://www.korabel.ru/journal.html">ВОД и МОД — что нового на рынке судового двигателестроения</a></h3>
+            <p>Ноябрьский выпуск: обзор рынка судовых двигателей, интервью с производителями, обзоры сварочных производств и репортажи с предприятий.</p>
+            <div class="journal-card__actions">
+              <a class="btn btn--primary btn--sm" href="https://www.korabel.ru/journal.html">Скачать PDF <span class="arrow">↓</span></a>
+              <a class="btn btn--ghost btn--sm" href="https://www.korabel.ru/journal.html">К содержанию выпуска</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-card__top">
+            <img class="event-card__logo" src="assets/exhib.png" alt="Логотип форума" loading="lazy">
+            <div class="event-card__date">
+              <span class="event-card__day">10–11</span>
+              <span class="event-card__month">декабря</span>
+              <span class="event-card__year">2026</span>
+            </div>
+          </div>
+          <span class="tag tag--line">Форум · Санкт-Петербург</span>
+          <h3><a href="https://www.korabel.ru/exhib.html">XVI Международный форум «Арктика: настоящее и будущее» имени А. Н. Чилингарова</a></h3>
+          <p>10–11 декабря в Санкт-Петербурге соберутся представители судостроения, судоходства и арктических проектов. Деловая программа, выставка и отраслевые сессии.</p>
+          <div class="event-card__foot">
+            <span class="event-card__badge">16+</span>
+            <a class="link-arrow link-arrow--sm link-arrow--light" href="https://www.korabel.ru/exhib.html">Все события <span class="arrow">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОДПИСКА -->
+  <section class="subscribe" id="subscribe" aria-labelledby="subscribeTitle">
+    <div class="container subscribe__inner">
+      <div class="subscribe__text">
+        <span class="kicker kicker--light"><span class="kicker__dot"></span>Рассылка KORABEL.RU</span>
+        <h2 id="subscribeTitle">Каждый день — только самые важные новости отрасли</h2>
+      </div>
+      <form class="subscribe__form" action="#" method="post">
+        <label class="visually-hidden" for="subscribeEmail">E-mail</label>
+        <input id="subscribeEmail" type="email" name="email" placeholder="Ваш e-mail" required>
+        <button class="btn btn--primary" type="submit">Подписаться</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <a class="brand brand--footer" href="index.html" aria-label="Корабел.ру — на главную">
+        <img class="brand__logo brand__logo--light" src="assets/logo.png" alt="Корабел.ру" width="209" height="25" loading="lazy">
+      </a>
+      <p class="footer__tagline">Судостроение. Судоходство. Судоремонт.<br>Портал судостроительной отрасли России с 2002 года.</p>
+      <nav class="socials socials--footer" aria-label="Социальные сети">
+        <a class="soc" href="https://t.me/korabel_news" target="_blank" rel="noopener">TG</a>
+        <a class="soc" href="https://vk.com/korabel_ru" target="_blank" rel="noopener">VK</a>
+        <a class="soc" href="https://dzen.ru/korabel" target="_blank" rel="noopener">ДЗ</a>
+        <a class="soc" href="https://www.youtube.com/channel/UCVZ-bo3yAWldVMBhOGPsAng" target="_blank" rel="noopener">YT</a>
+        <a class="soc" href="https://rutube.ru/channel/14777867/" target="_blank" rel="noopener">RT</a>
+      </nav>
+    </div>
+
+    <nav class="footer__col" aria-label="О проекте">
+      <h3>О проекте</h3>
+      <a href="https://www.korabel.ru/about/main.html">О проекте</a>
+      <a href="https://www.korabel.ru/journal.html">Наш журнал</a>
+      <a href="https://www.korabel.ru/about/edition.html">Редакция</a>
+      <a href="https://www.korabel.ru/reklama.html">Реклама</a>
+      <a href="https://www.korabel.ru/users/clubinfo.html">Клуб Корабел.ру</a>
+      <a href="https://www.korabel.ru/users/term.html">Пользовательское соглашение</a>
+      <a href="https://www.korabel.ru/users/confidential.html">Политика конфиденциальности</a>
+      <a href="https://www.korabel.ru/users/term2.html">Информация для правообладателей</a>
+      <a href="https://www.korabel.ru/map.html">Карта сайта</a>
+      <a href="https://www.korabel.ru/faq.html">F.A.Q.</a>
+    </nav>
+
+    <nav class="footer__col" aria-label="Главные темы">
+      <h3>Главные темы</h3>
+      <a href="https://www.korabel.ru/news/list/shipbuilding.html">Российское судостроение</a>
+      <a href="https://www.korabel.ru/news/list/shipping.html">Судоходство</a>
+      <a href="https://www.korabel.ru/crewing.html">Крюинг</a>
+      <a href="https://www.korabel.ru/news/list/autor.html">Авторские статьи</a>
+      <a href="https://www.korabel.ru/news/list/our_reports.html">Наши репортажи</a>
+      <a href="https://www.korabel.ru/news/calendar/all.html">Архив новостей</a>
+    </nav>
+
+    <nav class="footer__col" aria-label="На связи">
+      <h3>На связи</h3>
+      <a href="https://www.korabel.ru/about/contakt.html">Контакты</a>
+      <a href="https://www.korabel.ru/about/rabora.html">Вакансии</a>
+      <a href="#subscribe">Рассылка</a>
+      <a href="https://www.korabel.ru/reklama.html">Размещение рекламы</a>
+    </nav>
+  </div>
+
+  <div class="container footer__bottom">
+    <div class="footer__legal">
+      <span>© 2002–2026 «КОРАБЕЛ.РУ»</span>
+      <span>Сетевое издание зарегистрировано Федеральной службой по надзору в сфере связи, информационных технологий и массовых коммуникаций.</span>
+      <span>Рег. номер: ЭЛ № ФС 77-76728 · Учредитель: ООО «РА Корабел.ру»</span>
+      <span>Знак информационной продукции: 16+</span>
+    </div>
+    <div class="footer__bottom-links">
+      <a href="https://www.korabel.ru/users/term.html">Пользовательское соглашение</a>
+      <a href="https://www.korabel.ru/users/confidential.html">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+
+<script>
+(function () {
+  'use strict';
+
+  var header = document.getElementById('siteHeader');
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  var navClose = document.getElementById('navClose');
+  var moreBtn = document.querySelector('.nav__more-btn');
+  var moreWrap = document.querySelector('.nav__more');
+  var backdrop = document.createElement('div');
+  backdrop.className = 'nav-backdrop';
+  header.appendChild(backdrop);
+
+  function openNav() {
+    nav.classList.add('is-open');
+    backdrop.classList.add('is-visible');
+    document.body.classList.add('nav-locked');
+    burger.setAttribute('aria-expanded', 'true');
+  }
+  function closeNav() {
+    nav.classList.remove('is-open');
+    backdrop.classList.remove('is-visible');
+    document.body.classList.remove('nav-locked');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+
+  if (burger) burger.addEventListener('click', openNav);
+  if (navClose) navClose.addEventListener('click', closeNav);
+  backdrop.addEventListener('click', closeNav);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
+
+  var desktopQuery = window.matchMedia('(min-width: 981px)');
+  function onDesktopChange(e) { if (e.matches) closeNav(); }
+  if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', onDesktopChange);
+  else if (desktopQuery.addListener) desktopQuery.addListener(onDesktopChange);
+
+  if (moreBtn) {
+    moreBtn.addEventListener('click', function () {
+      var expanded = moreBtn.getAttribute('aria-expanded') === 'true';
+      moreBtn.setAttribute('aria-expanded', String(!expanded));
+      moreWrap.classList.toggle('is-open', !expanded);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (moreWrap && !moreWrap.contains(e.target)) {
+      moreWrap.classList.remove('is-open');
+      if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 8) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+    if (window.scrollY > 600) document.getElementById('toTop').classList.add('is-visible');
+    else document.getElementById('toTop').classList.remove('is-visible');
+  }, { passive: true });
+
+  document.getElementById('toTop').addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Tabs
+  document.querySelectorAll('[data-tabs]').forEach(function (group) {
+    var scope = group.closest('.panel, .news-main, section') || document;
+    var tabs = group.querySelectorAll('.tab');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.classList.remove('is-active'); });
+        tab.classList.add('is-active');
+        var filter = tab.getAttribute('data-filter');
+        var listScope = group.parentElement;
+        if (group.getAttribute('data-tabs') === 'news') {
+          document.querySelectorAll('#newsList .news-item').forEach(function (item) {
+            var show = filter === 'all' || item.getAttribute('data-cat') === filter;
+            item.hidden = !show;
+          });
+        } else {
+          listScope.querySelectorAll('[data-panel]').forEach(function (panel) {
+            panel.classList.toggle('is-active', panel.getAttribute('data-panel') === filter);
+          });
+        }
+      });
+    });
+  });
+
+  // Fleet scroll
+  document.querySelectorAll('[data-scroll]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var track = document.getElementById(btn.getAttribute('data-scroll'));
+      if (!track) return;
+      var dir = parseInt(btn.getAttribute('data-dir'), 10);
+      track.scrollBy({ left: dir * Math.min(track.clientWidth * 0.8, 600), behavior: 'smooth' });
+    });
+  });
+  document.querySelectorAll('.fleet-filter .chip:not(.chip--link)').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('.fleet-filter .chip').forEach(function (c) { c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
