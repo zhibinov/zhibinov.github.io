@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>СДЛХ — сообщество деловых людей христиан</title>
+	<meta name="description" content="Международное сообщество деловых людей христиан: отделения в городах и странах, деловые ужины, онлайн-встречи и лидеры сообщества.">
+	<link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+	<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="is-home">
+
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+
+<header class="site-header js-header">
+	<div class="container site-header__inner">
+		<a class="brand" href="#" aria-label="СДЛХ — на главную">
+			<img class="brand__mark" src="assets/images/logo.svg" alt="" width="52" height="52">
+			<span class="brand__text">
+				<span class="brand__name">СДЛХ</span>
+				<span class="brand__descr">Сообщество деловых людей христиан</span>
+			</span>
+		</a>
+
+		<button class="nav-toggle js-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+
+		<nav class="site-nav" id="site-nav" aria-label="Главное меню">
+			<ul class="site-nav__list">
+				<li class="menu-item"><a href="#about">О сообществе</a></li>
+				<li class="menu-item"><a href="#chapters">Отделения</a></li>
+				<li class="menu-item"><a href="#events">Встречи</a></li>
+				<li class="menu-item"><a href="#leaders">Лидеры</a></li>
+				<li class="menu-item"><a href="#contact">Контакты</a></li>
+			</ul>
+			<a class="btn btn--primary site-nav__cta" href="https://t.me/sdlh01" target="_blank" rel="noopener">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.6 4.3 2.9 11.5c-1 .4-1 1.7.1 2l4.6 1.4 1.8 5.5c.3.9 1.4 1.1 2 .4l2.5-2.6 4.7 3.5c.8.6 1.9.2 2.1-.8l3.1-15c.2-1-.8-1.9-1.7-1.5Z" fill="currentColor"/><path d="m8.2 14.6 10.3-6.7-8.4 7.4-.5 3.4-1.4-4.1Z" fill="#C8322C"/></svg>
+				<span>Telegram-канал</span>
+			</a>
+		</nav>
+	</div>
+</header>
+
+<main id="content">
+
+	<section class="hero">
+		<div class="hero__glow" aria-hidden="true"></div>
+		<img class="hero__emblem" src="assets/images/logo.svg" alt="" aria-hidden="true">
+
+		<div class="container hero__inner">
+			<p class="eyebrow eyebrow--light">Международное сообщество</p>
+			<h1 class="hero__title">Деловые люди.<br><em>Христианские ценности.</em></h1>
+			<p class="hero__lead">СДЛХ объединяет предпринимателей, руководителей и специалистов в России, Беларуси, Турции, Польше и других странах. Мы строим бизнес на вере, честности и любви к людям — и через личные истории знакомим с Богом.</p>
+
+			<div class="hero__actions">
+				<a class="btn btn--primary" href="#chapters">
+					Найти отделение
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</a>
+				<a class="btn btn--ghost-light" href="#about">О сообществе</a>
+			</div>
+
+			<ul class="hero__facts">
+				<li><strong>14</strong><span>действующих отделений</span></li>
+				<li><strong>4</strong><span>страны присутствия</span></li>
+				<li><strong>3</strong><span>регулярных онлайн-формата</span></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="section about" id="about">
+		<div class="container about__grid">
+			<div class="about__content">
+				<p class="eyebrow">О сообществе</p>
+				<h2>Вера, которая меняет дела и жизнь</h2>
+				<p class="about__lead">СДЛХ — международное сообщество деловых людей христиан. Мы верим, что бизнес и вера не противоречат друг другу: честность, забота о людях и твёрдое слово делают дело устойчивым.</p>
+				<p>Мы встречаемся за деловыми ужинами и онлайн, чтобы услышать личные истории, помолиться за нужды и поддержать друг друга. Через личное свидетельство и гостеприимство рождаются новые отделения — чаптеры. Мы часть международной сети ADHONEP.</p>
+				<blockquote class="about__quote">
+					<span>«Встреча, которая изменит вашу жизнь»</span>
+					<cite>девиз встреч СДЛХ</cite>
+				</blockquote>
+			</div>
+
+			<div class="about__values">
+				<article class="value-card">
+					<span class="value-card__icon">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M7 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+					</span>
+					<h3>Вера</h3>
+					<p>Основа решений и отношений. Молитва и Божье слово — не фон, а опора.</p>
+				</article>
+				<article class="value-card">
+					<span class="value-card__icon">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.8"/></svg>
+					</span>
+					<h3>Дело</h3>
+					<p>Профессионализм и ответственность. Деловой опыт, которым можно поделиться.</p>
+				</article>
+				<article class="value-card">
+					<span class="value-card__icon">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm8 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3 20c0-2.8 2.2-5 5-5s5 2.2 5 5m3-5c2.8 0 5 2.2 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+					</span>
+					<h3>Общение</h3>
+					<p>Живые знакомства и братская поддержка вместо одиночества в бизнесе.</p>
+				</article>
+				<article class="value-card">
+					<span class="value-card__icon">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+					</span>
+					<h3>Служение</h3>
+					<p>Помощь людям и городу. Открываем новые чаптеры и поддерживаем нуждающихся.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section chapters" id="chapters">
+		<div class="container">
+			<header class="section__head">
+				<p class="eyebrow">География</p>
+				<h2>Отделения в городах и странах</h2>
+				<p class="section__lead">14 действующих отделений и новые города на карте. Найдите ближайший чаптер или выберите город в списке.</p>
+			</header>
+
+			<div class="chapters__layout" id="sdlh-chapters">
+				<div class="chapters__panel">
+					<div class="chapters__search">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+						<input class="chapters__input" id="sdlh-city-search" type="search" placeholder="Поиск по городу или стране" autocomplete="off" aria-label="Поиск отделения по городу или стране">
+						<button class="chapters__clear" id="sdlh-search-clear" type="button" aria-label="Очистить поиск" hidden>&times;</button>
+					</div>
+
+					<div class="chapters__filters" id="sdlh-country-filter" role="group" aria-label="Фильтр по стране"></div>
+
+					<p class="chapters__count" id="sdlh-chapters-count" aria-live="polite"></p>
+
+					<ul class="chapters__list" id="sdlh-chapters-list"></ul>
+
+					<p class="chapters__empty" id="sdlh-chapters-empty" hidden>По вашему запросу отделений не найдено. Попробуйте другой город или страну.</p>
+
+					<noscript>
+						<ul class="chapters__noscript">
+							<li><strong>Москва</strong>, Россия — Алексей Астахов, Дмитрий Прокопюк</li>
+							<li><strong>Санкт-Петербург</strong>, Россия — Наталья Васильева, Николай Комаров</li>
+							<li><strong>Киров</strong>, Россия — Сергей Морогов</li>
+							<li><strong>Минск</strong>, Беларусь — Владимир Ахрамович, Чеслав Неверовский</li>
+							<li><strong>Нижний Новгород</strong>, Россия — Андрей Семьянов</li>
+							<li><strong>Саратов</strong>, Россия — Игорь Гаврилов</li>
+							<li><strong>Тюмень</strong>, Россия — Сергей Коростелев</li>
+							<li><strong>Стамбул</strong>, Турция — Владимир Левицкий</li>
+							<li><strong>Инчхон</strong>, Южная Корея — открытие готовится</li>
+						</ul>
+					</noscript>
+				</div>
+
+				<div class="chapters__map-wrap">
+					<div class="chapters__map" id="sdlh-map" role="application" aria-label="Карта отделений СДЛХ"></div>
+					<p class="chapters__hint">Нажмите на город в списке, чтобы приблизить его на карте</p>
+				</div>
+			</div>
+
+			<p class="chapters__note">3 города готовятся к открытию. Список отделений и контакты уточняются у лидеров сообщества. Актуальные встречи — в Telegram-канале.</p>
+		</div>
+	</section>
+
+	<script type="application/json" id="sdlh-chapters-data">
+	[
+		{"city":"Москва","country":"Россия","status":"active","address":"г. Москва","lat":55.7558,"lng":37.6173,"leader":"Алексей Астахов, Дмитрий Прокопюк, Арина Ерошенко, Татьяна Артеева","telegram":"","phone":"","description":"Центральная площадка сообщества: несколько лидерских команд, деловые и женские ужины, онлайн-встречи."},
+		{"city":"Санкт-Петербург","country":"Россия","status":"active","address":"г. Санкт-Петербург","lat":59.9343,"lng":30.3351,"leader":"Ирина Чумачок, Юрий Чумачок","telegram":"https://t.me/satsuraura","phone":"+7 921 336-46-62","description":"Деловые ужины в ресторане «ЭТАЖ 41» и лидерские встречи городской команды."},
+		{"city":"Казань","country":"Россия","status":"active","address":"г. Казань","lat":55.7963,"lng":49.1088,"leader":"Сергей Усов, Надежда","telegram":"","phone":"8 922 663-21-98","description":"Крупное отделение: деловые ужины в Гранд Отеле Казань, ресторан «Кольцо»."},
+		{"city":"Саратов","country":"Россия","status":"active","address":"г. Саратов","lat":51.5336,"lng":46.0343,"leader":"Игорь Гаврилов","telegram":"https://t.me/IgorGavrilov_Gitools","phone":"8 927 912-23-32","description":"Деловые ужины в кафе «Hasta La Vista», свидетельства и молитва за гостей."},
+		{"city":"Набережные Челны","country":"Россия","status":"active","address":"г. Набережные Челны","lat":55.7436,"lng":52.3958,"leader":"Владимир Тришкин","telegram":"https://t.me/VladimirTrishkin","phone":"","description":"Ежемесячные деловые ужины — каждая последняя суббота месяца."},
+		{"city":"Балаково","country":"Россия","status":"active","address":"г. Балаково","lat":52.0278,"lng":47.8007,"leader":"Команда отделения","telegram":"","phone":"","description":"Деловые ужины в ресторане «Арбат» и новые знакомства в Саратовской области."},
+		{"city":"Минск","country":"Беларусь","status":"active","address":"г. Минск","lat":53.9006,"lng":27.5590,"leader":"Команда отделения","telegram":"","phone":"","description":"Деловые ужины и общение предпринимателей Беларуси."},
+		{"city":"Томск","country":"Россия","status":"active","address":"г. Томск / Северск","lat":56.4846,"lng":84.9476,"leader":"Наталья Рыбина","telegram":"","phone":"","description":"Отделение в Томске и Северске: деловые и женские ужины."},
+		{"city":"Красноярск","country":"Россия","status":"active","address":"г. Красноярск","lat":56.0153,"lng":92.8932,"leader":"Денис Качаев","telegram":"","phone":"","description":"Новое отделение: деловые ужины, лидерские встречи и развитие по Сибири."},
+		{"city":"Стамбул","country":"Турция","status":"active","address":"г. Стамбул","lat":41.0082,"lng":28.9784,"leader":"Дмитрий Понетайкин, Любовь Понетайкина","telegram":"https://t.me/Dmitry1453","phone":"","description":"Международное отделение: деловые ужины в центре Стамбула, 40+ участников."},
+		{"city":"Варшава","country":"Польша","status":"active","address":"г. Варшава","lat":52.2297,"lng":21.0122,"leader":"Мария Воронка","telegram":"","phone":"","description":"Отделение в Польше: деловые ужины, новые знакомства и общение предпринимателей."},
+		{"city":"Киров","country":"Россия","status":"active","address":"г. Киров","lat":58.6035,"lng":49.6679,"leader":"Сергей Морогов","telegram":"","phone":"","description":"Один из первых чаптеров: деловые ужины, молитва и свидетельства."},
+		{"city":"Нижний Новгород","country":"Россия","status":"active","address":"г. Нижний Новгород","lat":56.3269,"lng":44.0059,"leader":"Андрей Семьянов","telegram":"","phone":"","description":"Городская команда сообщества и площадка для деловых встреч."},
+		{"city":"Тюмень","country":"Россия","status":"active","address":"г. Тюмень","lat":57.1522,"lng":65.5272,"leader":"Сергей Коростелев","telegram":"","phone":"","description":"Команда сообщества в Тюмени: встречи, молитва и поддержка деловых людей."},
+		{"city":"Омск","country":"Россия","status":"planned","address":"г. Омск","lat":54.9885,"lng":73.3242,"leader":"Открытие готовится","telegram":"","phone":"","description":"Планируется открытие отделения в рамках развития сообщества в Сибири."},
+		{"city":"Тамбов","country":"Россия","status":"planned","address":"г. Тамбов","lat":52.7212,"lng":41.4523,"leader":"Открытие готовится","telegram":"","phone":"","description":"Семья из Тамбова рассматривает открытие отделения сообщества."},
+		{"city":"Симферополь","country":"Россия","status":"planned","address":"г. Симферополь, Крым","lat":44.9521,"lng":34.1024,"leader":"Открытие готовится","telegram":"","phone":"","description":"Планируется открытие отделения в Крыму."}
+	]
+	</script>
+
+	<section class="section events" id="events">
+		<div class="container">
+			<header class="section__head">
+				<p class="eyebrow">Встречи</p>
+				<h2>Как проходит жизнь сообщества</h2>
+				<p class="section__lead">Каждую неделю — онлайн-встречи и молитва, в городах — деловые ужины. Актуальные анонсы и ссылки публикуются в Telegram.</p>
+			</header>
+
+			<article class="event-spotlight">
+				<div class="event-spotlight__date" aria-hidden="true">
+					<span class="event-spotlight__day">23</span>
+					<span class="event-spotlight__month">декабря</span>
+				</div>
+				<div class="event-spotlight__body">
+					<p class="eyebrow">Ближайшее событие</p>
+					<h3>Предрождественский деловой ужин</h3>
+					<p class="event-spotlight__meta">Москва · 19:00 · Ресторан Umberto, отель Novotel Киевская</p>
+					<p class="event-spotlight__note">Регистрация до 16 декабря. Спикеры: Михаил Белоногов, Владимир Волков, Алексей Астахов.</p>
+					<p class="event-spotlight__price">Участие: <strong>3 500 ₽</strong></p>
+				</div>
+				<div class="event-spotlight__actions">
+					<a class="btn btn--primary" href="https://astahov-aleksey.timepad.ru/event/4330698/" target="_blank" rel="noopener">Регистрация</a>
+					<a class="btn btn--ghost" href="https://t.me/sdlh01" target="_blank" rel="noopener">Подробнее в Telegram</a>
+				</div>
+			</article>
+
+			<div class="events__grid">
+				<article class="event-card">
+					<span class="event-card__num">01</span>
+					<h3>Онлайн-встреча</h3>
+					<p class="event-card__meta">Воскресенье · 18:00 МСК</p>
+					<p>Свидетельства предпринимателей «из кризиса — на вершину» и молитва. Ссылка на Zoom — в Telegram-канале.</p>
+				</article>
+				<article class="event-card">
+					<span class="event-card__num">02</span>
+					<h3>Утренняя молитва</h3>
+					<p class="event-card__meta">Будни · 07:15</p>
+					<p>Молитвенный чат сообщества: молитва за нужды, бизнес, семьи и новые отделения.</p>
+				</article>
+				<article class="event-card">
+					<span class="event-card__num">03</span>
+					<h3>Лидерская школа</h3>
+					<p class="event-card__meta">Суббота · 11:00</p>
+					<p>Онлайн-обучение для лидеров: видение, личное свидетельство, команда и запуск отделения.</p>
+				</article>
+				<article class="event-card">
+					<span class="event-card__num">04</span>
+					<h3>Деловой ужин</h3>
+					<p class="event-card__meta">Города и страны · по расписанию</p>
+					<p>Живое общение, история спикера, молитва за нужды и новые знакомства за одним столом.</p>
+				</article>
+			</div>
+
+			<div class="events__cta">
+				<p>Актуальное расписание, ссылки на встречи и регистрация — в Telegram-канале сообщества.</p>
+				<a class="btn btn--primary" href="https://t.me/sdlh01" target="_blank" rel="noopener">Смотреть анонсы</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section leaders" id="leaders">
+		<div class="container">
+			<header class="section__head">
+				<p class="eyebrow">Команда</p>
+				<h2>Лидеры и служители</h2>
+				<p class="section__lead">Люди, которые проводят встречи, открывают новые отделения и помогают сообществу расти в городах и странах.</p>
+			</header>
+
+			<div class="leaders__grid">
+				<article class="leader-card"><div class="leader-card__avatar"><span>АА</span></div><h3 class="leader-card__name">Алексей Астахов</h3><p class="leader-card__role">Координатор сообщества</p><p class="leader-card__city">Москва</p><a class="leader-card__link" href="https://t.me/AstakhovAlexey" target="_blank" rel="noopener">Написать в Telegram</a></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>ДП</span></div><h3 class="leader-card__name">Дмитрий Прокопюк</h3><p class="leader-card__role">Лидер команды</p><p class="leader-card__city">Москва</p><a class="leader-card__link" href="tel:+79959692853">+7 995 969-28-53</a></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>АЕ</span></div><h3 class="leader-card__name">Арина Ерошенко</h3><p class="leader-card__role">Лидер, женские встречи</p><p class="leader-card__city">Москва</p><a class="leader-card__link" href="https://t.me/ArinaEAS" target="_blank" rel="noopener">Написать в Telegram</a></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>ТА</span></div><h3 class="leader-card__name">Татьяна Артеева</h3><p class="leader-card__role">Лидер, женские ужины</p><p class="leader-card__city">Москва</p><a class="leader-card__link" href="https://t.me/TatyanaOA" target="_blank" rel="noopener">Написать в Telegram</a></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>ИЧ</span></div><h3 class="leader-card__name">Ирина Чумачок</h3><p class="leader-card__role">Лидер отделения</p><p class="leader-card__city">Санкт-Петербург</p><a class="leader-card__link" href="https://t.me/satsuraura" target="_blank" rel="noopener">Написать в Telegram</a></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>ЮЧ</span></div><h3 class="leader-card__name">Юрий Чумачок</h3><p class="leader-card__role">Лидер отделения</p><p class="leader-card__city">Санкт-Петербург</p></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>СУ</span></div><h3 class="leader-card__name">Сергей Усов</h3><p class="leader-card__role">Лидер отделения</p><p class="leader-card__city">Казань</p><a class="leader-card__link" href="tel:+79226632198">8 922 663-21-98</a></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>ИГ</span></div><h3 class="leader-card__name">Игорь Гаврилов</h3><p class="leader-card__role">Лидер отделения</p><p class="leader-card__city">Саратов</p><a class="leader-card__link" href="https://t.me/IgorGavrilov_Gitools" target="_blank" rel="noopener">Написать в Telegram</a></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>ВТ</span></div><h3 class="leader-card__name">Владимир Тришкин</h3><p class="leader-card__role">Лидер отделения</p><p class="leader-card__city">Набережные Челны</p><a class="leader-card__link" href="https://t.me/VladimirTrishkin" target="_blank" rel="noopener">Написать в Telegram</a></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>НР</span></div><h3 class="leader-card__name">Наталья Рыбина</h3><p class="leader-card__role">Лидер отделения</p><p class="leader-card__city">Томск</p></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>ДК</span></div><h3 class="leader-card__name">Денис Качаев</h3><p class="leader-card__role">Лидер отделения</p><p class="leader-card__city">Красноярск</p></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>ДП</span></div><h3 class="leader-card__name">Дмитрий Понетайкин</h3><p class="leader-card__role">Лидер отделения</p><p class="leader-card__city">Стамбул</p><a class="leader-card__link" href="https://t.me/Dmitry1453" target="_blank" rel="noopener">Написать в Telegram</a></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>МВ</span></div><h3 class="leader-card__name">Мария Воронка</h3><p class="leader-card__role">Команда отделения</p><p class="leader-card__city">Варшава</p></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>СМ</span></div><h3 class="leader-card__name">Сергей Морогов</h3><p class="leader-card__role">Лидер служения</p><p class="leader-card__city">Киров</p></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>АС</span></div><h3 class="leader-card__name">Андрей Семьянов</h3><p class="leader-card__role">Лидер отделения</p><p class="leader-card__city">Нижний Новгород</p></article>
+				<article class="leader-card"><div class="leader-card__avatar"><span>СК</span></div><h3 class="leader-card__name">Сергей Коростелев</h3><p class="leader-card__role">Команда отделения</p><p class="leader-card__city">Тюмень</p></article>
+			</div>
+
+			<p class="chapters__note">Список лидеров и контактов уточняется. Чтобы присоединиться к команде, напишите координатору сообщества.</p>
+		</div>
+	</section>
+
+	<section class="section contact" id="contact">
+		<div class="container">
+			<div class="contact__card">
+				<div class="contact__content">
+					<p class="eyebrow eyebrow--light">Присоединиться</p>
+					<h2>Начните отделение<br>в своём городе</h2>
+					<p>Если вы предприниматель, руководитель или специалист и хотите строить дело на христианских ценностях — напишите нам. Расскажем, как проходят встречи и как открыть чаптер в вашем городе.</p>
+				</div>
+				<div class="contact__actions">
+					<a class="btn btn--light" href="https://t.me/sdlh01" target="_blank" rel="noopener">Открыть Telegram-канал</a>
+					<a class="btn btn--ghost-light" href="https://t.me/AstakhovAlexey" target="_blank" rel="noopener">Написать координатору</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<footer class="site-footer">
+	<div class="container">
+		<div class="site-footer__top">
+			<div class="site-footer__brand">
+				<a class="brand brand--light" href="#" aria-label="СДЛХ — на главную">
+					<img class="brand__mark" src="assets/images/logo.svg" alt="" width="52" height="52">
+					<span class="brand__text">
+						<span class="brand__name">СДЛХ</span>
+						<span class="brand__descr">Сообщество деловых людей христиан</span>
+					</span>
+				</a>
+				<p class="site-footer__about">Международное сообщество предпринимателей, руководителей и специалистов, объединённых христианскими ценностями.</p>
+			</div>
+
+			<nav class="site-footer__nav" aria-label="Меню в подвале">
+				<ul class="site-footer__list">
+					<li><a href="#about">О сообществе</a></li>
+					<li><a href="#chapters">Отделения</a></li>
+					<li><a href="#events">Встречи</a></li>
+					<li><a href="#leaders">Лидеры</a></li>
+					<li><a href="#contact">Контакты</a></li>
+				</ul>
+			</nav>
+
+			<div class="site-footer__contacts">
+				<h2 class="site-footer__title">Связаться</h2>
+				<ul class="site-footer__contacts-list">
+					<li>
+						<a href="https://t.me/sdlh01" target="_blank" rel="noopener">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.6 4.3 2.9 11.5c-1 .4-1 1.7.1 2l4.6 1.4 1.8 5.5c.3.9 1.4 1.1 2 .4l2.5-2.6 4.7 3.5c.8.6 1.9.2 2.1-.8l3.1-15c.2-1-.8-1.9-1.7-1.5Z" fill="currentColor"/></svg>
+							Telegram-канал
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="site-footer__bottom">
+			<p>&copy; 2026 СДЛХ. Сообщество деловых людей христиан.</p>
+			<p class="site-footer__credit">Дизайн и разработка — <a href="https://sitesanddesign.ru" target="_blank" rel="noopener">СайтыиДизайн.рф</a></p>
+		</div>
+	</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/chapters-map.js"></script>
+</body>
+</html>
