@@ -1,4 +1,4 @@
-// «Слово Жизни» · Валенсия — переключатель языка RU/ES (прототип)
+// «Слово Жизни» · Валенсия — переключатель языка RU/ES/EN (прототип)
 // Перевод по точному совпадению текстовых узлов и ключевых атрибутов.
 (function () {
   "use strict";
@@ -331,6 +331,334 @@
     "Адрес уточняется · Время уточняется": "Dirección por confirmar · Hora por confirmar"
   };
 
+  var EN = {
+    "Где": "Where",
+    "дома": "at home",
+    "Адрес": "Address",
+    "Когда": "When",
+    "Салоу": "Salou",
+    "Скоро": "Coming soon",
+    "Среда": "Wednesday",
+    "Всегда": "Always",
+    "Запись": "Recording",
+    "Кто мы": "Who we are",
+    "Мадрид": "Madrid",
+    "Малага": "Málaga",
+    "Миссия": "Mission",
+    "Навыки": "Skills",
+    "О Боге": "About God",
+    "Онлайн": "Online",
+    "Пастор": "Pastor",
+    "Церкви": "Churches",
+    "(адрес)": "(address)",
+    "Видение": "Vision",
+    "Вопросы": "Questions",
+    "Главная": "Home",
+    "Испания": "Spain",
+    "Команда": "Team",
+    "Молитва": "Prayer",
+    "Новости": "News",
+    "Общение": "Community",
+    "Разделы": "Sections",
+    "Севилья": "Seville",
+    "События": "Events",
+    "Суббота": "Saturday",
+    "Четверг": "Thursday",
+    "Валенсия": "Valencia",
+    "Ваше имя": "Your name",
+    "Контакты": "Contact",
+    "Молодёжь": "Youth",
+    "О Библии": "About the Bible",
+    "О церкви": "About the church",
+    "Сарагоса": "Zaragoza",
+    "Служение": "Ministry",
+    "Служения": "Ministries",
+    "Ценности": "Values",
+    "Для детей": "For children",
+    "Отправить": "Send",
+    "Партнёрам": "Partners",
+    "Подробнее": "Learn more",
+    "Связаться": "Contact us",
+    "Служители": "Ministers",
+    "Вероучение": "Beliefs",
+    "Как прийти": "How to find us",
+    "О крещении": "About baptism",
+    "О спасении": "About salvation",
+    "Одна семья": "One family",
+    "Расписание": "Schedule",
+    "Уточняется": "To be confirmed",
+    "Воскресенье": "Sunday",
+    "Все события": "All events",
+    "Направления": "Areas",
+    "Наши церкви": "Our churches",
+    "Партнёрство": "Partnership",
+    "Прямой эфир": "Live",
+    "Ритм недели": "Weekly rhythm",
+    "Слово Жизни": "Word of Life",
+    "Фото церкви": "Church photo",
+    "Волонтёрство": "Volunteering",
+    "Для молодёжи": "For youth",
+    "Жизнь церкви": "Church life",
+    "Как смотреть": "How to watch",
+    "Написать нам": "Write to us",
+    "Наша история": "Our story",
+    "Новые города": "New cities",
+    "Первый визит": "First visit",
+    "По календарю": "By calendar",
+    "Пожертвовать": "Donate",
+    "Помощь людям": "Helping people",
+    "Прозрачность": "Transparency",
+    "Среда, 19:00": "Wednesday, 19:00",
+    "Фото пастора": "Pastor's photo",
+    "Фото события": "Event photo",
+    "e-mail церкви": "Church e-mail",
+    "Другие города": "Other cities",
+    "Живое общение": "Living community",
+    "Как добраться": "How to get there",
+    "Открыть канал": "Open channel",
+    "Открыть карту": "Open map",
+    "Пожертвование": "Donation",
+    "Пожертвования": "Donations",
+    "Узнать больше": "Learn more",
+    "Фото служения": "Service photo",
+    "Гостеприимство": "Hospitality",
+    "Когда смотреть": "When to watch",
+    "Молитва онлайн": "Prayer online",
+    "Онлайн-церковь": "Online church",
+    "Служение людям": "Serving people",
+    "Суббота, 18:00": "Saturday, 18:00",
+    "Частые вопросы": "Frequently asked questions",
+    "Четверг, 19:00": "Thursday, 19:00",
+    "Алексей Гапочка": "Alexey Gapochka",
+    "Во что мы верим": "What we believe",
+    "Где встречаемся": "Where we meet",
+    "Главная церковь": "Main church",
+    "Дата уточняется": "Date to be confirmed",
+    "Домашние группы": "Home groups",
+    "Оставить заявку": "Send a request",
+    "Оставьте заявку": "Leave a request",
+    "По набору групп": "As groups open",
+    "Служение онлайн": "Service online",
+    "Смотреть онлайн": "Watch online",
+    "Адрес уточняется": "Address to be confirmed",
+    "Библейская школа": "Bible school",
+    "Время уточняется": "Time to be confirmed",
+    "Смотреть события": "View events",
+    "Церкви в Испании": "Churches in Spain",
+    "Адреса уточняются": "Addresses to be confirmed",
+    "Безопасная оплата": "Secure payment",
+    "Библия как основа": "The Bible as our foundation",
+    "Карта Google Maps": "Google Maps map",
+    "Миссия и ценности": "Mission and values",
+    "По договорённости": "By arrangement",
+    "Поддержать Мадрид": "Support Madrid",
+    "События и новости": "Events and news",
+    "Ближайшее служение": "Next service",
+    "Воскресенье, 11:00": "Sunday, 11:00",
+    "Зачем поддерживать": "Why support",
+    "Каждое воскресенье": "Every Sunday",
+    "Как присоединиться": "How to join",
+    "Лидеры направлений": "Area leaders",
+    "Молодёжная встреча": "Youth meeting",
+    "Не только деньгами": "Not only with money",
+    "О церкви и пасторе": "About the church and pastor",
+    "Подготовка лидеров": "Leadership training",
+    "Подробнее о церкви": "More about the church",
+    "Служения и встречи": "Services and meetings",
+    "Спланировать визит": "Plan your visit",
+    "Телефон или e-mail": "Phone or e-mail",
+    "Юридический адрес:": "Legal address:",
+    "адрес в Кампаньяре": "address in Campanar",
+    "Воскресное служение": "Sunday service",
+    "Зачем мы существуем": "Why we exist",
+    "Кампаньяр, Валенсия": "Campanar, Valencia",
+    "Когда мы собираемся": "When we gather",
+    "Место, где вас ждут": "A place where you are awaited",
+    "Молитвенная встреча": "Prayer meeting",
+    "Назначение «Мадрид»": "«Madrid» designation",
+    "Поддержать служение": "Support the ministry",
+    "Поддержите служение": "Support the ministry",
+    "Служения и обучение": "Ministries and training",
+    "Смотреть на YouTube": "Watch on YouTube",
+    "Смотрите трансляцию": "Watch the broadcast",
+    "Лагеря и конференции": "Camps and conferences",
+    "Люди, которые служат": "People who serve",
+    "Оставайтесь на связи": "Stay in touch",
+    "По календарю событий": "According to the events calendar",
+    "Последние обновления": "Latest updates",
+    "Другие способы помочь": "Other ways to help",
+    "Маршрут в Google Maps": "Route in Google Maps",
+    "Отчёты о жизни церкви": "Reports on church life",
+    "Помощь и волонтёрство": "Help and volunteering",
+    "Хотите познакомиться?": "Would you like to get to know us?",
+    "Юридическое название:": "Legal name:",
+    "Вопрос или комментарий": "Question or comment",
+    "Лагерь или конференция": "Camp or conference",
+    "Присоединяйтесь к чату": "Join the chat",
+    "Узнать, как поддержать": "Find out how to support",
+    "Юридическая информация": "Legal information",
+    "Куда идут пожертвования": "Where donations go",
+    "Не можете прийти лично?": "Can't come in person?",
+    "Перейти к пожертвованию": "Go to donation",
+    "Приходите — мы вас ждём": "Come — we are waiting for you",
+    "Церковь «Слово Жизни» ·": "Word of Life Church ·",
+    "Что происходит в церкви": "What's happening in the church",
+    "Как получить отчётность?": "How to get reports?",
+    "Объявления и приглашения": "Announcements and invitations",
+    "Рядом, где бы вы ни были": "Nearby, wherever you are",
+    "Не знаете, с чего начать?": "Don't know where to start?",
+    "Партнёрам и пожертвования": "Partners and donations",
+    "Одна семья — разные города": "One family — different cities",
+    "Прямая трансляция служения": "Live broadcast of the service",
+    "Каждое воскресенье — вместе": "Every Sunday — together",
+    "Можно ли смотреть в записи?": "Can I watch the recording?",
+    "Найдите своё место в церкви": "Find your place in the church",
+    "полное название организации": "full name of the organization",
+    "Проповеди в записи на канале": "Recorded sermons on the channel",
+    "Как присоединиться к общению?": "How to join the community?",
+    "Ближайшие и регулярные события": "Upcoming and regular events",
+    "Безопасно ли жертвовать онлайн?": "Is it safe to donate online?",
+    "Частые вопросы о пожертвованиях": "Frequently asked questions about donations",
+    "Церковь «Слово Жизни» · Валенсия": "Word of Life Church · Valencia",
+    "Воскресенье, 11:00 · Среда, 19:00": "Sunday, 11:00 · Wednesday, 19:00",
+    "Детское служение во время встречи": "Children's ministry during the meeting",
+    "Кампаньяр, Валенсия (точный адрес)": "Campanar, Valencia (exact address)",
+    "Можно ли поддержать именно Мадрид?": "Can I support Madrid specifically?",
+    "Новости церкви — пример публикации": "Church news — sample post",
+    "Нужна ли регистрация, чтобы смотреть?": "Do I need to register to watch?",
+    "Онлайн-церковь — Слово Жизни, Валенсия": "Online church — Word of Life, Valencia",
+    "Пастор церкви «Слово Жизни» в Валенсии": "Pastor of the Word of Life Church in Valencia",
+    "Поддержите церковь молитвой — это важно.": "Support the church with prayer — it matters.",
+    "Молимся вместе за церковь, семьи и город.": "We pray together for the church, families and the city.",
+    "События и новости — Слово Жизни, Валенсия": "Events and news — Word of Life, Valencia",
+    "О церкви и пасторе — Слово Жизни, Валенсия": "About the church and pastor — Word of Life, Valencia",
+    "Церковь, где каждый может найти своё место": "A church where everyone can find their place",
+    "Домашние группы и встречи, где вас услышат.": "Home groups and meetings where you are heard.",
+    "Помощь, поддержка и участие в жизни города.": "Help, support and participation in the life of the city.",
+    "Служения и обучение — Слово Жизни, Валенсия": "Ministries and training — Word of Life, Valencia",
+    "В прямом эфире или в записи в удобное время.": "Live or recorded at a time that suits you.",
+    "Узнайте о встречах и жизни церкви в Севилье.": "Learn about the meetings and church life in Seville.",
+    "Особые события года для всей церкви и гостей.": "Special events of the year for the whole church and guests.",
+    "Домашние группы, молодёжь, молитва и обучение.": "Home groups, youth, prayer and training.",
+    "Встречи по домам для общения и изучения Библии.": "Meetings in homes for fellowship and Bible study.",
+    "Общайтесь и молитесь вместе с другими зрителями.": "Chat and pray together with other viewers.",
+    "Партнёрам и пожертвования — Слово Жизни, Валенсия": "Partners and donations — Word of Life, Valencia",
+    "Простое и честное учение о вере, надежде и любви.": "Simple and honest teaching about faith, hope and love.",
+    "Участие в жизни города и поддержка тех, кто рядом.": "Participation in the life of the city and support for those nearby.",
+    "Напишите нам — поможем найти домашнюю группу рядом.": "Write to us — we'll help you find a home group nearby.",
+    "Общение, игры и разговоры о вере для молодых людей.": "Fellowship, games and conversations about faith for young people.",
+    "Помогите на служениях, событиях и в служении людям.": "Help at services, events and in serving people.",
+    "Откройте дом для домашней группы или помогите гостям.": "Open your home for a home group or help guests.",
+    "Община в Сарагосе. Информация скоро появится на сайте.": "A community in Zaragoza. Information will appear on the site soon.",
+    "Только по HTTPS, через действующую платёжную страницу.": "Only via HTTPS, through an active payment page.",
+    "Время указано для Испании. Проверьте свой часовой пояс.": "The time is for Spain. Please check your time zone.",
+    "Мы свяжемся с вами и поможем спланировать первый визит.": "We'll contact you and help you plan your first visit.",
+    "Наша главная церковь и дом для многих семей в Валенсии.": "Our main church and a home for many families in Valencia.",
+    "Поддержка семей и тех, кто оказался в трудной ситуации.": "Support for families and those facing a difficult situation.",
+    "Поделитесь профессиональными навыками на пользу общине.": "Share your professional skills for the benefit of the community.",
+    "Алексей Гапочка — проповедь и общее руководство церковью.": "Alexey Gapochka — preaching and overall leadership of the church.",
+    "Прославление, проповедь, молитва и общение после встречи.": "Worship, preaching, prayer and fellowship after the meeting.",
+    "Согласен(на) на обработку данных для ответа на обращение.": "I agree to the processing of my data to respond to my request.",
+    "Выберите сумму или укажите свою на странице пожертвований.": "Choose an amount or enter your own on the donation page.",
+    "Анонсы событий, служении и встреч с указанием даты и места.": "Announcements of events, services and meetings with date and place.",
+    "Биографию и фотографию пастора согласуем с командой церкви.": "The pastor's biography and photo will be agreed with the church team.",
+    "Для Мадрида доступно отдельное назначение платежа «Мадрид».": "For Madrid, a separate payment designation «Madrid» is available.",
+    "Встречи на побережье. Напишите нам, чтобы узнать расписание.": "Meetings on the coast. Write to us to learn the schedule.",
+    "Выберите сумму — или укажите свою на странице пожертвований.": "Choose an amount — or enter your own on the donation page.",
+    "Церковь «Слово Жизни» в Валенсии — служения, общение, онлайн": "Word of Life Church in Valencia — services, community, online",
+    "Запуск и развитие церквей в Мадриде и других городах Испании.": "Launching and developing churches in Madrid and other cities of Spain.",
+    "Команда, которая отвечает за встречи, музыку, детей и порядок.": "The team responsible for meetings, music, children and order.",
+    "Церковь на юге Испании. Свяжитесь с нами, чтобы узнать детали.": "A church in southern Spain. Contact us to learn the details.",
+    "На рабочем сайте здесь будет встроенная карта с точным адресом.": "On the final site, an embedded map with the exact address will be here.",
+    "Прославление, проповедь и общение за чашкой кофе после встречи.": "Worship, preaching and fellowship over a cup of coffee after the meeting.",
+    "Наши церкви — Валенсия, Мадрид, Севилья, Малага, Сарагоса, Салоу": "Our churches — Valencia, Madrid, Seville, Málaga, Zaragoza, Salou",
+    "Фотографии и рассказы о прошедших событиях, лагерях и служениях.": "Photos and stories about past events, camps and services.",
+    "Время для тех, кто молод душой: общение, игры и разговоры о вере.": "Time for the young at heart: fellowship, games and conversations about faith.",
+    "Можно выбрать отдельное назначение для развития церкви в Мадриде.": "You can choose a separate designation for the development of the church in Madrid.",
+    "Небольшие встречи по домам для общения, молитвы и изучения Библии.": "Small meetings in homes for fellowship, prayer and Bible study.",
+    "Приходите помолиться друг за друга и за город — вместе мы сильнее.": "Come and pray for one another and for the city — together we are stronger.",
+    "Встречи, поездки и дружба для молодых людей, которые ищут большего.": "Meetings, trips and friendship for young people who are looking for more.",
+    "Здесь будет встроена трансляция (YouTube / Church Online Platform).": "The broadcast will be embedded here (YouTube / Church Online Platform).",
+    "Молодая церковь в столице Испании. Следите за новостями и встречами.": "A young church in the capital of Spain. Follow the news and meetings.",
+    "Расписание может меняться — точное время уточняйте у команды церкви.": "The schedule may change — please confirm the exact time with the church team.",
+    "Да, записи служений и проповедей публикуются на нашем YouTube-канале.": "Yes, recordings of services and sermons are published on our YouTube channel.",
+    "Наша главная церковь и дом для многих русскоязычных семей в Валенсии.": "Our main church and a home for many Russian-speaking families in Valencia.",
+    "Особые события года — время углубиться в Слово и провести его вместе.": "Special events of the year — a time to go deeper into the Word and spend it together.",
+    "Свяжитесь с нами — расскажем, как церковь отчитывается перед общиной.": "Contact us — we'll explain how the church reports to the community.",
+    "Обучение и наставничество для тех, кто готов служить и вести за собой.": "Training and mentoring for those ready to serve and lead.",
+    "Напишите нам — подскажем, какое направление подойдёт вам и вашей семье.": "Write to us — we'll suggest which area suits you and your family.",
+    "Прототип. Пунктиром отмечены данные, которые нужно подтвердить у церкви.": "Prototype. Dotted lines mark data that needs to be confirmed with the church.",
+    "Коротко о главном. Полные формулировки вероучения согласуются с церковью.": "Briefly about the essentials. The full wording of the beliefs is agreed with the church.",
+    "Помещения, оборудование и организация служений, домашних групп и событий.": "Premises, equipment and organization of services, home groups and events.",
+    "Расписание и места встреч уточняйте у команды церкви — они могут меняться.": "Please confirm schedules and meeting places with the church team — they may change.",
+    "Форма — демонстрационная. На рабочем сайте заявки приходят команде церкви.": "The form is a demo. On the final site, requests go to the church team.",
+    "Систематическое изучение Писания для тех, кто хочет расти в понимании веры.": "Systematic study of Scripture for those who want to grow in understanding the faith.",
+    "Спасение — дар Божьей благодати, который принимается верой в Иисуса Христа.": "Salvation is a gift of God's grace, received by faith in Jesus Christ.",
+    "Историю церкви и год основания уточним у команды, чтобы указать точные факты.": "We'll confirm the church's history and founding year with the team to provide exact facts.",
+    "Мы верим в единого Бога — Отца, Сына и Святого Духа, Творца и Спасителя мира.": "We believe in one God — the Father, the Son and the Holy Spirit, Creator and Savior of the world.",
+    "Да. Пожертвования проходят через защищённую платёжную страницу церкви по HTTPS.": "Yes. Donations go through the church's secure payment page via HTTPS.",
+    "Публикации с датами, местом и фотографиями. Раздел обновляется командой церкви.": "Posts with dates, place and photos. The section is updated by the church team.",
+    "Совместные молитвенные встречи — время принести Богу свои нужды и благодарность.": "Joint prayer meetings — a time to bring your needs and gratitude to God.",
+    "Смотрите служения в прямом эфире и присоединяйтесь к общению из любой точки мира.": "Watch services live and join the community from anywhere in the world.",
+    "Пастор, служители и координаторы разных направлений — реальные люди, которые рядом.": "The pastor, ministers and coordinators of various areas — real people who are nearby.",
+    "Церковь — это люди, а не здание. Мы вместе поклоняемся, растём и служим друг другу.": "The church is people, not a building. Together we worship, grow and serve one another.",
+    "Мы стремимся к прозрачности и отчитываемся перед общиной. Ниже — основные направления.": "We strive for transparency and report to the community. Below are the main areas.",
+    "Библия — Слово Божье и основа нашей веры и жизни. Мы читаем её и стремимся жить по ней.": "The Bible is the Word of God and the foundation of our faith and life. We read it and strive to live by it.",
+    "Демонстрационная кнопка. На рабочем сайте ведёт на защищённую платёжную страницу церкви.": "Demo button. On the final site, it leads to the church's secure payment page.",
+    "Приходите на служение или напишите нам — ответим на вопросы и поможем спланировать визит.": "Come to a service or write to us — we'll answer your questions and help you plan your visit.",
+    "Крещение — видимый знак веры и новой жизни во Христе, который совершается по вере человека.": "Baptism is a visible sign of faith and new life in Christ, performed according to a person's faith.",
+    "Эти данные обязательны для проверки Google Ad Grants и будут заполнены реальными значениями.": "This data is required for Google Ad Grants verification and will be filled with real values.",
+    "Помогать людям встретить Бога, расти в вере и жить по Его Слову — в церкви, семье и обществе.": "To help people meet God, grow in faith and live by His Word — in the church, family and society.",
+    "Смотрите служения в прямом эфире и присоединяйтесь к общению из любой точки мира. Вы не одни.": "Watch services live and join the community from anywhere in the world. You are not alone.",
+    "В церкви есть место для каждого. Найдите направление, где вы сможете расти, общаться и служить.": "There is a place for everyone in the church. Find an area where you can grow, connect and serve.",
+    "От воскресных встреч до домашних групп и библейской школы — у нас есть пространство для каждого.": "From Sunday services to home groups and Bible school — we have a space for everyone.",
+    "Нет. Трансляцию можно смотреть свободно. Для общения в чате может понадобиться аккаунт платформы.": "No. The broadcast can be watched freely. A platform account may be needed for the chat.",
+    "Библия как основа, искреннее поклонение, забота друг о друге и служение городу, в котором мы живём.": "The Bible as our foundation, sincere worship, care for one another and service to the city where we live.",
+    "Да. На странице пожертвований доступно отдельное назначение «Мадрид», которое видно в учёте церкви.": "Yes. On the donation page there is a separate designation «Madrid», visible in the church's accounts.",
+    "«Слово Жизни» служит в нескольких городах Испании. Выберите свой, чтобы узнать адрес и время встреч.": "Word of Life serves in several cities of Spain. Choose yours to learn the address and meeting times.",
+    "Информация по городам добавляется по мере подтверждения. Если вашего города пока нет — напишите нам.": "Information about cities is added as it is confirmed. If your city is not listed yet — write to us.",
+    "Обучение и наставничество для тех, кто готов брать ответственность и вести за собой другие служения.": "Training and mentoring for those ready to take responsibility and lead other ministries.",
+    "Систематическое изучение Писания: книги Библии, основы веры и практические темы для повседневной жизни.": "Systematic study of Scripture: books of the Bible, foundations of the faith and practical topics for everyday life.",
+    "Трансляции проходят на YouTube и в Church Online Platform. Расписание совпадает с воскресным служением.": "Broadcasts take place on YouTube and Church Online Platform. The schedule matches the Sunday service.",
+    "Совместная молитва за церковь, семьи, город и нужды друг друга. Приходите помолиться и попросить молитвы.": "Joint prayer for the church, families, the city and one another's needs. Come to pray and ask for prayer.",
+    "Точные даты и места уточняйте у команды. Здесь — структура раздела, которую церковь сможет обновлять сама.": "Please confirm exact dates and places with the team. Here is the section structure that the church will be able to update itself.",
+    "«Слово Жизни» служит в разных городах Испании. Выберите город, чтобы узнать адрес, время встреч и контакты.": "Word of Life serves in different cities of Spain. Choose a city to learn the address, meeting times and contacts.",
+    "Всё, что происходит в церкви: регулярные встречи, особые события и новости общины. Обновляет команда церкви.": "Everything happening in the church: regular meetings, special events and community news. Updated by the church team.",
+    "Русскоязычная евангельская церковь «Слово Жизни» в Валенсии. Вместе ищем Бога, растём в вере и служим людям.": "The Russian-speaking evangelical Word of Life Church in Valencia. Together we seek God, grow in faith and serve people.",
+    "Быть церковью, где каждый человек находит своё место, призвание и поддержку — независимо от языка и прошлого.": "To be a church where every person finds their place, calling and support — regardless of language or past.",
+    "Встречи для молодых людей: общение, игры, музыка и честные разговоры о вере и жизни. Здесь легко найти друзей.": "Meetings for young people: fellowship, games, music and honest conversations about faith and life. It's easy to make friends here.",
+    "Не нужно быть «идеальным» и знать всё заранее. Приходите как есть, познакомьтесь с нами и задайте любые вопросы.": "You don't need to be «perfect» or know everything in advance. Come as you are, get to know us and ask any questions.",
+    "Напишите нам через WhatsApp или оставьте заявку на главной — мы поможем найти домашнюю группу или онлайн-встречу.": "Write to us on WhatsApp or leave a request on the home page — we'll help you find a home group or an online meeting.",
+    "Церковь зарегистрирована как религиозная организация в Испании. Реквизиты и отчётность предоставляются по запросу.": "The church is registered as a religious organization in Spain. Details and reports are provided upon request.",
+    "«Слово Жизни» — это не здание, а люди. Мы вместе читаем Библию, молимся, служим друг другу и городу, в котором живём.": "Word of Life is not a building, but people. Together we read the Bible, pray, serve one another and the city where we live.",
+    "Небольшие встречи по домам, где можно ближе познакомиться, вместе помолиться и обсудить Писание в неформальной обстановке.": "Small meetings in homes where you can get to know each other better, pray together and discuss Scripture in a relaxed setting.",
+    "Особые события года: выездные лагеря, конференции и встречи, где можно глубже погрузиться в Слово и провести время вместе.": "Special events of the year: camps, conferences and meetings where you can go deeper into the Word and spend time together.",
+    "Мы развиваем служение в Валенсии и открываем новые города. Ваша поддержка помогает церкви служить людям и делиться надеждой.": "We are developing the ministry in Valencia and opening new cities. Your support helps the church serve people and share hope.",
+    "«Мы хотим, чтобы каждый, кто приходит в церковь, почувствовал себя дома и встретил Бога — не абстрактно, а в реальной жизни».": "«We want everyone who comes to church to feel at home and meet God — not abstractly, but in real life».",
+    "Пожертвования проходят через защищённую платёжную страницу церкви. Вы можете выбрать сумму и, при желании, назначение платежа.": "Donations go through the church's secure payment page. You can choose the amount and, if you wish, the payment designation.",
+    "Здесь будет текст новости с фотографиями и датой. Команда церкви сможет добавлять публикации через админ-панель без программиста.": "Here will be the news text with photos and date. The church team will be able to add posts through the admin panel without a programmer.",
+    "Мы — община людей, которые верят в Иисуса Христа и хотят жить этой верой каждый день. Рассказываем о нашей истории, миссии и людях.": "We are a community of people who believe in Jesus Christ and want to live that faith every day. We tell about our history, mission and people.",
+    "Мы — русскоязычная евангельская церковь в Валенсии. Собираемся каждую неделю, чтобы вместе искать Бога, расти в вере и поддерживать друг друга.": "We are a Russian-speaking evangelical church in Valencia. We meet every week to seek God together, grow in faith and support one another.",
+    "Алексей служит пастором церкви в Валенсии. Его служение — это проповедь Слова, забота о людях и развитие церкви, в том числе в новых городах Испании.": "Alexey serves as pastor of the church in Valencia. His ministry is preaching the Word, caring for people and developing the church, including in new cities of Spain.",
+    "Ваша поддержка помогает церкви развиваться, служить людям и открывать новые города. Пожертвования проходят через защищённую платёжную страницу церкви.": "Your support helps the church grow, serve people and open new cities. Donations go through the church's secure payment page.",
+    "Сегодня это церковь, где звучит русская речь, где рады детям и взрослым, где можно задать сложные вопросы и найти поддержку. Мы входим в семью церквей «Слово Жизни», которые служат в разных городах Испании.": "Today it is a church where Russian is spoken, where children and adults are welcome, where you can ask difficult questions and find support. We are part of the Word of Life family of churches serving in different cities of Spain.",
+    "Церковь «Слово Жизни» в Валенсии выросла из небольшой группы людей, которые собирались вместе, чтобы молиться и изучать Библию. Со временем к нам присоединялись семьи, студенты и те, кто недавно переехал в Испанию.": "The Word of Life Church in Valencia grew from a small group of people who gathered to pray and study the Bible. Over time, families, students and those who had recently moved to Spain joined us.",
+    "Метка показывает район Кампаньяр. Точный адрес уточняется — на рабочем сайте карта будет указывать на вход.": "The marker shows the Campanar district. The exact address is being confirmed — on the final site the map will point to the entrance.",
+    "Точки на карте показывают города; точные адреса уточняются и будут добавлены на рабочий сайт.": "The dots on the map show the cities; exact addresses are being confirmed and will be added to the final site.",
+    "Карта церквей": "Church map",
+    "Найдите церковь рядом": "Find a church near you",
+    "Введите город или выберите его в списке. Нажмите на город, чтобы увидеть его на карте.": "Type a city or choose it from the list. Click a city to see it on the map.",
+    "Город не найден. Напишите нам — подскажем ближайшую церковь.": "City not found. Write to us — we'll point you to the nearest church.",
+    "Телефон": "Phone",
+    "Мессенджеры": "Messengers",
+    "Не нашли свой город?": "Didn't find your city?",
+    "Напишите нам — расскажем о ближайшей церкви и поможем присоединиться.": "Write to us — we'll tell you about the nearest church and help you join.",
+    "«Слово Жизни» служит в разных городах Испании. Найдите свой город на карте или в списке — с адресом, временем встреч и контактами.": "Word of Life serves in different cities of Spain. Find your city on the map or in the list — with address, meeting times and contacts.",
+    "«Слово Жизни» служит в разных городах Испании. Выберите город, чтобы узнать адрес, время встреч и контакты.": "Word of Life serves in different cities of Spain. Choose a city to learn the address, meeting times and contacts.",
+    "Воскресенье, 11:00 · Кампаньяр, Валенсия": "Sunday, 11:00 · Campanar, Valencia",
+    "Адрес уточняется · Время уточняется": "Address to be confirmed · Time to be confirmed"
+  };
+
   var ES_ATTR = {
     "Уточняется": "Por confirmar",
     "Язык сайта": "Idioma del sitio",
@@ -356,40 +684,73 @@
     "Телефон": "Teléfono"
   };
 
+  var EN_ATTR = {
+    "Уточняется": "To be confirmed",
+    "Язык сайта": "Site language",
+    "Открыть меню": "Open menu",
+    "Номер уточняется": "Number to be confirmed",
+    "E-mail уточняется": "E-mail to be confirmed",
+    "Ссылка уточняется": "Link to be confirmed",
+    "Основная навигация": "Main navigation",
+    "Написать в WhatsApp": "Write on WhatsApp",
+    "Написать в Telegram": "Write on Telegram",
+    "Как к вам обращаться": "What should we call you?",
+    "Точный адрес уточняется": "Exact address to be confirmed",
+    "WhatsApp (номер уточняется)": "WhatsApp (number to be confirmed)",
+    "Telegram (ссылка уточняется)": "Telegram (link to be confirmed)",
+    "Слово Жизни, Валенсия — на главную": "Word of Life, Valencia — to home",
+    "Ссылка на платёжную страницу уточняется": "Link to the payment page to be confirmed",
+    "Например: планирую прийти в воскресенье с детьми": "For example: I plan to come on Sunday with children",
+    "Карта: как добраться до церкви в Валенсии": "Map: how to get to the church in Valencia",
+    "Карта церквей": "Church map",
+    "Поиск города": "Search city",
+    "Поиск города…": "Search city…",
+    "Карта: церковь в Валенсии": "Map: church in Valencia",
+    "Телефон": "Phone"
+  };
+
+  var DICT = { es: ES, en: EN };
+  var ATTR = { es: ES_ATTR, en: EN_ATTR };
+
   var originals = new WeakMap();
   var attrOriginals = new WeakMap();
   var titleOriginal = document.title;
 
-  function translateTextNode(node, toEs) {
+  function translateTextNode(node, lang) {
+    if (lang === "ru") {
+      if (originals.has(node)) node.nodeValue = originals.get(node);
+      return;
+    }
     var raw = node.nodeValue;
     if (!raw) return;
-    var key = raw.trim();
+    if (!originals.has(node)) originals.set(node, raw);
+    var src = originals.get(node);
+    var key = src.trim();
     if (!key) return;
-    if (toEs) {
-      if (!originals.has(node)) originals.set(node, raw);
-      if (Object.prototype.hasOwnProperty.call(ES, key)) {
-        var lead = (raw.match(/^\s*/) || [""])[0];
-        var trail = (raw.match(/\s*$/) || [""])[0];
-        node.nodeValue = lead + ES[key] + trail;
-      }
-    } else if (originals.has(node)) {
-      node.nodeValue = originals.get(node);
+    var dict = DICT[lang];
+    if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {
+      var lead = (src.match(/^\s*/) || [""])[0];
+      var trail = (src.match(/\s*$/) || [""])[0];
+      node.nodeValue = lead + dict[key] + trail;
+    } else {
+      node.nodeValue = src;
     }
   }
 
-  function walkText(root, toEs) {
+  function walkText(root, lang) {
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     var list = [];
     while (walker.nextNode()) list.push(walker.currentNode);
     for (var i = 0; i < list.length; i++) {
       var p = list[i].parentNode;
       if (p && (p.nodeName === "SCRIPT" || p.nodeName === "STYLE")) continue;
-      translateTextNode(list[i], toEs);
+      translateTextNode(list[i], lang);
     }
   }
 
-  function walkAttrs(root, toEs) {
+  function walkAttrs(root, lang) {
     var els = root.querySelectorAll("[placeholder],[title],[aria-label],[alt]");
+    var dict = ATTR[lang];
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       var attrs = ["placeholder", "title", "aria-label", "alt"];
@@ -397,33 +758,35 @@
         var attr = attrs[j];
         var v = el.getAttribute(attr);
         if (v == null) continue;
-        var key = v.trim();
+        if (!attrOriginals.has(el)) attrOriginals.set(el, {});
+        var store = attrOriginals.get(el);
+        if (!(attr in store)) store[attr] = v;
+        var src = store[attr];
+        if (lang === "ru") {
+          if (src != null) el.setAttribute(attr, src);
+          continue;
+        }
+        var key = src.trim();
         if (!key) continue;
-        if (toEs) {
-          if (!attrOriginals.has(el)) attrOriginals.set(el, {});
-          var store = attrOriginals.get(el);
-          if (!(attr in store)) store[attr] = v;
-          if (Object.prototype.hasOwnProperty.call(ES_ATTR, key)) {
-            el.setAttribute(attr, ES_ATTR[key]);
-          }
-        } else if (attrOriginals.has(el)) {
-          var s = attrOriginals.get(el);
-          if (attr in s) el.setAttribute(attr, s[attr]);
+        if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {
+          el.setAttribute(attr, dict[key]);
+        } else {
+          el.setAttribute(attr, src);
         }
       }
     }
   }
 
   function apply(lang) {
-    var toEs = lang === "es";
-    document.documentElement.lang = toEs ? "es" : "ru";
-    walkText(document.body, toEs);
-    walkAttrs(document.body, toEs);
+    if (lang !== "es" && lang !== "en") lang = "ru";
+    document.documentElement.lang = lang;
+    walkText(document.body, lang);
+    walkAttrs(document.body, lang);
     var tk = titleOriginal.trim();
-    document.title = toEs ? (ES[tk] || titleOriginal) : titleOriginal;
+    document.title = lang === "ru" ? titleOriginal : (DICT[lang][tk] || titleOriginal);
     document.querySelectorAll(".lang button").forEach(function (b) {
-      var isRu = b.textContent.trim().toUpperCase() === "RU";
-      b.setAttribute("aria-pressed", (toEs ? !isRu : isRu) ? "true" : "false");
+      var btnLang = b.textContent.trim().toLowerCase();
+      b.setAttribute("aria-pressed", btnLang === lang ? "true" : "false");
     });
     try { localStorage.setItem("wol-lang", lang); } catch (e) {}
   }
@@ -431,13 +794,14 @@
   function init() {
     document.querySelectorAll(".lang button").forEach(function (b) {
       b.addEventListener("click", function () {
-        var isRu = b.textContent.trim().toUpperCase() === "RU";
-        apply(isRu ? "ru" : "es");
+        var lang = b.textContent.trim().toLowerCase();
+        if (lang === "ru" || DICT[lang]) apply(lang);
       });
     });
     var saved = "ru";
     try { saved = localStorage.getItem("wol-lang") || "ru"; } catch (e) {}
-    apply(saved === "es" ? "es" : "ru");
+    if (saved !== "es" && saved !== "en") saved = "ru";
+    apply(saved);
   }
 
   if (document.readyState === "loading") {

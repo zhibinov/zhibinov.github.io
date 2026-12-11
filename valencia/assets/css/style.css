@@ -745,7 +745,7 @@ p { margin: 0 0 1em; }
   .cta-band .actions { flex-direction: row; flex-wrap: wrap; }
 }
 
-@media (max-width: 880px) {
+@media (max-width: 1000px) {
   .nav, .header-actions .lang, .header-actions .btn { display: none; }
   .nav-toggle { display: inline-flex; }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
