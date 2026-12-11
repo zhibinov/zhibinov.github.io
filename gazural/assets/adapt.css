@@ -1,0 +1,527 @@
+/* ==========================================================================
+   ТехГаз-Урал — адаптив и новые блоки поверх родного gaz.css
+   Десктоп (>=1200px) повторяет текущий сайт 1:1. Ниже — только адаптация.
+   ========================================================================== */
+
+/* Алиасы шрифтов: gaz.css использует 'Open Sans', а @font-face объявлен как 'OpenSans' */
+@font-face {
+  font-family: 'Open Sans';
+  src: url('../source/font/gaz/OpenSans.woff') format('woff'),
+       url('../source/font/gaz/OpenSans.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url('../source/font/gaz/OpenSans-Semibold.woff') format('woff'),
+       url('../source/font/gaz/OpenSans-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url('../source/font/gaz/OpenSans-Bold.woff') format('woff'),
+       url('../source/font/gaz/OpenSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.b-logo { display: inline-block; text-decoration: none; }
+.b-logo__img { vertical-align: middle; }
+.b-logo__name { white-space: nowrap; }
+.b-logo:hover, .b-logo:focus { text-decoration: none; }
+.l-header__logo .b-logo__desc { display: block; clear: both; margin-top: 2px; }
+
+/* Нижний отступ контента и гибкий подвал (контент в подвале может быть чуть выше) */
+.b-page__section_content { padding-bottom: 40px; }
+.b-footer { height: auto; min-height: 325px; }
+
+/* Подпись разработчика в подвале */
+.b-footer__sign { font-size: 12px; color: #7a8794; margin-top: 10px; }
+.b-footer__sign a { color: #1D5A9B; text-decoration: underline; }
+.b-footer__sign a:hover { text-decoration: none; }
+
+/* Левая колонка: отступы между блоками */
+.side-box { margin-bottom: 26px; }
+.side-box .b-menu-left__title { margin-bottom: 12px; }
+
+/* Активный пункт меню — фирменный зелёный акцент gazural (по ширине текста) */
+.b-navigation { overflow: hidden; }
+.b-menu-top__item.is-active .b-menu-top__link,
+.b-menu-top__link.is-active { position: relative; }
+.b-menu-top__item.is-active .b-menu-top__link::after,
+.b-menu-top__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 20px; /* убираем правый padding — полоска ровно под текстом */
+  bottom: 1px;
+  height: 3px;
+  background: #00b069;
+}
+
+/* Бургер (по умолчанию скрыт, показывается на мобильных) */
+.l-header__burger-cell { display: none; }
+.b-header__burger { display: none; }
+.header-wrap { position: relative; z-index: 50; }
+
+/* Ровная шапка: логотип, телефон и кнопка по центру ячейки */
+.b-header__main .b-table-cell { vertical-align: middle; }
+
+/* ---------- Левые блоки (структура pgs96, стиль gazural) ---------- */
+.side-box { margin-bottom: 26px; }
+.side-title {
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #1D5A9B;
+  margin: 0 0 10px;
+}
+.side-list { list-style: none; margin: 0; padding: 0; }
+.side-list li { margin-bottom: 6px; font-size: 14px; line-height: 1.35; }
+.side-list a { color: #1D5A9B; text-decoration: none; border-bottom: 1px dashed rgba(29,90,155,.5); }
+.side-list a:hover, .side-list a:focus { border-bottom-color: transparent; }
+.side-contact { font-size: 14px; margin-bottom: 9px; color: #333; line-height: 1.35; }
+.side-contact__label { color: #7a8794; }
+.side-contact a { color: #1D5A9B; text-decoration: none; }
+.side-contact a:hover { text-decoration: underline; }
+.side-note { font-size: 13px; color: #7a8794; }
+
+.side-search { display: flex; }
+.side-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  border: 1px solid #cfdde1;
+  border-right: 0;
+  padding: 0 10px;
+  font-size: 14px;
+  color: #333;
+  background: #fff;
+}
+.side-search button {
+  flex: 0 0 auto;
+  height: 36px;
+  border: 0;
+  padding: 0 14px;
+  background: #1D5A9B;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+.side-search button:hover { background: #17497d; }
+
+/* ---------- Прайс-лист ---------- */
+.b-text .price-section-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+  margin: 28px 0 10px;
+}
+.price-download { margin: 0 0 14px; }
+.price-download a {
+  color: #1D5A9B;
+  font-weight: 600;
+  border-bottom: 1px dashed #1D5A9B;
+  text-decoration: none;
+}
+.price-download a:hover { border-bottom-color: transparent; }
+.price-top-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.b-text .price-top-head h1 { margin-bottom: 6px; }
+.price-note { font-size: 14px; color: #555; margin-top: 16px; }
+.price-note a { color: #1D5A9B; }
+
+.table-gaz .gaz-gost { width: 170px; text-align: center; vertical-align: middle; }
+.table-gaz td.gaz-gost { color: #555; }
+.table-gaz td.gaz-price { white-space: nowrap; }
+
+/* ---------- Новости ---------- */
+.news-item { border-bottom: 1px solid #e2eef0; padding: 0 0 18px; margin-bottom: 18px; }
+.news-item:last-child { border-bottom: 0; }
+.news-item__date { font-size: 12px; color: #7a8794; margin-bottom: 4px; }
+.news-item h3 { font-size: 20px; margin: 0 0 6px; }
+.news-item h3 a { color: #1D5A9B; text-decoration: none; }
+.news-item h3 a:hover { text-decoration: underline; }
+.news-item p { margin: 0 0 8px; }
+.news-more { font-size: 14px; font-weight: 600; }
+.news-more a { color: #1D5A9B; border-bottom: 1px dashed #1D5A9B; text-decoration: none; }
+.news-more a:hover { border-bottom-color: transparent; }
+.news-meta { font-size: 12px; color: #7a8794; margin-bottom: 4px; }
+.news-back { margin-top: 24px; }
+
+/* ---------- Реквизиты ---------- */
+.req-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+.req-table th, .req-table td { text-align: left; padding: 9px 12px; border: 1px solid #dbe7ea; vertical-align: top; }
+.req-table th { width: 38%; background: #E9F7F8; font-weight: 600; }
+.req-table td { background: #fff; overflow-wrap: anywhere; }
+
+/* ---------- Контакты/карта ---------- */
+.map-embed {
+  margin-top: 12px;
+  border: 1px solid #dbe7ea;
+  background: #E9F7F8;
+}
+.map-embed iframe { display: block; width: 100%; height: 420px; border: 0; }
+.map-embed__actions {
+  padding: 12px 14px;
+  background: #fff;
+  border-top: 1px solid #dbe7ea;
+  display: flex;
+  justify-content: flex-end;
+}
+@media (max-width: 480px) {
+  .map-embed__actions .b-btn { width: 100%; }
+}
+
+/* ---------- Cookie-баннер (152-ФЗ / cookie-согласие) ---------- */
+.cookie-consent {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1000;
+  background: #fff;
+  border-top: 3px solid #1D5A9B;
+  box-shadow: 0 -6px 24px rgba(0,0,0,.12);
+  display: none;
+}
+.cookie-consent.is-open { display: block; }
+.cookie-consent__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #333;
+}
+.cookie-consent__text { flex: 1 1 420px; }
+.cookie-consent__text strong { color: #1D5A9B; }
+.cookie-consent__text a { color: #1D5A9B; text-decoration: underline; }
+.cookie-consent__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cookie-btn {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid #00b069;
+  border-radius: 4px;
+  background: #00b069;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cookie-btn:hover { background: #008c54; }
+.cookie-btn--ghost { background: #fff; color: #1D5A9B; border-color: #b9cfda; }
+.cookie-btn--ghost:hover { background: #f2f8fa; color: #17497d; }
+.cookie-btn--link {
+  background: transparent;
+  border-color: transparent;
+  color: #1D5A9B;
+  text-decoration: underline;
+  padding: 0 4px;
+}
+.cookie-btn--link:hover { background: transparent; color: #17497d; }
+
+.cookie-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 25, 35, .55);
+}
+.cookie-modal.is-open { display: flex; }
+.cookie-modal__dialog {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  max-height: 92vh;
+  overflow: auto;
+}
+.cookie-modal__dialog h3 { margin-top: 0; color: #1D5A9B; }
+.cookie-cat {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2eef0;
+  font-size: 14px;
+}
+.cookie-cat:last-of-type { border-bottom: 0; }
+.cookie-cat input { margin-top: 3px; }
+.cookie-cat span small { display: block; color: #7a8794; font-size: 12px; }
+.cookie-modal__actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+/* ---------- Модалка «Заказать звонок» ---------- */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(10, 25, 35, .55);
+}
+.popup-overlay.is-open { display: flex; }
+.popup-overlay .b-popup {
+  position: relative;
+  margin: auto;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+.popup-overlay .b-popup_callback { width: 600px; max-width: 100%; }
+.b-popup__title_callback { position: relative; padding-right: 48px; }
+.b-popup__group { margin-bottom: 14px; }
+.b-popup__group label { display: block; font-size: 13px; color: #555; margin-bottom: 4px; }
+.b-popup__group input,
+.b-popup__group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid #cfdde1;
+  font-size: 14px;
+  font-family: inherit;
+}
+.b-popup__group textarea { height: 90px; padding: 8px 10px; }
+.popup-close {
+  position: absolute;
+  top: 9px;
+  right: 12px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.popup-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: #777; margin: 4px 0 14px; }
+.popup-consent input { margin-top: 3px; }
+.popup-consent a { color: #1D5A9B; text-decoration: underline; }
+.popup-ok { color: #008c54; font-weight: 600; margin-top: 12px; }
+
+/* ========================= АДАПТИВ ========================= */
+
+/* Планшеты и телефоны: контейнер становится резиновым */
+@media (max-width: 1199px) {
+  .l-container {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 1200px;
+    box-sizing: border-box;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .b-header__main { padding: 10px 0; }
+  .l-header__logo { width: 44%; }
+  .l-header__contacts { padding-right: 20px; }
+}
+
+@media (max-width: 1199px) {
+  .b-header__main { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
+@media (max-width: 960px) {
+  /* Бургер */
+  .b-header__burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #d5e2e6;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .b-header__burger span { display: block; width: 22px; height: 2px; background: #1D5A9B; transition: transform .2s ease, opacity .2s ease; }
+  .b-header__burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .b-header__burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .b-header__burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .l-header__burger-cell { display: block; }
+
+  /* Выпадающее меню */
+  .b-navigation {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: auto;
+    display: none;
+    border: 0;
+    box-shadow: 0 14px 30px rgba(0,0,0,.18);
+  }
+  .b-navigation.is-open { display: block; }
+  .b-menu-top { width: 100%; }
+  .b-menu-top__layout { display: block; height: auto; overflow: visible; padding: 4px 0; }
+  .b-menu-top__item { display: block; float: none; }
+  .b-menu-top__link {
+    display: block;
+    line-height: 1.4;
+    padding: 13px 20px;
+    margin: 0;
+    white-space: normal;
+    font-size: 15px;
+    color: #fff;
+  }
+  .b-menu-top__link:hover, .b-menu-top__link:focus { background: rgba(255,255,255,.08); }
+  .b-menu-top__item.is-active .b-menu-top__link::after,
+  .b-menu-top__link.is-active::after {
+    left: 0; right: auto; top: 8px; bottom: 8px; width: 3px; height: auto;
+  }
+
+  /* Шапка сеткой: лого + бургер, ниже телефон + кнопка */
+  .b-header__main .b-table {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "logo burger" "contacts cart";
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .b-header__main .b-table-cell { display: block; width: auto !important; }
+  .l-header__logo { grid-area: logo; min-width: 0; overflow: hidden; }
+  .l-header__contacts { grid-area: contacts; text-align: left; padding-right: 0; }
+  .l-header__cart { grid-area: cart; text-align: right; width: auto !important; }
+  .l-header__burger-cell { grid-area: burger; text-align: right; }
+
+  /* Контент в одну колонку: сначала прайс, потом сайдбар */
+  .l-content__main { display: flex !important; flex-direction: column; }
+  .l-content__center { order: 1; width: 100%; }
+  .l-content__left { order: 2; width: 100% !important; padding-right: 0 !important; margin-top: 30px; }
+
+  /* Подвал */
+  .b-footer { height: auto; padding: 24px 0 28px; }
+  .b-footer .b-table { display: block; }
+  .b-footer .b-table-cell { display: block; width: auto !important; }
+  .b-footer__hr { width: auto !important; }
+  .b-menu-footer__layout { display: flex; flex-wrap: wrap; }
+  .b-menu-footer__item { float: none; }
+}
+
+@media (max-width: 640px) {
+  .b-logo img { height: 54px; }
+  .l-header__logo .b-logo { display: flex; align-items: center; gap: 8px; }
+  .l-header__logo .b-logo__name {
+    position: static;
+    top: auto;
+    padding-left: 0;
+    font-size: 24px !important;
+    white-space: nowrap;
+  }
+  .b-logo__desc { font-size: 12px; }
+  .l-header__logo .b-logo__desc { margin-top: 6px; }
+  .b-header__phone { font-size: 16px; }
+  .b-header__phone span { display: block; margin: 0; }
+  .l-header__cart { text-align: right; }
+  .b-text h1 { font-size: 24px; }
+  .b-text h2 { font-size: 20px; }
+  .l-content__left { margin-top: 24px; }
+}
+
+@media (max-width: 360px) {
+  .l-header__logo .b-logo__name { font-size: 20px !important; }
+  .b-logo img { height: 46px; }
+}
+
+/* Очень узкие экраны: телефон и кнопка — отдельными строками, чтобы ничего не сжималось */
+@media (max-width: 400px) {
+  .b-header__main .b-table {
+    grid-template-areas: "logo burger" "contacts contacts" "cart cart";
+  }
+  .l-header__cart { text-align: right; }
+}
+
+/* Таблицы прайса -> карточки на телефоне */
+@media (max-width: 720px) {
+  .table-gaz,
+  .table-gaz tbody,
+  .table-gaz tr,
+  .table-gaz th,
+  .table-gaz td { display: block; width: 100% !important; }
+  .table-gaz tr:first-child { display: none; }
+  .table-gaz > tbody > tr,
+  .table-gaz > tr {
+    background: #fff !important;
+    border: 1px solid #dbe7ea;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    padding: 4px 12px;
+  }
+  .table-gaz td {
+    border: 0 !important;
+    padding: 8px 0 !important;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    text-align: right !important;
+    border-bottom: 1px dashed #e2eef0 !important;
+  }
+  .table-gaz td:last-child { border-bottom: 0 !important; }
+  .table-gaz td:before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    color: #7a8794;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+  }
+  .table-gaz td.gaz-name { font-weight: 600; }
+}
+
+/* Реквизиты -> стек на телефоне */
+@media (max-width: 640px) {
+  .req-table, .req-table tbody, .req-table tr, .req-table th, .req-table td { display: block; width: 100% !important; }
+  .req-table tr { border-bottom: 1px solid #dbe7ea; }
+  .req-table th { border: 0; padding: 10px 12px 2px; }
+  .req-table td { border: 0; padding: 0 12px 10px; }
+}
+
+/* Cookie-баннер на телефоне */
+@media (max-width: 640px) {
+  .cookie-consent__inner { padding: 14px 16px; gap: 12px; }
+  .cookie-consent__actions { width: 100%; }
+  .cookie-btn { flex: 1 1 auto; }
+}
+
+/* ========================= ПЕЧАТЬ (PDF-прайс) ========================= */
+@media print {
+  .b-header, .b-navigation, .l-content__left, .b-footer,
+  .cookie-consent, .cookie-modal, .popup-overlay, .price-download { display: none !important; }
+  body { background: #fff; }
+  .l-container { width: auto !important; min-width: 0 !important; max-width: none !important; padding: 0 !important; }
+  .l-content__main { display: block !important; margin-top: 0 !important; }
+  .l-content__center { display: block !important; width: 100% !important; }
+  .b-text h1 { font-size: 22px; margin: 0 0 12px; }
+  .b-text .price-section-title { font-size: 16px; margin: 18px 0 8px; }
+  .table-gaz { font-size: 11px; }
+  .table-gaz th, .table-gaz td { padding: 5px 8px !important; }
+  .price-note { font-size: 11px; margin-top: 10px; }
+  .b-text a { color: #000; text-decoration: none; }
+}
