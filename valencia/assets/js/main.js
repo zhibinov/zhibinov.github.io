@@ -29,7 +29,7 @@
     if (!mapEl || !window.L) return;
 
     if (L.Icon.Default && L.Icon.Default.prototype && L.Icon.Default.prototype.options) {
-      L.Icon.Default.prototype.options.imagePath = "https://unpkg.com/leaflet@1.9.4/dist/images/";
+      L.Icon.Default.prototype.options.imagePath = "assets/vendor/leaflet/images/";
     }
 
     var map = L.map(mapEl, { scrollWheelZoom: false }).setView([40.2, -3.6], 5.2);
@@ -95,9 +95,28 @@
     }
   }
 
+  function startCitiesMap() {
+    var mapEl = document.getElementById("cities-map");
+    if (!mapEl) return;
+    if (!("IntersectionObserver" in window)) {
+      initCitiesMap();
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          observer.disconnect();
+          initCitiesMap();
+          return;
+        }
+      }
+    }, { rootMargin: "600px 0px" });
+    observer.observe(mapEl);
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initCitiesMap);
+    document.addEventListener("DOMContentLoaded", startCitiesMap);
   } else {
-    initCitiesMap();
+    startCitiesMap();
   }
 })();
