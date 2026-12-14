@@ -449,12 +449,16 @@
   .b-logo img { height: 46px; }
 }
 
-/* Очень узкие экраны: телефон и кнопка — отдельными строками, чтобы ничего не сжималось */
-@media (max-width: 400px) {
-  .b-header__main .b-table {
-    grid-template-areas: "logo burger" "contacts contacts" "cart cart";
-  }
-  .l-header__cart { text-align: right; }
+/* Узкие экраны: телефон и кнопка в одной строке, шрифт чуть меньше */
+@media (max-width: 480px) {
+  .b-header__main .b-table { gap: 8px; }
+  .b-header__phone { font-size: 15px; }
+  .b-header__phone a { white-space: nowrap; }
+  .b-btn-callback { font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .b-header__phone { font-size: 14px; }
+  .b-btn-callback { font-size: 13px; }
 }
 
 /* Таблицы прайса -> карточки на телефоне */
@@ -510,9 +514,35 @@
   .cookie-btn { flex: 1 1 auto; }
 }
 
+/* ================= Декоративный фон-полоса под шапкой ================= */
+.page-hero {
+  height: 300px;
+  background-color: #e9f7f8;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0) 45%, #fff 100%),
+    linear-gradient(to right, #fff 0%, rgba(255, 255, 255, .9) 22%, rgba(255, 255, 255, 0) 52%),
+    url('../source/images/gaz/hero-cylinders.jpg');
+  background-repeat: no-repeat;
+  background-position: center bottom, center, right center;
+  background-size: 100% 100%, 100% 100%, cover;
+}
+@media (max-width: 900px) {
+  .page-hero { height: 200px; }
+}
+@media (max-width: 560px) {
+  .page-hero {
+    height: 140px;
+    background-image:
+      linear-gradient(to bottom, rgba(255, 255, 255, 0) 50%, #fff 100%),
+      url('../source/images/gaz/hero-cylinders.jpg');
+    background-position: center bottom, right center;
+    background-size: 100% 100%, cover;
+  }
+}
+
 /* ========================= ПЕЧАТЬ (PDF-прайс) ========================= */
 @media print {
-  .b-header, .b-navigation, .l-content__left, .b-footer,
+  .b-header, .b-navigation, .l-content__left, .b-footer, .page-hero,
   .cookie-consent, .cookie-modal, .popup-overlay, .price-download { display: none !important; }
   body { background: #fff; }
   .l-container { width: auto !important; min-width: 0 !important; max-width: none !important; padding: 0 !important; }
