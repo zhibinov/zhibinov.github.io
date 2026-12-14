@@ -62,7 +62,8 @@
       layers.push(marker);
       marker.addTo(map);
 
-      item.addEventListener("click", function () {
+      item.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
         map.flyTo([lat, lng], 11, { duration: 0.8 });
         marker.openPopup();
         items.forEach(function (i) { i.classList.toggle("is-active", i === item); });

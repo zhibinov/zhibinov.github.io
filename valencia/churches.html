@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/vendor/leaflet/leaflet.js" defer></script>
@@ -45,7 +45,8 @@
           <button type="button" aria-pressed="false">ES</button>
           <button type="button" aria-pressed="false">EN</button>
         </div>
-        <a class="btn btn--primary" href="index.html#visit">Как прийти</a>
+        <a class="btn btn--outline" href="partners.html">Пожертвовать</a>
+        <a class="btn btn--ghost" href="index.html#visit">Как прийти</a>
         <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню"><span></span></button>
       </div>
     </div>
@@ -61,10 +62,11 @@
         <li><a href="about.html">О церкви</a></li>
         <li><a href="ministries.html">Служения</a></li>
         <li><a href="events.html">События</a></li>
-        <li><a href="churches.html">Наши церкви</a></li>
+        <li><a href="churches.html" aria-current="page">Наши церкви</a></li>
         <li><a href="online.html">Онлайн-церковь</a></li>
         <li><a href="partners.html">Партнёрам и пожертвования</a></li>
-        <li><a class="btn btn--primary btn--block" href="index.html#visit">Как прийти</a></li>
+        <li><a class="btn btn--primary btn--block" href="partners.html">Пожертвовать</a></li>
+        <li><a class="btn btn--ghost btn--block" href="index.html#visit">Как прийти</a></li>
       </ul>
     </div>
   </header>
@@ -96,12 +98,13 @@
               <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.5-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5s-.6-1.5-.9-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.4Z"/></svg></span><div><small>Мессенджеры</small><strong><a href="https://wa.me/34600000000" class="ph" title="Номер уточняется">WhatsApp</a> · <a href="https://t.me/" class="ph" title="Ссылка уточняется">Telegram</a></strong></div></li>
             </ul>
             <div class="hero-cta" style="margin-top:1.4em">
-              <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=Word+of+Life+Church+Valencia" target="_blank" rel="noopener">Маршрут в Google Maps</a>
+              <a class="btn btn--primary" href="church-valencia.html">Подробнее о церкви</a>
+              <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Word+of+Life+Church+Valencia" target="_blank" rel="noopener">Маршрут в Google Maps</a>
               <a class="btn btn--ghost" href="https://www.youtube.com/@wordoflivevalencia" target="_blank" rel="noopener">YouTube</a>
             </div>
           </div>
           <div>
-            <iframe class="map-frame" src="https://www.google.com/maps?q=Campanar%2C%20Valencia%2C%20Spain&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Карта: церковь в Валенсии"></iframe>
+            <iframe class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.4200,39.4400,-0.3300,39.5000&amp;layer=mapnik&amp;marker=39.4699,-0.3763" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Карта: церковь в Валенсии"></iframe>
             <p class="form-note">Метка показывает район Кампаньяр. Точный адрес уточняется — на рабочем сайте карта будет указывать на вход.</p>
           </div>
         </div>
@@ -142,6 +145,7 @@
                   <a href="https://t.me/" class="ph" title="Ссылка уточняется" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tg"/></svg></a>
                   <a href="https://www.google.com/maps/search/?api=1&query=Word+of+Life+Church+Valencia" target="_blank" rel="noopener" aria-label="Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></a>
                 </div>
+                <a class="city-list-more" href="church-valencia.html">Подробнее <span aria-hidden="true">→</span></a>
               </li>
               <li class="city-list-item" id="madrid" data-city="madrid" data-lat="40.4168" data-lng="-3.7038" data-name="Мадрид Madrid" data-popup="Próximamente · Madrid">
                 <div class="city-list-head"><strong>Мадрид</strong><span class="city-status city-status--soon">Скоро</span></div>
@@ -153,6 +157,7 @@
                   <a href="https://t.me/" class="ph" title="Ссылка уточняется" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tg"/></svg></a>
                   <a href="https://www.google.com/maps/search/?api=1&query=Word+of+Life+Church+Madrid" target="_blank" rel="noopener" aria-label="Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></a>
                 </div>
+                <a class="city-list-more" href="church-madrid.html">Подробнее <span aria-hidden="true">→</span></a>
               </li>
               <li class="city-list-item" id="seville" data-city="seville" data-lat="37.3891" data-lng="-5.9845" data-name="Севилья Sevilla" data-popup="Dirección por confirmar · Sevilla">
                 <div class="city-list-head"><strong>Севилья</strong><span class="city-status city-status--soon">Уточняется</span></div>
@@ -164,6 +169,7 @@
                   <a href="https://t.me/" class="ph" title="Ссылка уточняется" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tg"/></svg></a>
                   <a href="https://www.google.com/maps/search/?api=1&query=Word+of+Life+Church+Seville" target="_blank" rel="noopener" aria-label="Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></a>
                 </div>
+                <a class="city-list-more" href="church-seville.html">Подробнее <span aria-hidden="true">→</span></a>
               </li>
               <li class="city-list-item" id="malaga" data-city="malaga" data-lat="36.7213" data-lng="-4.4214" data-name="Малага Málaga" data-popup="Dirección por confirmar · Málaga">
                 <div class="city-list-head"><strong>Малага</strong><span class="city-status city-status--soon">Уточняется</span></div>
@@ -175,6 +181,7 @@
                   <a href="https://t.me/" class="ph" title="Ссылка уточняется" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tg"/></svg></a>
                   <a href="https://www.google.com/maps/search/?api=1&query=Word+of+Life+Church+Malaga" target="_blank" rel="noopener" aria-label="Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></a>
                 </div>
+                <a class="city-list-more" href="church-malaga.html">Подробнее <span aria-hidden="true">→</span></a>
               </li>
               <li class="city-list-item" id="zaragoza" data-city="zaragoza" data-lat="41.6488" data-lng="-0.8891" data-name="Сарагоса Zaragoza" data-popup="Dirección por confirmar · Zaragoza">
                 <div class="city-list-head"><strong>Сарагоса</strong><span class="city-status city-status--soon">Уточняется</span></div>
@@ -186,6 +193,7 @@
                   <a href="https://t.me/" class="ph" title="Ссылка уточняется" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tg"/></svg></a>
                   <a href="https://www.google.com/maps/search/?api=1&query=Word+of+Life+Church+Zaragoza" target="_blank" rel="noopener" aria-label="Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></a>
                 </div>
+                <a class="city-list-more" href="church-zaragoza.html">Подробнее <span aria-hidden="true">→</span></a>
               </li>
               <li class="city-list-item" id="salou" data-city="salou" data-lat="41.0766" data-lng="1.1440" data-name="Салоу Salou" data-popup="Dirección por confirmar · Salou">
                 <div class="city-list-head"><strong>Салоу</strong><span class="city-status city-status--soon">Уточняется</span></div>
@@ -197,6 +205,7 @@
                   <a href="https://t.me/" class="ph" title="Ссылка уточняется" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tg"/></svg></a>
                   <a href="https://www.google.com/maps/search/?api=1&query=Word+of+Life+Church+Salou" target="_blank" rel="noopener" aria-label="Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></a>
                 </div>
+                <a class="city-list-more" href="church-salou.html">Подробнее <span aria-hidden="true">→</span></a>
               </li>
             </ul>
             <p class="city-list-empty" hidden>Город не найден. Напишите нам — подскажем ближайшую церковь.</p>
@@ -209,6 +218,48 @@
     </section>
 
     <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Страницы церквей</span>
+          <h2>Выберите церковь</h2>
+          <p class="lead">На отдельной странице — расписание, фотографии, контакты и карта.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card city-card">
+            <div class="city-top"><h3>Валенсия</h3><span class="city-status city-status--main">Главная</span></div>
+            <p>Наша главная церковь и дом для многих семей в Валенсии.</p>
+            <div class="city-links"><a class="btn btn--ghost" href="church-valencia.html">Подробнее</a></div>
+          </article>
+          <article class="card city-card">
+            <div class="city-top"><h3>Мадрид</h3><span class="city-status city-status--soon">Скоро</span></div>
+            <p>Молодая церковь в столице Испании. Следите за новостями и встречами.</p>
+            <div class="city-links"><a class="btn btn--ghost" href="church-madrid.html">Подробнее</a></div>
+          </article>
+          <article class="card city-card">
+            <div class="city-top"><h3>Севилья</h3><span class="city-status city-status--soon">Уточняется</span></div>
+            <p>Узнайте о встречах и жизни церкви в Севилье.</p>
+            <div class="city-links"><a class="btn btn--ghost" href="church-seville.html">Подробнее</a></div>
+          </article>
+          <article class="card city-card">
+            <div class="city-top"><h3>Малага</h3><span class="city-status city-status--soon">Уточняется</span></div>
+            <p>Церковь на юге Испании. Свяжитесь с нами, чтобы узнать детали.</p>
+            <div class="city-links"><a class="btn btn--ghost" href="church-malaga.html">Подробнее</a></div>
+          </article>
+          <article class="card city-card">
+            <div class="city-top"><h3>Сарагоса</h3><span class="city-status city-status--soon">Уточняется</span></div>
+            <p>Община в Сарагосе. Информация скоро появится на сайте.</p>
+            <div class="city-links"><a class="btn btn--ghost" href="church-zaragoza.html">Подробнее</a></div>
+          </article>
+          <article class="card city-card">
+            <div class="city-top"><h3>Салоу</h3><span class="city-status city-status--soon">Уточняется</span></div>
+            <p>Встречи на побережье. Напишите нам, чтобы узнать расписание.</p>
+            <div class="city-links"><a class="btn btn--ghost" href="church-salou.html">Подробнее</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream2">
       <div class="container">
         <div class="cta-band">
           <div>
@@ -269,12 +320,12 @@
         <div class="footer-col">
           <h4>Церкви</h4>
           <ul>
-            <li><a href="churches.html#valencia">Валенсия</a></li>
-            <li><a href="churches.html#madrid">Мадрид</a></li>
-            <li><a href="churches.html#seville">Севилья</a></li>
-            <li><a href="churches.html#malaga">Малага</a></li>
-            <li><a href="churches.html#zaragoza">Сарагоса</a></li>
-            <li><a href="churches.html#salou">Салоу</a></li>
+            <li><a href="church-valencia.html">Валенсия</a></li>
+            <li><a href="church-madrid.html">Мадрид</a></li>
+            <li><a href="church-seville.html">Севилья</a></li>
+            <li><a href="church-malaga.html">Малага</a></li>
+            <li><a href="church-zaragoza.html">Сарагоса</a></li>
+            <li><a href="church-salou.html">Салоу</a></li>
           </ul>
         </div>
 
@@ -301,14 +352,39 @@
       </div>
     </div>
   </footer>
-  <div class="float-actions">
-    <a class="float-btn float-btn--tg ph" href="https://t.me/" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram (ссылка уточняется)">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.3-.1-.5-.6-.2L6.1 13.1 1.2 11.6c-1-.3-1-1 .2-1.5L20.6 2.9c.9-.3 1.6.2 1.3 1.4Z"/></svg>
-    </a>
-    <a class="float-btn float-btn--wa ph" href="https://wa.me/34600000000" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="WhatsApp (номер уточняется)">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.5-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5s-.6-1.5-.9-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.4Z"/></svg>
-    </a>
+  
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Использование cookie" hidden>
+    <div class="cookie-banner__text">
+      <strong>Cookie</strong>
+      <p>Мы используем cookie для работы сайта и анонимной статистики.</p>
+    </div>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn--primary" data-cookie-accept>Принять</button>
+      <button type="button" class="btn btn--ghost" data-cookie-settings>Настроить</button>
+    </div>
   </div>
+
+  <div class="cookie-modal" id="cookie-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-title" hidden>
+    <div class="cookie-modal__overlay" data-cookie-close></div>
+    <div class="cookie-modal__dialog">
+      <button type="button" class="cookie-modal__close" data-cookie-close aria-label="Закрыть">×</button>
+      <h2 id="cookie-title">Настройки cookie</h2>
+      <p>Выберите, какие cookie можно использовать. Необходимые всегда включены.</p>
+      <label class="cookie-option">
+        <input type="checkbox" checked disabled>
+        <span><strong>Необходимые</strong><small>Нужны для работы сайта.</small></span>
+      </label>
+      <label class="cookie-option">
+        <input type="checkbox" data-cookie-analytics>
+        <span><strong>Аналитика</strong><small>Помогает понять, как используется сайт.</small></span>
+      </label>
+      <div class="cookie-modal__actions">
+        <button type="button" class="btn btn--primary" data-cookie-save>Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/cookie.js" defer></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
