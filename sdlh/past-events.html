@@ -63,12 +63,20 @@
 		<div class="container">
 			<div class="past-events__toolbar" id="sdlh-past-events-toolbar">
 				<div class="past-events__filters" id="sdlh-past-events-filters" role="group" aria-label="Фильтр по году"></div>
+				<div class="past-events__city" id="sdlh-past-events-city">
+					<span class="past-events__city-label" id="sdlh-past-events-city-label">Город</span>
+					<button class="past-events__select" id="sdlh-past-events-city-toggle" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="sdlh-past-events-city-menu" aria-labelledby="sdlh-past-events-city-label sdlh-past-events-city-value">
+						<span id="sdlh-past-events-city-value">Все города</span>
+						<svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="m1 1.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					</button>
+					<ul class="past-events__city-menu" id="sdlh-past-events-city-menu" role="listbox" aria-labelledby="sdlh-past-events-city-label" hidden></ul>
+				</div>
 				<p class="past-events__count" id="sdlh-past-events-count" aria-live="polite"></p>
 			</div>
 
 			<div class="past-events__grid" id="sdlh-past-events-list"></div>
 
-			<p class="past-events__empty" id="sdlh-past-events-empty" hidden>Архив прошедших мероприятий скоро пополнится. А пока следите за жизнью сообщества в Telegram-канале.</p>
+			<p class="past-events__empty" id="sdlh-past-events-empty" hidden>По выбранным фильтрам мероприятий не найдено. Попробуйте другой год или город.</p>
 		</div>
 	</section>
 

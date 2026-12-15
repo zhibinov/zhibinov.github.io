@@ -178,10 +178,18 @@
 		}
 
 		var filters = document.getElementById('sdlh-past-events-filters');
+		var cityWrap = document.getElementById('sdlh-past-events-city');
+		var cityToggle = document.getElementById('sdlh-past-events-city-toggle');
+		var cityValue = document.getElementById('sdlh-past-events-city-value');
+		var cityMenu = document.getElementById('sdlh-past-events-city-menu');
 		var count = document.getElementById('sdlh-past-events-count');
 		var empty = document.getElementById('sdlh-past-events-empty');
 		var toolbar = document.getElementById('sdlh-past-events-toolbar');
 		var activeYear = 'all';
+		var activeCity = 'all';
+		var cityOpen = false;
+		var cityFocusIndex = 0;
+		var cityOptions = [];
 
 		if (!events.length) {
 			list.hidden = true;
@@ -191,6 +199,7 @@
 			}
 
 			if (empty) {
+				empty.textContent = 'Архив прошедших мероприятий скоро пополнится. А пока следите за жизнью сообщества в Telegram-канале.';
 				empty.hidden = false;
 			}
 
@@ -202,6 +211,7 @@
 		}
 
 		var years = [];
+		var cities = [];
 
 		events.forEach(function (event) {
 			var match = /^(\d{4})/.exec(String(event.date || ''));
@@ -209,20 +219,119 @@
 			if (match && years.indexOf(match[1]) === -1) {
 				years.push(match[1]);
 			}
+
+			String(event.city || '').split(/,\s*/).forEach(function (city) {
+				city = city.trim();
+
+				if (city && cities.indexOf(city) === -1) {
+					cities.push(city);
+				}
+			});
 		});
 
 		years.sort(function (a, b) {
 			return b.localeCompare(a);
 		});
 
+		cities.sort(function (a, b) {
+			return a.localeCompare(b, 'ru');
+		});
+
+		function eventCities(event) {
+			return String(event.city || '').split(/,\s*/).map(function (city) {
+				return city.trim();
+			}).filter(Boolean);
+		}
+
+		function updateCityUI() {
+			if (!cityToggle || !cityMenu) {
+				return;
+			}
+			var selected = cityOptions.filter(function (option) {
+				return option.value === activeCity;
+			})[0] || cityOptions[0];
+
+			if (cityValue && selected) {
+				cityValue.textContent = selected.label;
+			}
+
+			var items = cityMenu.querySelectorAll('.past-events__option');
+
+			items.forEach(function (item, i) {
+				var isSelected = item.getAttribute('data-value') === activeCity;
+				var isFocused = cityOpen && i === cityFocusIndex;
+
+				item.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+				item.classList.toggle('is-focused', isFocused);
+
+				if (isFocused) {
+					cityToggle.setAttribute('aria-activedescendant', item.id);
+				}
+			});
+
+			if (!cityOpen) {
+				cityToggle.removeAttribute('aria-activedescendant');
+			}
+		}
+
+		function setCity(value) {
+			activeCity = value || 'all';
+			updateCityUI();
+			render();
+		}
+
+		function openCityMenu() {
+			if (!cityToggle || !cityMenu || cityOpen) {
+				return;
+			}
+			cityOpen = true;
+			cityMenu.hidden = false;
+			cityToggle.setAttribute('aria-expanded', 'true');
+			cityFocusIndex = Math.max(0, cityOptions.map(function (option) {
+				return option.value;
+			}).indexOf(activeCity));
+			updateCityUI();
+			var focused = cityMenu.querySelectorAll('.past-events__option')[cityFocusIndex];
+			if (focused && focused.scrollIntoView) {
+				focused.scrollIntoView({ block: 'nearest' });
+			}
+		}
+
+		function closeCityMenu(focusToggle) {
+			if (!cityOpen || !cityToggle || !cityMenu) {
+				return;
+			}
+			cityOpen = false;
+			cityMenu.hidden = true;
+			cityToggle.setAttribute('aria-expanded', 'false');
+			cityToggle.removeAttribute('aria-activedescendant');
+			updateCityUI();
+			if (focusToggle) {
+				cityToggle.focus();
+			}
+		}
+
 		function render() {
-			var filtered = activeYear === 'all'
-				? events
-				: events.filter(function (event) {
-					return String(event.date || '').indexOf(activeYear) === 0;
-				});
+			var filtered = events.filter(function (event) {
+				var yearOk = activeYear === 'all' || String(event.date || '').indexOf(activeYear) === 0;
+
+				if (!yearOk) {
+					return false;
+				}
+
+				if (activeCity === 'all') {
+					return true;
+				}
+
+				return eventCities(event).indexOf(activeCity) !== -1;
+			});
 
 			list.innerHTML = filtered.map(cardHtml).join('');
+			list.hidden = filtered.length === 0;
+
+			if (empty) {
+				empty.hidden = filtered.length !== 0;
+			}
 
 			if (count) {
 				count.textContent = filtered.length + ' ' + plural(filtered.length, ['мероприятие', 'мероприятия', 'мероприятий']);
@@ -236,6 +345,8 @@
 					chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
 				});
 			}
+
+			updateCityUI();
 		}
 
 		if (filters) {
@@ -256,6 +367,99 @@
 
 				activeYear = chip.getAttribute('data-year') || 'all';
 				render();
+			});
+		}
+
+		if (cityWrap && cityToggle && cityMenu) {
+			cityOptions = [{ value: 'all', label: 'Все города' }].concat(cities.map(function (city) {
+				return { value: city, label: city };
+			}));
+
+			cityMenu.innerHTML = cityOptions.map(function (option, index) {
+				return '<li class="past-events__option" role="option" id="sdlh-city-opt-' + index + '" data-value="' + escapeHtml(option.value) + '" aria-selected="' + (option.value === activeCity ? 'true' : 'false') + '">' + escapeHtml(option.label) + '</li>';
+			}).join('');
+
+			cityToggle.addEventListener('click', function () {
+				if (cityOpen) {
+					closeCityMenu(false);
+				} else {
+					openCityMenu();
+				}
+			});
+
+			cityToggle.addEventListener('keydown', function (event) {
+				var itemNodes = cityMenu.querySelectorAll('.past-events__option');
+
+				if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ') {
+					event.preventDefault();
+
+					if (!cityOpen) {
+						openCityMenu();
+						return;
+					}
+
+					if (event.key === 'Enter' || event.key === ' ') {
+						if (cityOptions[cityFocusIndex]) {
+							setCity(cityOptions[cityFocusIndex].value);
+							closeCityMenu(true);
+						}
+						return;
+					}
+
+					cityFocusIndex = (cityFocusIndex + (event.key === 'ArrowDown' ? 1 : -1) + cityOptions.length) % cityOptions.length;
+					updateCityUI();
+					if (itemNodes[cityFocusIndex] && itemNodes[cityFocusIndex].scrollIntoView) {
+						itemNodes[cityFocusIndex].scrollIntoView({ block: 'nearest' });
+					}
+				} else if (event.key === 'Home' && cityOpen) {
+					event.preventDefault();
+					cityFocusIndex = 0;
+					updateCityUI();
+				} else if (event.key === 'End' && cityOpen) {
+					event.preventDefault();
+					cityFocusIndex = cityOptions.length - 1;
+					updateCityUI();
+				} else if (event.key === 'Escape' && cityOpen) {
+					event.preventDefault();
+					closeCityMenu(true);
+				} else if (event.key === 'Tab' && cityOpen) {
+					closeCityMenu(false);
+				}
+			});
+
+			cityMenu.addEventListener('click', function (event) {
+				var option = event.target.closest('.past-events__option');
+
+				if (!option) {
+					return;
+				}
+				setCity(option.getAttribute('data-value'));
+				closeCityMenu(true);
+			});
+
+			cityMenu.addEventListener('mouseover', function (event) {
+				var option = event.target.closest('.past-events__option');
+
+				if (!option) {
+					return;
+				}
+				var items = Array.prototype.slice.call(cityMenu.querySelectorAll('.past-events__option'));
+				cityFocusIndex = Math.max(0, items.indexOf(option));
+				if (cityOpen) {
+					updateCityUI();
+				}
+			});
+
+			document.addEventListener('click', function (event) {
+				if (cityOpen && cityWrap && !cityWrap.contains(event.target)) {
+					closeCityMenu(false);
+				}
+			});
+
+			document.addEventListener('keydown', function (event) {
+				if (event.key === 'Escape' && cityOpen) {
+					closeCityMenu(true);
+				}
 			});
 		}
 
@@ -420,17 +624,19 @@
 		if (allPhotos.length) {
 			var hasMany = allPhotos.length > 1;
 			html += '<div class="past-event__slider" data-slider tabindex="0" aria-label="Фотографии мероприятия">' +
-				'<div class="past-event__slides">' +
-					allPhotos.map(function (photo, index) {
-						return '<button class="past-event__slide' + (index === 0 ? ' is-active' : '') + '" type="button" data-index="' + index + '" aria-label="Открыть фото ' + (index + 1) + ' из ' + allPhotos.length + '">' +
-							'<img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(event.title || 'Мероприятие') + ' - фото ' + (index + 1) + '"' + (index === 0 ? '' : ' loading="lazy"') + '>' +
-						'</button>';
-					}).join('') +
+				'<div class="past-event__viewport">' +
+					'<div class="past-event__track">' +
+						allPhotos.map(function (photo, index) {
+							return '<button class="past-event__slide' + (index === 0 ? ' is-active' : '') + '" type="button" data-index="' + index + '" tabindex="' + (index === 0 ? '0' : '-1') + '" aria-label="Открыть фото ' + (index + 1) + ' из ' + allPhotos.length + '">' +
+								'<img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(event.title || 'Мероприятие') + ' - фото ' + (index + 1) + '"' + (index === 0 ? '' : ' loading="lazy"') + ' draggable="false">' +
+							'</button>';
+						}).join('') +
+					'</div>' +
+					(hasMany
+						? '<button class="past-event__nav past-event__nav--prev" type="button" aria-label="Предыдущее фото"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+						  '<button class="past-event__nav past-event__nav--next" type="button" aria-label="Следующее фото"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+						: '') +
 				'</div>' +
-				(hasMany
-					? '<button class="past-event__nav past-event__nav--prev" type="button" aria-label="Предыдущее фото"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-					  '<button class="past-event__nav past-event__nav--next" type="button" aria-label="Следующее фото"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
-					: '') +
 				(hasMany
 					? '<div class="past-event__slider-bar">' +
 						'<span class="past-event__counter" aria-live="polite">1 / ' + allPhotos.length + '</span>' +
@@ -460,12 +666,37 @@
 		var slider = container.querySelector('[data-slider]');
 
 		if (slider) {
+			var viewport = slider.querySelector('.past-event__viewport');
+			var track = slider.querySelector('.past-event__track');
 			var slides = slider.querySelectorAll('.past-event__slide');
 			var dots = slider.querySelectorAll('.past-event__dot');
 			var counter = slider.querySelector('.past-event__counter');
 			var prevBtn = slider.querySelector('.past-event__nav--prev');
 			var nextBtn = slider.querySelector('.past-event__nav--next');
 			var current = 0;
+			var suppressClick = false;
+
+			var getBaseOffset = function () {
+				if (!track || !viewport || !slides.length) {
+					return 0;
+				}
+				var slide = slides[current];
+				var maxOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+				return Math.min(slide.offsetLeft, maxOffset);
+			};
+
+			var position = function (animate) {
+				if (!track) {
+					return;
+				}
+				if (animate) {
+					track.classList.remove('is-dragging');
+				} else {
+					track.classList.add('is-dragging');
+				}
+				track.style.transform = 'translate3d(-' + getBaseOffset() + 'px, 0, 0)';
+			};
 
 			var goTo = function (index) {
 				if (!slides.length) {
@@ -473,10 +704,14 @@
 				}
 				current = (index + slides.length) % slides.length;
 				slides.forEach(function (slide, i) {
-					slide.classList.toggle('is-active', i === current);
+					var active = i === current;
+
+					slide.classList.toggle('is-active', active);
+					slide.setAttribute('tabindex', active ? '0' : '-1');
 				});
 				dots.forEach(function (dot, i) {
 					var active = i === current;
+
 					dot.classList.toggle('is-active', active);
 					if (active) {
 						dot.setAttribute('aria-current', 'true');
@@ -487,10 +722,18 @@
 				if (counter) {
 					counter.textContent = (current + 1) + ' / ' + slides.length;
 				}
+				position(true);
 			};
 
-			slides.forEach(function (slide) {
+			slides.forEach(function (slide, i) {
 				slide.addEventListener('click', function () {
+					if (suppressClick) {
+						return;
+					}
+					if (!slide.classList.contains('is-active')) {
+						goTo(i);
+						return;
+					}
 					if (lightbox) {
 						lightbox.open(parseInt(slide.getAttribute('data-index'), 10) || 0);
 					}
@@ -513,6 +756,9 @@
 				});
 			});
 			slider.addEventListener('keydown', function (event) {
+				if (event.target.closest('.past-event__slider-bar, .past-event__nav')) {
+					return;
+				}
 				if (event.key === 'ArrowLeft') {
 					event.preventDefault();
 					goTo(current - 1);
@@ -521,22 +767,96 @@
 					goTo(current + 1);
 				}
 			});
-			var touchStart = null;
-			slider.addEventListener('touchstart', function (event) {
-				if (event.touches && event.touches.length) {
-					touchStart = event.touches[0].clientX;
-				}
-			}, { passive: true });
-			slider.addEventListener('touchend', function (event) {
-				if (touchStart === null || !event.changedTouches || !event.changedTouches.length) {
+
+			var dragging = false;
+			var dragStartX = 0;
+			var dragStartY = 0;
+			var dragBaseOffset = 0;
+			var dragMoved = false;
+			var dragPointerId = null;
+
+			slider.addEventListener('pointerdown', function (event) {
+				if (event.button !== undefined && event.button !== 0) {
 					return;
 				}
-				var dx = event.changedTouches[0].clientX - touchStart;
-				if (Math.abs(dx) > 40) {
-					goTo(current + (dx < 0 ? 1 : -1));
+				if (event.target.closest('.past-event__nav, .past-event__dot, .past-event__slider-bar')) {
+					return;
 				}
-				touchStart = null;
-			}, { passive: true });
+				dragging = true;
+				dragMoved = false;
+				dragStartX = event.clientX;
+				dragStartY = event.clientY;
+				dragBaseOffset = getBaseOffset();
+				dragPointerId = event.pointerId;
+				track.classList.add('is-dragging');
+			});
+
+			slider.addEventListener('pointermove', function (event) {
+				if (!dragging) {
+					return;
+				}
+				var dx = event.clientX - dragStartX;
+				var dy = event.clientY - dragStartY;
+
+				if (!dragMoved) {
+					if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) {
+						return;
+					}
+					dragMoved = true;
+					if (slider.setPointerCapture && dragPointerId !== null) {
+						try {
+							slider.setPointerCapture(dragPointerId);
+						} catch (error) {
+							// ignore
+						}
+					}
+				}
+				if (event.cancelable) {
+					event.preventDefault();
+				}
+				var maxOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
+				var shift = dragBaseOffset - dx;
+
+				if (shift < 0) {
+					shift *= 0.35;
+				} else if (shift > maxOffset) {
+					shift = maxOffset + (shift - maxOffset) * 0.35;
+				}
+				track.style.transform = 'translate3d(-' + shift + 'px, 0, 0)';
+			});
+
+			var endDrag = function (event) {
+				if (!dragging) {
+					return;
+				}
+				dragging = false;
+				track.classList.remove('is-dragging');
+				var dx = (event && event.clientX !== undefined ? event.clientX : dragStartX) - dragStartX;
+
+				if (dragMoved && Math.abs(dx) > 50) {
+					goTo(current + (dx < 0 ? 1 : -1));
+				} else {
+					position(true);
+				}
+				if (dragMoved) {
+					suppressClick = true;
+					window.setTimeout(function () {
+						suppressClick = false;
+					}, 100);
+				}
+				dragMoved = false;
+			};
+
+			slider.addEventListener('pointerup', endDrag);
+			slider.addEventListener('pointercancel', endDrag);
+			window.addEventListener('resize', function () {
+				position(false);
+			});
+
+			position(false);
+			window.requestAnimationFrame(function () {
+				position(false);
+			});
 		}
 	}
 
