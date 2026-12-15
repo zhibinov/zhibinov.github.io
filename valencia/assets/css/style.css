@@ -240,7 +240,7 @@ p { margin: 0 0 1em; }
 .lang--mobile {
   display: inline-flex;
   align-self: flex-start;
-  margin: 4px 0 12px;
+  margin: 12px 24px 0;
 }
 .lang--mobile button { padding: .5em 1.1em; font-size: .9rem; }
 
@@ -916,6 +916,7 @@ body.cookie-open { overflow: hidden; }
 
 @media (max-width: 1240px) {
   .nav, .header-actions .lang, .header-actions .btn { display: none; }
+  .header-actions { margin-left: auto; }
   .nav-toggle { display: inline-flex; }
 }
 
@@ -948,6 +949,8 @@ body.cookie-open { overflow: hidden; }
 @media (max-width: 620px) {
   body { font-size: 16px; }
   .container { padding: 0 18px; }
+  .mobile-nav ul { padding-left: 18px; padding-right: 18px; }
+  .mobile-nav .lang--mobile { margin-left: 18px; margin-right: 18px; }
   .cookie-banner { bottom: 10px; width: calc(100% - 20px); padding: 14px; }
   .cookie-banner__actions { width: 100%; }
   .cookie-banner__actions .btn { flex: 1 1 auto; }
@@ -972,6 +975,8 @@ body.cookie-open { overflow: hidden; }
 
 @media (max-width: 400px) {
   .container { padding: 0 14px; }
+  .mobile-nav ul { padding-left: 14px; padding-right: 14px; }
+  .mobile-nav .lang--mobile { margin-left: 14px; margin-right: 14px; }
   .header-inner { gap: 10px; padding: 0 14px; }
   .brand-name { font-size: 1.05rem; }
   .brand-sub { font-size: .66rem; }
