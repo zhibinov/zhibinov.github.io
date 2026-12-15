@@ -54,6 +54,13 @@
   var settings = banner.querySelector("[data-cookie-settings]");
   if (settings) settings.addEventListener("click", open);
 
+  document.querySelectorAll("[data-cookie-open]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      open();
+    });
+  });
+
   var saveBtn = modal.querySelector("[data-cookie-save]");
   if (saveBtn) saveBtn.addEventListener("click", function () {
     save({ necessary: true, analytics: !!analytics.checked, ts: Date.now() });
