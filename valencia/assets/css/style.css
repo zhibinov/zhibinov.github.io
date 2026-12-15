@@ -309,8 +309,19 @@ p { margin: 0 0 1em; }
   align-items: center;
   padding: clamp(52px, 7vw, 90px) 0 clamp(60px, 8vw, 100px);
 }
-.hero h1 { margin-bottom: .35em; }
-.hero h1 .accent { color: var(--accent); }
+.hero h1, .hero h2 { margin-bottom: .35em; }
+.hero h1 .accent, .hero h2 .accent { color: var(--accent); }
+.hero h2 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); }
+
+/* ---------- Intro: video + welcome quote ---------- */
+.intro { padding: clamp(18px, 2.5vw, 32px) 0 clamp(36px, 5vw, 64px); background: var(--paper); }
+.intro-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.intro-media { min-width: 0; }
+.intro-media .video-frame { border-radius: var(--radius); }
+.intro-copy h1 { margin-bottom: .4em; font-size: clamp(1.6rem, 2.7vw, 2.3rem); }
+.intro-copy h1 .accent { color: var(--accent); }
+.welcome-lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 34em; margin: 0 0 1.6em; }
+.about-copy { max-width: 820px; }
 .hero-sub { font-size: clamp(1.06rem, 1.7vw, 1.28rem); color: var(--ink-2); max-width: 34em; margin-bottom: 1.6em; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 1.8em; }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 22px 34px; }
@@ -926,6 +937,14 @@ body.cookie-open { overflow: hidden; }
   .cities-map { height: clamp(340px, 50vh, 480px); }
 }
 
+@media (max-width: 900px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 24px; }
+  .intro-copy { text-align: center; }
+  .intro-copy .eyebrow { justify-content: center; }
+  .intro-copy h1 { font-size: clamp(1.65rem, 6.5vw, 2.2rem); }
+  .intro-copy .welcome-lead { margin: 0 auto; }
+}
+
 @media (max-width: 620px) {
   body { font-size: 16px; }
   .container { padding: 0 18px; }
@@ -957,6 +976,8 @@ body.cookie-open { overflow: hidden; }
   .brand-name { font-size: 1.05rem; }
   .brand-sub { font-size: .66rem; }
   .hero h1 { font-size: 1.85rem; }
+  .hero h2 { font-size: 1.7rem; }
+  .intro-copy h1 { font-size: 1.6rem; }
   .btn--lg { padding: 12px 18px; font-size: 14px; }
   .city-list-contacts a { width: 28px; height: 28px; }
 }

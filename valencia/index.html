@@ -70,13 +70,32 @@
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
+    <!-- INTRO: VIDEO + QUOTE -->
+    <section class="intro">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-media">
+            <video class="video-frame" controls playsinline preload="metadata" poster="assets/media/church-life.jpg" aria-label="Видео о жизни церкви «Слово Жизни» в Валенсии">
+              <source src="assets/media/church-life.mp4" type="video/mp4">
+              Ваш браузер не поддерживает видео.
+            </video>
+          </div>
+          <div class="intro-copy">
+            <span class="eyebrow">Церковь «Слово Жизни» · Валенсия</span>
+            <h1>Важно, чтобы каждый человек нашёл свой <span class="accent">духовный дом</span></h1>
+            <p class="welcome-lead">И мы будем рады, если таким домом для вас станет наша церковь.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE INFO -->
+    <section class="hero hero--below">
       <div class="container">
         <div class="hero-inner">
           <div class="hero-copy">
-            <span class="eyebrow">Церковь «Слово Жизни» · Валенсия</span>
-            <h1>Место, где вас ждут <span class="accent">дома</span></h1>
+            <span class="eyebrow">Ближайшее служение</span>
+            <h2>Место, где вас ждут <span class="accent">дома</span></h2>
             <p class="hero-sub">Мы — русскоязычная евангельская церковь в Валенсии. Собираемся каждую неделю, чтобы вместе искать Бога, расти в вере и поддерживать друг друга.</p>
             <div class="hero-cta">
               <a class="btn btn--primary btn--lg" href="#visit">Спланировать визит</a>
@@ -128,35 +147,27 @@
     <!-- ABOUT / MISSION -->
     <section class="section">
       <div class="container">
-        <div class="split">
-          <div>
-            <span class="eyebrow">О церкви</span>
-            <h2>Церковь, где каждый может найти своё место</h2>
-            <p class="lead">«Слово Жизни» — это не здание, а люди. Мы вместе читаем Библию, молимся, служим друг другу и городу, в котором живём.</p>
-            <ul class="values">
-              <li>
-                <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <div><strong>Библия как основа</strong><span>Простое и честное учение о вере, надежде и любви.</span></div>
-              </li>
-              <li>
-                <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <div><strong>Живое общение</strong><span>Домашние группы и встречи, где вас услышат.</span></div>
-              </li>
-              <li>
-                <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <div><strong>Служение людям</strong><span>Помощь, поддержка и участие в жизни города.</span></div>
-              </li>
-            </ul>
-            <a class="link-arrow" href="about.html">Подробнее о церкви
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-          <div class="split-media">
-            <video class="video-frame" controls playsinline preload="metadata" poster="assets/media/church-life.jpg" aria-label="Видео о жизни церкви «Слово Жизни» в Валенсии">
-              <source src="assets/media/church-life.mp4" type="video/mp4">
-              Ваш браузер не поддерживает видео.
-            </video>
-          </div>
+        <div class="about-copy">
+          <span class="eyebrow">О церкви</span>
+          <h2>Церковь, где каждый может найти своё место</h2>
+          <p class="lead">«Слово Жизни» — это не здание, а люди. Мы вместе читаем Библию, молимся, служим друг другу и городу, в котором живём.</p>
+          <ul class="values">
+            <li>
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div><strong>Библия как основа</strong><span>Простое и честное учение о вере, надежде и любви.</span></div>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div><strong>Живое общение</strong><span>Домашние группы и встречи, где вас услышат.</span></div>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div><strong>Служение людям</strong><span>Помощь, поддержка и участие в жизни города.</span></div>
+            </li>
+          </ul>
+          <a class="link-arrow" href="about.html">Подробнее о церкви
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </div>
       </div>
     </section>
