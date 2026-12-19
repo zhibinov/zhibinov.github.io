@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Церковь «Новый Завет» в Кирове | Расписание служений и контакты</title>
+  <meta name="description" content="Евангельская церковь «Новый Завет» в Кирове. Богослужение по воскресеньям в 11:00, вечерний молебен по средам в 19:00. ул. Профсоюзная, д. 44, вход со двора.">
+  <meta name="theme-color" content="#0067B0">
+  <meta property="og:title" content="Церковь «Новый Завет» в Кирове">
+  <meta property="og:description" content="Церковь, где каждый — часть семьи. Воскресенье 11:00, среда 19:00. ул. Профсоюзная, д. 44, Киров.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/site/congregation.jpg">
+  <meta name="author" content="СайтыиДизайн.рф">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon_novizavet.svg">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <style>
+    :root {
+      --blue: #0067B0;
+      --blue-deep: #004E88;
+      --sky: #00A0E4;
+      --navy: #071A36;
+      --gold: #E7C787;
+      --gold-deep: #D2AE6A;
+      --ink: #10233F;
+      --muted: #52657D;
+      --line: #DCE7F2;
+      --bg: #F4F9FD;
+      --white: #FFFFFF;
+      --shadow-sm: 0 10px 30px rgba(7, 26, 54, .08);
+      --shadow-lg: 0 28px 70px rgba(7, 26, 54, .16);
+      --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-body: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img, svg, iframe { max-width: 100%; }
+    img { height: auto; }
+    h1, h2, h3, p, figure, blockquote, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid rgba(0, 160, 228, .55); outline-offset: 3px; border-radius: 8px; }
+
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+    .section { position: relative; padding: clamp(64px, 7.5vw, 112px) 0; }
+    .section--soft { background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%); }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 300;
+      padding: 10px 18px; border-radius: 12px; background: var(--blue); color: #fff;
+      font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+    #main:focus { outline: none; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--blue);
+    }
+    .eyebrow::before {
+      content: ""; width: 28px; height: 2px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--sky), var(--blue));
+    }
+    .section-head { max-width: 760px; margin-bottom: clamp(30px, 4.2vw, 52px); }
+    .section-head h2 {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 3rem);
+      font-weight: 600; line-height: 1.12; letter-spacing: -.01em;
+      color: var(--navy); text-wrap: balance;
+    }
+    .section-head p { margin-top: 16px; max-width: 62ch; color: var(--muted); font-size: 1.05rem; line-height: 1.68; }
+    .section-head--center { margin-left: auto; margin-right: auto; text-align: center; }
+    .section-head--center .eyebrow { justify-content: center; }
+    .eyebrow--light { color: var(--gold); }
+    .eyebrow--light::before { background: linear-gradient(90deg, var(--gold), rgba(231, 199, 135, 0)); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 0 26px; border: 1px solid transparent; border-radius: 999px;
+      font-size: 1rem; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none;
+      cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
+      white-space: nowrap;
+    }
+    .btn--primary {
+      background: linear-gradient(135deg, var(--blue) 0%, #0060A8 100%);
+      color: #fff; box-shadow: 0 12px 26px rgba(0, 103, 176, .26);
+    }
+    .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(0, 103, 176, .34); }
+    .btn--ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn--ghost:hover { border-color: var(--sky); color: var(--blue); }
+    .btn--light { background: #fff; color: var(--blue); box-shadow: 0 12px 26px rgba(3, 18, 40, .18); }
+    .btn--light:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(3, 18, 40, .24); }
+    .btn--vk { background: var(--blue); color: #fff; }
+    .btn--vk:hover { background: var(--blue-deep); }
+    .btn--sm { min-height: 44px; padding: 0 18px; font-size: .92rem; }
+    .btn svg { flex: 0 0 auto; }
+    .btn__label { white-space: nowrap; }
+    .vk-icon { width: 20px; height: 20px; display: block; fill: currentColor; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, .92);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(220, 231, 242, .9);
+    }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 78px; }
+    .logo { flex: 0 0 auto; display: flex; align-items: center; }
+    .logo img { display: block; width: clamp(176px, 17vw, 236px); height: auto; }
+    .nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+    .nav a {
+      position: relative; display: inline-block; padding: 8px 2px;
+      font-size: .95rem; font-weight: 500; color: var(--ink); text-decoration: none; white-space: nowrap;
+      transition: color .2s ease;
+    }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
+      background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+    }
+    .nav a:hover, .nav a.is-active { color: var(--blue); }
+    .nav a:hover::after, .nav a.is-active::after { transform: scaleX(1); }
+    .header__actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+
+    .burger {
+      display: none; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line); border-radius: 14px;
+      background: #fff; cursor: pointer; position: relative; align-items: center; justify-content: center;
+    }
+    .burger span {
+      position: absolute; left: 50%; width: 20px; height: 2px; margin-left: -10px; border-radius: 2px;
+      background: var(--ink); transition: transform .25s ease, opacity .2s ease, top .25s ease;
+    }
+    .burger span:nth-child(1) { top: 15px; }
+    .burger span:nth-child(2) { top: 22px; }
+    .burger span:nth-child(3) { top: 29px; }
+    .burger.is-open span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+    .burger.is-open span:nth-child(2) { opacity: 0; }
+    .burger.is-open span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+
+    .mobile-menu {
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: #fff; border-top: 1px solid var(--line);
+      box-shadow: 0 24px 50px rgba(7, 26, 54, .16);
+      padding: 14px clamp(18px, 4vw, 32px) 24px;
+      max-height: calc(100vh - 70px); overflow-y: auto;
+    }
+    .mobile-menu[hidden] { display: none; }
+    .mobile-menu nav { display: flex; flex-direction: column; }
+    .mobile-menu nav a {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 4px; border-bottom: 1px solid var(--line);
+      font-size: 1.05rem; font-weight: 500; color: var(--ink); text-decoration: none;
+    }
+    .mobile-menu nav a.is-active { color: var(--blue); font-weight: 600; }
+    .mobile-menu .btn { width: 100%; margin-top: 18px; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: clamp(40px, 5.6vw, 84px) 0 clamp(58px, 6.5vw, 98px); }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(58% 76% at 88% 8%, rgba(0, 160, 228, .20), rgba(0, 160, 228, 0) 68%),
+        radial-gradient(48% 62% at 2% 92%, rgba(0, 103, 176, .10), rgba(0, 103, 176, 0) 70%),
+        linear-gradient(180deg, #F1F8FE 0%, #FAFDFF 58%, #FFFFFF 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image: radial-gradient(rgba(0, 103, 176, .16) 1px, transparent 1px);
+      background-size: 26px 26px;
+      -webkit-mask-image: linear-gradient(115deg, rgba(0, 0, 0, .7), transparent 46%);
+      mask-image: linear-gradient(115deg, rgba(0, 0, 0, .7), transparent 46%);
+    }
+    .hero__grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.04fr .96fr; gap: clamp(32px, 5vw, 72px); align-items: center;
+    }
+    .hero h1 {
+      margin-top: 18px;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4.35rem);
+      font-weight: 700; line-height: 1.04; letter-spacing: -.015em;
+      color: var(--navy); text-wrap: balance;
+    }
+    .hero h1 span { display: block; color: var(--blue); }
+    .hero__tagline {
+      margin-top: 12px;
+      font-family: var(--font-display); font-style: italic; font-weight: 500;
+      font-size: clamp(1.22rem, 2.1vw, 1.72rem); line-height: 1.28; color: var(--blue);
+    }
+    .hero__lead { margin-top: 20px; max-width: 56ch; color: var(--muted); font-size: 1.07rem; line-height: 1.7; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero__facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .hero__facts li {
+      display: flex; flex-direction: column; gap: 2px; padding: 10px 16px;
+      background: rgba(255, 255, 255, .84); border: 1px solid var(--line); border-radius: 14px;
+    }
+    .hero__facts span { font-size: .7rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
+    .hero__facts strong { font-size: 1.02rem; font-weight: 600; color: var(--navy); white-space: nowrap; }
+
+    .hero__media { position: relative; isolation: isolate; padding-bottom: 42px; }
+    .hero__media::before {
+      content: ""; position: absolute; z-index: -1; right: -42px; top: -46px; width: 230px; height: 230px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(231, 199, 135, .55), rgba(231, 199, 135, 0) 68%);
+    }
+    .hero__photo {
+      position: relative; overflow: hidden; aspect-ratio: 4 / 3.25;
+      border-radius: 32px; background: #D6E6F4; box-shadow: var(--shadow-lg);
+    }
+    .hero__photo::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(7, 26, 54, 0) 52%, rgba(7, 26, 54, .42) 100%);
+    }
+    .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
+    .hero__badge {
+      position: absolute; top: 18px; right: 18px;
+      padding: 8px 15px; border-radius: 999px;
+      background: rgba(7, 26, 54, .7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      color: #fff; font-size: .8rem; font-weight: 600; letter-spacing: .06em;
+    }
+    .hero__card {
+      position: absolute; left: clamp(12px, 3vw, 28px); bottom: 0;
+      display: flex; flex-direction: column; gap: 3px;
+      max-width: calc(100% - 24px); padding: 15px 20px;
+      background: #fff; border: 1px solid rgba(220, 231, 242, .9); border-radius: 20px; box-shadow: var(--shadow-sm);
+    }
+    .hero__card-label { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+    .hero__card strong { font-family: var(--font-display); font-size: 1.28rem; font-weight: 600; line-height: 1.25; color: var(--navy); }
+    .hero__card span:last-child { font-size: .88rem; color: var(--muted); }
+
+    /* About */
+    .about__grid { display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .about__title {
+      margin-top: 14px;
+      font-family: var(--font-display); font-size: clamp(1.9rem, 3.4vw, 3rem);
+      font-weight: 600; line-height: 1.12; letter-spacing: -.01em; color: var(--navy); text-wrap: balance;
+    }
+    .about__text > p { margin-top: 16px; color: var(--muted); font-size: 1.04rem; line-height: 1.7; }
+    .about__link {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 22px;
+      color: var(--blue); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(0, 103, 176, .3);
+      padding-bottom: 2px; transition: border-color .2s ease, color .2s ease;
+    }
+    .about__link:hover { color: var(--blue-deep); border-color: var(--blue-deep); }
+    .about__features { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 30px; }
+    .feature { padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 6px 18px rgba(7, 26, 54, .04); }
+    .feature__icon {
+      width: 42px; height: 42px; margin-bottom: 12px; border-radius: 13px;
+      display: grid; place-items: center; background: rgba(0, 160, 228, .1); color: var(--blue);
+    }
+    .feature__icon svg { width: 22px; height: 22px; }
+    .feature h3 { font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--navy); }
+    .feature p { margin-top: 6px; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+
+    .about__media { position: relative; }
+    .about__photo {
+      overflow: hidden; aspect-ratio: 4 / 4.35; border-radius: 28px;
+      background: #D6E6F4; box-shadow: var(--shadow-lg);
+    }
+    .about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+    .about__quote {
+      position: relative; width: min(90%, 430px); margin: -58px 0 0 auto;
+      padding: 22px 24px; background: #fff; border-radius: 20px; border-left: 4px solid var(--gold-deep);
+      box-shadow: var(--shadow-sm);
+    }
+    .about__quote blockquote {
+      font-family: var(--font-display); font-style: italic; font-weight: 500;
+      font-size: 1.12rem; line-height: 1.48; color: var(--navy);
+    }
+    .about__quote cite {
+      display: block; margin-top: 10px; font-style: normal; font-size: .74rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--blue);
+    }
+    /* Schedule */
+    .schedule {
+      overflow: hidden; color: #fff;
+      background:
+        radial-gradient(58% 76% at 88% 12%, rgba(0, 160, 228, .22), rgba(0, 160, 228, 0) 62%),
+        radial-gradient(46% 58% at 6% 98%, rgba(231, 199, 135, .13), rgba(231, 199, 135, 0) 70%),
+        linear-gradient(150deg, #0B2545 0%, var(--navy) 56%, #051227 100%);
+    }
+    .schedule .section-head h2 { color: #fff; }
+    .schedule .section-head p { color: rgba(230, 240, 250, .78); }
+    .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .service {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; gap: 12px;
+      padding: clamp(24px, 3.2vw, 38px);
+      background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 24px;
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .service::after {
+      content: ""; position: absolute; top: -70px; right: -70px; width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 160, 228, .3), rgba(0, 160, 228, 0) 70%); pointer-events: none;
+    }
+    .service__day {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold);
+    }
+    .service__day svg { width: 18px; height: 18px; }
+    .service__time {
+      font-family: var(--font-display); font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 600; line-height: 1; letter-spacing: -.01em; color: #fff;
+    }
+    .service__title { font-size: 1.32rem; font-weight: 700; line-height: 1.3; color: #fff; }
+    .service__descr { max-width: 46ch; color: rgba(230, 240, 250, .78); line-height: 1.62; }
+    .schedule__foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      margin-top: 22px; padding: 20px 24px;
+      background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); border-radius: 20px;
+    }
+    .schedule__address { display: flex; align-items: flex-start; gap: 13px; }
+    .schedule__address svg { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 3px; color: var(--gold); }
+    .schedule__address strong { display: block; font-size: 1.04rem; font-weight: 600; color: #fff; }
+    .schedule__address span { display: block; margin-top: 2px; font-size: .92rem; color: rgba(230, 240, 250, .72); }
+    .btn--outline-light { background: rgba(255, 255, 255, .08); color: #fff; border-color: rgba(255, 255, 255, .28); }
+    .btn--outline-light:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .5); }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .gallery__item {
+      position: relative; overflow: hidden; aspect-ratio: 4 / 3.05;
+      border-radius: 22px; background: #D6E6F4; box-shadow: 0 10px 26px rgba(7, 26, 54, .08);
+    }
+    .gallery__item::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(7, 26, 54, 0) 42%, rgba(7, 26, 54, .76) 100%);
+    }
+    .gallery__open {
+      position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+      padding: 0; border: 0; overflow: hidden; background: #D6E6F4; color: inherit;
+      text-decoration: none; cursor: zoom-in;
+    }
+    .gallery__open img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .65s cubic-bezier(.2, .7, .2, 1);
+    }
+    .gallery__item:hover .gallery__open img,
+    .gallery__open:focus-visible img { transform: scale(1.09); }
+    .gallery__open:focus-visible { outline: 3px solid #fff; outline-offset: -5px; border-radius: 22px; }
+    .gallery__zoom {
+      position: absolute; top: 14px; right: 14px; z-index: 2;
+      width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(7, 26, 54, .55); color: #fff; border: 1px solid rgba(255, 255, 255, .25);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      pointer-events: none; transition: background .2s ease, transform .2s ease;
+    }
+    .gallery__zoom svg { width: 18px; height: 18px; }
+    .gallery__item:hover .gallery__zoom,
+    .gallery__open:focus-visible .gallery__zoom { background: rgba(0, 103, 176, .92); transform: scale(1.06); }
+    .gallery__cap {
+      position: absolute; left: 18px; right: 18px; bottom: 15px; z-index: 2;
+      color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.35;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .35); pointer-events: none;
+    }
+    .gallery__item--pos-top img { object-position: 50% 28%; }
+    .gallery__item--pos-center img { object-position: 50% 50%; }
+    .gallery__item--pos-low img { object-position: 50% 62%; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(12px, 3vw, 32px);
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox__backdrop {
+      position: absolute; inset: 0; background: rgba(4, 13, 32, .88);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .lightbox__dialog {
+      position: relative; z-index: 1; margin: 0;
+      max-width: min(1120px, 100%); max-height: 100%;
+      display: flex; flex-direction: column;
+    }
+    .lightbox__scroll {
+      overflow: auto; max-height: calc(100vh - clamp(24px, 6vw, 64px));
+      border-radius: 22px; background: #071A36; box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    }
+    .lightbox__img {
+      display: block; margin: 0 auto; width: auto; max-width: 100%;
+      height: auto; max-height: calc(100vh - 176px); object-fit: contain;
+      border-radius: 22px 22px 0 0; background: #071A36; cursor: zoom-in;
+    }
+    .lightbox__dialog.is-zoomed .lightbox__img {
+      width: 170%; max-width: none; max-height: none; cursor: zoom-out;
+    }
+    .lightbox__cap {
+      margin: 0; padding: 14px 112px 14px 20px; min-height: 52px;
+      font-size: .95rem; font-weight: 500; line-height: 1.45;
+      color: rgba(235, 243, 252, .9); background: #071A36;
+      border-radius: 0 0 22px 22px;
+    }
+    .lightbox__close, .lightbox__zoom-btn {
+      position: absolute; top: 12px; z-index: 3;
+      width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+      border-radius: 50%; border: 1px solid rgba(255, 255, 255, .38);
+      background: rgba(7, 26, 54, .84); color: #fff; cursor: pointer;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      transition: background .2s ease, transform .2s ease;
+    }
+    .lightbox__close { right: 12px; }
+    .lightbox__zoom-btn { right: 64px; }
+    .lightbox__close:hover, .lightbox__zoom-btn:hover { background: var(--blue); transform: scale(1.05); }
+    .lightbox__close:focus-visible, .lightbox__zoom-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .lightbox__close svg, .lightbox__zoom-btn svg { width: 20px; height: 20px; }
+    body.no-scroll { overflow: hidden; }
+
+    /* Pastor */
+    .pastor__grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .pastor__photo {
+      position: relative; overflow: hidden; aspect-ratio: 4 / 4.75;
+      border-radius: 28px; background: #CDE0F1; box-shadow: var(--shadow-lg);
+    }
+    .pastor__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; display: block; }
+    .pastor__tag {
+      position: absolute; left: 18px; bottom: 18px;
+      padding: 9px 14px; border-radius: 13px;
+      background: rgba(255, 255, 255, .93); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      font-size: .8rem; font-weight: 600; color: var(--navy);
+    }
+    .pastor h2 {
+      margin-top: 14px;
+      font-family: var(--font-display); font-size: clamp(1.85rem, 3.3vw, 2.85rem);
+      font-weight: 600; line-height: 1.12; letter-spacing: -.01em; color: var(--navy); text-wrap: balance;
+    }
+    .pastor__role { margin-top: 10px; font-size: 1.06rem; font-weight: 600; color: var(--blue); }
+    .pastor__text > p { margin-top: 15px; color: var(--muted); font-size: 1.03rem; line-height: 1.7; }
+    .pastor__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+    .pastor__meta div { padding: 16px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; }
+    .pastor__meta span { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
+    .pastor__meta strong { display: block; margin-top: 4px; font-size: .98rem; font-weight: 600; line-height: 1.42; color: var(--navy); }
+
+    /* VK CTA */
+    .vk-cta { padding: 0 0 clamp(64px, 7.5vw, 112px); background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 52%, #FFFFFF 100%); }
+    .vk-cta__panel {
+      position: relative; overflow: hidden;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px;
+      padding: clamp(28px, 4.6vw, 54px);
+      border-radius: 32px; color: #fff; box-shadow: var(--shadow-lg);
+      background:
+        radial-gradient(50% 110% at 100% 0%, rgba(0, 160, 228, .5), rgba(0, 160, 228, 0) 62%),
+        linear-gradient(135deg, #0B5FA8 0%, var(--blue) 46%, #004D87 100%);
+    }
+    .vk-cta__panel::after {
+      content: ""; position: absolute; right: -90px; bottom: -130px; width: 320px; height: 320px; border-radius: 50%;
+      border: 56px solid rgba(255, 255, 255, .07); pointer-events: none;
+    }
+    .vk-cta__left { position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; max-width: 720px; }
+    .vk-cta__icon {
+      flex: 0 0 auto; width: 64px; height: 64px; display: grid; place-items: center;
+      border-radius: 20px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22);
+    }
+    .vk-cta__icon svg { width: 34px; height: 34px; fill: #fff; }
+    .vk-cta h2 {
+      font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 600; line-height: 1.15; color: #fff; text-wrap: balance;
+    }
+    .vk-cta p { margin-top: 8px; color: rgba(255, 255, 255, .84); line-height: 1.62; }
+    .vk-cta .btn { position: relative; z-index: 1; }
+
+    /* Contacts */
+    .contacts { background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%); }
+    .contacts__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(22px, 3.6vw, 44px); align-items: stretch; }
+    .contacts__list { display: flex; flex-direction: column; gap: 14px; }
+    .contact-card {
+      display: flex; align-items: flex-start; gap: 15px;
+      padding: 19px 21px; background: #fff; border: 1px solid var(--line); border-radius: 20px;
+      box-shadow: 0 8px 22px rgba(7, 26, 54, .05);
+    }
+    .contact-card__icon {
+      flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px;
+      display: grid; place-items: center; background: rgba(0, 103, 176, .08); color: var(--blue);
+    }
+    .contact-card__icon svg { width: 22px; height: 22px; }
+    .contact-card h3 { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .contact-card address { margin-top: 5px; font-style: normal; font-weight: 500; line-height: 1.5; color: var(--navy); }
+    .contact-card p { margin-top: 5px; font-weight: 500; line-height: 1.5; color: var(--navy); }
+    .contact-card p + p { margin-top: 8px; }
+    .contact-card p strong { display: block; font-weight: 600; }
+    .contact-card small { display: block; margin-top: 3px; font-size: .9rem; color: var(--muted); }
+    .contact-card a { color: var(--blue); font-weight: 600; text-decoration: none; }
+    .contact-card a:hover { text-decoration: underline; }
+    .contact-card .contact-card__map-link { display: inline-block; margin-top: 8px; font-size: .92rem; }
+    .contacts__map {
+      position: relative; min-height: 430px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 24px; background: #E4EDF5; box-shadow: var(--shadow-sm);
+    }
+    .contacts__map-canvas { position: absolute; inset: 0; z-index: 0; background: #E4EDF5; }
+    .contacts__map .leaflet-container { font-family: var(--font-body); background: #E4EDF5; }
+    .contacts__map-fallback {
+      position: absolute; inset: 0; margin: 0; padding: 24px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      background: #E4EDF5; color: var(--blue); font-weight: 600;
+    }
+    .church-marker { background: transparent; border: 0; }
+    .church-marker__pin { display: block; width: 42px; height: 52px; filter: drop-shadow(0 8px 14px rgba(7, 26, 54, .35)); }
+    .leaflet-popup-content-wrapper { border-radius: 16px; box-shadow: var(--shadow-sm); }
+    .leaflet-popup-content { margin: 14px 16px; font-family: var(--font-body); font-size: .9rem; line-height: 1.5; color: var(--ink); }
+    .leaflet-popup-content strong { display: block; margin-bottom: 4px; color: var(--navy); font-size: .95rem; }
+    .leaflet-container a { color: var(--blue); }
+    .leaflet-container a.leaflet-popup-close-button { color: #52657D; font-size: 22px; }
+    .leaflet-control-attribution { font-size: 11px; line-height: 1.5; background: rgba(255, 255, 255, .86); color: #33465E; }
+    .contacts__map .leaflet-control-attribution { margin: 0 8px 8px 0; padding: 2px 8px; border-radius: 8px; }
+    .leaflet-control-zoom a { color: var(--navy); }
+    .leaflet-bar a:focus-visible { outline: 3px solid rgba(0, 160, 228, .55); outline-offset: 2px; }
+
+    /* Footer */
+    .site-footer { background: var(--navy); color: rgba(235, 243, 252, .78); padding: clamp(48px, 5.5vw, 68px) 0 28px; }
+    .footer__top { display: grid; grid-template-columns: 1.35fr .75fr .95fr 1fr; gap: clamp(26px, 3.4vw, 44px); }
+    .footer__brand img { display: block; width: 228px; max-width: 100%; height: auto; }
+    .footer__brand p { margin-top: 16px; max-width: 36ch; font-size: .95rem; line-height: 1.7; }
+    .footer__title { margin-bottom: 14px; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    .footer__col a, .footer__col p { display: block; color: rgba(235, 243, 252, .82); font-size: .95rem; line-height: 1.7; text-decoration: none; }
+    .footer__col a:hover { color: #fff; }
+    .footer__col p strong { font-weight: 600; color: #fff; }
+    .footer__col p + p { margin-top: 8px; }
+    .footer__col a.footer__vk { display: inline-flex; align-items: center; gap: 9px; margin-top: 10px; }
+    .footer__vk .vk-icon { width: 18px; height: 18px; }
+    .footer__bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+      margin-top: 40px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12);
+      font-size: .82rem; line-height: 1.6; color: rgba(235, 243, 252, .56);
+    }
+    .footer__credit a {
+      color: rgba(235, 243, 252, .82); text-decoration: underline;
+      text-decoration-color: rgba(235, 243, 252, .35); text-underline-offset: 3px;
+      transition: color .2s ease, text-decoration-color .2s ease;
+    }
+    .footer__credit a:hover { color: #fff; text-decoration-color: #fff; }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .header__inner { gap: 16px; }
+      .nav { gap: 15px; }
+      .nav a { font-size: .9rem; }
+    }
+    @media (max-width: 980px) {
+      html { scroll-padding-top: 78px; }
+      .nav { display: none; }
+      .burger { display: inline-flex; }
+      .header__inner { min-height: 70px; }
+      .logo img { width: 196px; }
+      .hero__grid, .about__grid, .pastor__grid { grid-template-columns: minmax(0, 1fr); }
+      .hero__grid { gap: 42px; }
+      .hero__media { max-width: 680px; width: 100%; margin: 0 auto; }
+      .about__media { max-width: 560px; width: 100%; margin: 0 auto; }
+      .pastor__photo { max-width: 460px; width: 100%; margin: 0 auto; }
+      .contacts__grid { grid-template-columns: minmax(0, 1fr); }
+      .contacts__map { min-height: 380px; }
+      .footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer__brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 760px) {
+      .services { grid-template-columns: minmax(0, 1fr); }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .about__quote { width: min(94%, 430px); margin-top: -44px; }
+    }
+    @media (max-width: 600px) {
+      .logo img { width: 172px; }
+      .header__actions .btn--vk { width: 46px; min-height: 46px; padding: 0; border-radius: 14px; }
+      .header__actions .btn--vk .btn__label { display: none; }
+      .hero__actions .btn { width: 100%; }
+      .hero__photo { aspect-ratio: 4 / 3.4; border-radius: 24px; }
+      .hero__badge { top: 12px; right: 12px; padding: 7px 12px; font-size: .74rem; }
+      .hero__card { padding: 13px 16px; border-radius: 16px; }
+      .hero__card strong { font-size: 1.18rem; }
+      .hero__facts { gap: 8px; }
+      .hero__facts li { flex: 1 1 calc(50% - 4px); padding: 9px 12px; }
+      .hero__facts li:last-child { flex-basis: 100%; }
+      .about__features { grid-template-columns: minmax(0, 1fr); }
+      .gallery { grid-template-columns: minmax(0, 1fr); }
+      .gallery__item { aspect-ratio: 4 / 2.9; }
+      .pastor__meta { grid-template-columns: minmax(0, 1fr); }
+      .schedule__foot { padding: 18px; }
+      .schedule__foot .btn { width: 100%; }
+      .vk-cta__left { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .vk-cta .btn { width: 100%; }
+      .contacts__map { min-height: 320px; border-radius: 20px; }
+      .footer__top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .footer__bottom { flex-direction: column; }
+    }
+    @media (max-width: 380px) {
+      .logo img { width: 154px; }
+      .header__inner { gap: 10px; }
+      .hero h1 { font-size: 2.05rem; }
+      .service__time { font-size: 3.4rem; }
+      .about__quote { width: 100%; margin-top: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к&nbsp;содержимому</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="Церковь «Новый Завет» в Кирове — на главную">
+        <img src="assets/logo_novizavet.svg" alt="Церковь «Новый Завет»: церковь, где каждый — часть семьи" width="1000" height="183">
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#about">О церкви</a>
+        <a href="#schedule">Расписание</a>
+        <a href="#life">Жизнь церкви</a>
+        <a href="#pastor">Пастор</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--vk btn--sm" href="https://vk.ru/novizavetkirov" target="_blank" rel="noopener noreferrer" aria-label="Мы во ВКонтакте, группа церкви (откроется в новой вкладке)">
+          <svg class="vk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.193c.136-.148.132-.427.132-.427s-.02-1.304.583-1.496c.594-.19 1.37 1.27 2.186 1.835.617.427 1.085.334 1.085.334l2.18-.03s1.14-.072.599-.973c-.044-.073-.315-.667-1.621-1.887-1.366-1.278-1.183-1.107.462-3.393.999-1.381 1.398-2.224 1.273-2.585-.119-.344-.854-.253-.854-.253l-2.455.015s-.182-.025-.317.056c-.132.079-.217.262-.217.262s-.389 1.04-.907 1.925c-1.094 1.874-1.532 1.973-1.71 1.856-.417-.27-.313-1.086-.313-1.667 0-1.814.273-2.57-.528-2.765-.262-.064-.454-.106-1.124-.113-.86-.009-1.588.003-2 .205-.275.135-.487.434-.358.451.16.021.521.098.712.359.246.335.238 1.088.238 1.088s.141 2.147-.33 2.413c-.323.181-.768-.189-1.722-1.886-.489-.85-.858-1.79-.858-1.79s-.071-.176-.2-.271c-.155-.115-.372-.151-.372-.151l-2.334.015s-.35.01-.479.163c-.114.136-.009.417-.009.417s1.826 4.293 3.895 6.457c1.896 1.983 4.05 1.852 4.05 1.852l.958-.012z"/></svg>
+          <span class="btn__label">ВКонтакте</span>
+        </a>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Мобильная навигация">
+        <a href="#about">О церкви</a>
+        <a href="#schedule">Расписание</a>
+        <a href="#life">Жизнь церкви</a>
+        <a href="#pastor">Пастор</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn btn--vk" href="https://vk.ru/novizavetkirov" target="_blank" rel="noopener noreferrer">
+        <svg class="vk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.193c.136-.148.132-.427.132-.427s-.02-1.304.583-1.496c.594-.19 1.37 1.27 2.186 1.835.617.427 1.085.334 1.085.334l2.18-.03s1.14-.072.599-.973c-.044-.073-.315-.667-1.621-1.887-1.366-1.278-1.183-1.107.462-3.393.999-1.381 1.398-2.224 1.273-2.585-.119-.344-.854-.253-.854-.253l-2.455.015s-.182-.025-.317.056c-.132.079-.217.262-.217.262s-.389 1.04-.907 1.925c-1.094 1.874-1.532 1.973-1.71 1.856-.417-.27-.313-1.086-.313-1.667 0-1.814.273-2.57-.528-2.765-.262-.064-.454-.106-1.124-.113-.86-.009-1.588.003-2 .205-.275.135-.487.434-.358.451.16.021.521.098.712.359.246.335.238 1.088.238 1.088s.141 2.147-.33 2.413c-.323.181-.768-.189-1.722-1.886-.489-.85-.858-1.79-.858-1.79s-.071-.176-.2-.271c-.155-.115-.372-.151-.372-.151l-2.334.015s-.35.01-.479.163c-.114.136-.009.417-.009.417s1.826 4.293 3.895 6.457c1.896 1.983 4.05 1.852 4.05 1.852l.958-.012z"/></svg>
+        Мы&nbsp;во&nbsp;ВКонтакте
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow">Киров · Евангельская&nbsp;церковь</p>
+          <h1 id="hero-title">Церковь <span>«Новый Завет»</span></h1>
+          <p class="hero__tagline">церковь, где&nbsp;каждый&nbsp;—&nbsp;часть&nbsp;семьи</p>
+          <p class="hero__lead">Мы&nbsp;собираемся каждую неделю, чтобы вместе читать Библию, молиться и&nbsp;поддерживать друг друга. Приходите как&nbsp;есть: вас&nbsp;здесь ждут.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#schedule">Расписание служений</a>
+            <a class="btn btn--ghost" href="https://vk.ru/novizavetkirov" target="_blank" rel="noopener noreferrer">Мы&nbsp;во&nbsp;ВКонтакте</a>
+          </div>
+          <ul class="hero__facts" aria-label="Коротко о служениях">
+            <li><span>Воскресенье</span><strong>11:00</strong></li>
+            <li><span>Среда</span><strong>19:00</strong></li>
+            <li><span>Адрес</span><strong>Профсоюзная, 44</strong></li>
+          </ul>
+        </div>
+
+        <div class="hero__media">
+          <figure class="hero__photo">
+            <img src="assets/site/congregation.jpg" alt="Прихожане церкви «Новый Завет» на воскресном богослужении в Кирове" width="1800" height="1200" fetchpriority="high">
+          </figure>
+          <span class="hero__badge">г. Киров</span>
+          <div class="hero__card">
+            <span class="hero__card-label">Воскресное служение</span>
+            <strong>11:00</strong>
+            <span>ул.&nbsp;Профсоюзная, 44</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__text">
+          <p class="eyebrow">О церкви</p>
+          <h2 class="about__title" id="about-title">Евангельская церковь в&nbsp;Кирове</h2>
+          <p>Церковь «Новый Завет» входит в&nbsp;состав Российской Церкви христиан веры евангельской (пятидесятников). Наше вероучение основано на&nbsp;Библии: канонических книгах Священного Писания Ветхого и&nbsp;Нового Заветов.</p>
+          <p>Мы&nbsp;собираемся, чтобы поклоняться Богу, изучать Его Слово, молиться друг за&nbsp;друга и&nbsp;служить людям. В&nbsp;церкви каждый может найти поддержку, друзей и&nbsp;ответы на&nbsp;важные вопросы.</p>
+
+          <div class="about__features">
+            <div class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M12 7v6M9.5 9.2h5"/></svg>
+              </div>
+              <h3>Библия</h3>
+              <p>Основа веры и&nbsp;жизни церкви.</p>
+            </div>
+            <div class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.6C19 15.5 12 20 12 20Z"/></svg>
+              </div>
+              <h3>Молитва</h3>
+              <p>Поддержим в&nbsp;любой ситуации.</p>
+            </div>
+            <div class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.3c2.8.2 5 2.6 5 5.7"/></svg>
+              </div>
+              <h3>Семья</h3>
+              <p>Церковь, где&nbsp;каждый — часть&nbsp;семьи.</p>
+            </div>
+          </div>
+
+          <a class="about__link" href="https://vk.ru/novizavetkirov" target="_blank" rel="noopener noreferrer">Новости и&nbsp;анонсы во&nbsp;ВКонтакте</a>
+        </div>
+
+        <div class="about__media">
+          <figure class="about__photo">
+            <img src="assets/site/prayer.jpg" alt="Пастор молится за прихожанина перед служением в церкви «Новый Завет»" width="1400" height="2100" loading="lazy">
+          </figure>
+          <div class="about__quote">
+            <blockquote>«Пойдите по&nbsp;дорогам и&nbsp;изгородям и&nbsp;убедите прийти, чтобы наполнился дом Мой».</blockquote>
+            <cite>Евангелие от&nbsp;Луки 14:23</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--light">Расписание</p>
+          <h2 id="schedule-title">Служения каждую неделю</h2>
+          <p>Мы&nbsp;встречаемся два раза в&nbsp;неделю. Приходите на&nbsp;богослужение или молебен: вам&nbsp;будут рады.</p>
+        </div>
+
+        <div class="services">
+          <article class="service">
+            <p class="service__day">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+              Воскресенье
+            </p>
+            <p class="service__time">11:00</p>
+            <h3 class="service__title">Богослужение</h3>
+            <p class="service__descr">Прославление, проповедь и&nbsp;общение. Каждое воскресенье в&nbsp;11:00.</p>
+          </article>
+
+          <article class="service">
+            <p class="service__day">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+              Среда
+            </p>
+            <p class="service__time">19:00</p>
+            <h3 class="service__title">Вечерний молебен</h3>
+            <p class="service__descr">Время вместе помолиться, послушать Слово и&nbsp;поддержать друг друга посреди недели.</p>
+          </article>
+        </div>
+
+        <div class="schedule__foot">
+          <div class="schedule__address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div>
+              <strong>ул.&nbsp;Профсоюзная, д.&nbsp;44</strong>
+              <span>г. Киров, 1 этаж, вход со&nbsp;двора здания</span>
+            </div>
+          </div>
+          <a class="btn btn--outline-light btn--sm" href="#contacts">Как добраться</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="life" aria-labelledby="life-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">Жизнь церкви</p>
+          <h2 id="life-title">Богослужения, молитва и&nbsp;общение</h2>
+          <p>Несколько кадров из&nbsp;жизни общины: служения, прославление, молитва и&nbsp;совместные праздники. Больше фотографий и&nbsp;видео смотрите во&nbsp;ВКонтакте.</p>
+        </div>
+
+        <div class="gallery">
+          <figure class="gallery__item gallery__item--pos-top">
+            <a class="gallery__open" href="assets/site/worship.jpg" aria-label="Открыть фото «Прославление» крупнее">
+              <img src="assets/site/worship.jpg" alt="Музыкант прославляет Бога с гитарой на служении церкви" width="1100" height="1467" loading="lazy">
+              <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>
+            </a>
+            <figcaption class="gallery__cap">Прославление</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--pos-top">
+            <a class="gallery__open" href="assets/site/sermon.jpg" aria-label="Открыть фото «Проповедь» крупнее">
+              <img src="assets/site/sermon.jpg" alt="Проповедник с микрофоном у кафедры на богослужении" width="1400" height="934" loading="lazy">
+              <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>
+            </a>
+            <figcaption class="gallery__cap">Проповедь</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--pos-low">
+            <a class="gallery__open" href="assets/site/fellowship.jpg" aria-label="Открыть фото «Общение за столом» крупнее">
+              <img src="assets/site/fellowship.jpg" alt="Прихожане церкви за праздничным столом на Празднике Жатвы" width="1100" height="1467" loading="lazy">
+              <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>
+            </a>
+            <figcaption class="gallery__cap">Общение за&nbsp;столом</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--pos-low">
+            <a class="gallery__open" href="assets/site/harvest.jpg" aria-label="Открыть фото «Праздник Жатвы» крупнее">
+              <img src="assets/site/harvest.jpg" alt="Участница праздника Жатвы у стола с урожаем и тыквами" width="1100" height="1461" loading="lazy">
+              <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>
+            </a>
+            <figcaption class="gallery__cap">Праздник Жатвы</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--pos-center">
+            <a class="gallery__open" href="assets/site/music.jpg" aria-label="Открыть фото «Музыкальное служение» крупнее">
+              <img src="assets/site/music.jpg" alt="Музыкант с гитарой на сцене во время служения" width="1100" height="1650" loading="lazy">
+              <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>
+            </a>
+            <figcaption class="gallery__cap">Музыкальное служение</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--pos-center">
+            <a class="gallery__open" href="assets/site/youth.jpg" aria-label="Открыть фото «Молодёжь церкви» крупнее">
+              <img src="assets/site/youth.jpg" alt="Молодёжь церкви на совместной встрече на природе" width="1280" height="960" loading="lazy">
+              <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>
+            </a>
+            <figcaption class="gallery__cap">Молодёжь церкви</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="pastor" aria-labelledby="pastor-title">
+      <div class="container pastor__grid">
+        <figure class="pastor__photo">
+          <img src="assets/speakers/redkin.jpg" alt="Виталий Евгеньевич Редькин, старший пастор церкви «Новый Завет» в Кирове" width="1080" height="1620" loading="lazy">
+          <figcaption class="pastor__tag">г. Киров</figcaption>
+        </figure>
+
+        <div class="pastor__text">
+          <p class="eyebrow">Пастор</p>
+          <h2 id="pastor-title">Виталий Евгеньевич Редькин</h2>
+          <p class="pastor__role">Старший пастор церкви «Новый Завет» в&nbsp;Кирове</p>
+          <p>Виталий Евгеньевич Редькин служит старшим пастором церкви «Новый Завет» в&nbsp;Кирове. Он&nbsp;проповедует, наставляет церковь и&nbsp;помогает людям расти в&nbsp;вере.</p>
+          <p>Церковь входит в&nbsp;состав Российской Церкви христиан веры евангельской (пятидесятников). Мы&nbsp;будем рады познакомиться с&nbsp;вами на&nbsp;богослужении.</p>
+
+          <div class="pastor__meta">
+            <div>
+              <span>Церковь</span>
+              <strong>«Новый Завет», г. Киров</strong>
+            </div>
+            <div>
+              <span>Союз</span>
+              <strong>РЦХВЕ (пятидесятники)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="vk-cta" aria-labelledby="vk-title">
+      <div class="container">
+        <div class="vk-cta__panel">
+          <div class="vk-cta__left">
+            <div class="vk-cta__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12.785 16.241s.288-.032.436-.193c.136-.148.132-.427.132-.427s-.02-1.304.583-1.496c.594-.19 1.37 1.27 2.186 1.835.617.427 1.085.334 1.085.334l2.18-.03s1.14-.072.599-.973c-.044-.073-.315-.667-1.621-1.887-1.366-1.278-1.183-1.107.462-3.393.999-1.381 1.398-2.224 1.273-2.585-.119-.344-.854-.253-.854-.253l-2.455.015s-.182-.025-.317.056c-.132.079-.217.262-.217.262s-.389 1.04-.907 1.925c-1.094 1.874-1.532 1.973-1.71 1.856-.417-.27-.313-1.086-.313-1.667 0-1.814.273-2.57-.528-2.765-.262-.064-.454-.106-1.124-.113-.86-.009-1.588.003-2 .205-.275.135-.487.434-.358.451.16.021.521.098.712.359.246.335.238 1.088.238 1.088s.141 2.147-.33 2.413c-.323.181-.768-.189-1.722-1.886-.489-.85-.858-1.79-.858-1.79s-.071-.176-.2-.271c-.155-.115-.372-.151-.372-.151l-2.334.015s-.35.01-.479.163c-.114.136-.009.417-.009.417s1.826 4.293 3.895 6.457c1.896 1.983 4.05 1.852 4.05 1.852l.958-.012z"/></svg>
+            </div>
+            <div>
+              <h2 id="vk-title">Будьте на&nbsp;связи</h2>
+              <p>Анонсы служений, фотографии и&nbsp;новости церкви. Присоединяйтесь к&nbsp;нашей группе во&nbsp;ВКонтакте.</p>
+            </div>
+          </div>
+          <a class="btn btn--light" href="https://vk.ru/novizavetkirov" target="_blank" rel="noopener noreferrer">Перейти в&nbsp;группу</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Контакты</p>
+          <h2 id="contacts-title">Ждём вас в&nbsp;гости</h2>
+          <p>Приходите на&nbsp;служения в&nbsp;Кирове. Если вы&nbsp;у&nbsp;нас впервые, вход находится со&nbsp;двора здания.</p>
+        </div>
+
+        <div class="contacts__grid">
+          <div class="contacts__list">
+            <div class="contact-card">
+              <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </div>
+              <div>
+                <h3>Адрес</h3>
+                <address>г. Киров, ул.&nbsp;Профсоюзная, д.&nbsp;44</address>
+                <small>1 этаж, вход со&nbsp;двора здания</small>
+                <a class="contact-card__map-link" href="https://yandex.ru/maps/?rtext=~58.6146947%2C49.6741584&amp;rtt=auto" target="_blank" rel="noopener noreferrer">Проложить маршрут</a>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/></svg>
+              </div>
+              <div>
+                <h3>Служения</h3>
+                <p><strong>Воскресенье, 11:00</strong> Богослужение</p>
+                <p><strong>Среда, 19:00</strong> Вечерний молебен</p>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.193c.136-.148.132-.427.132-.427s-.02-1.304.583-1.496c.594-.19 1.37 1.27 2.186 1.835.617.427 1.085.334 1.085.334l2.18-.03s1.14-.072.599-.973c-.044-.073-.315-.667-1.621-1.887-1.366-1.278-1.183-1.107.462-3.393.999-1.381 1.398-2.224 1.273-2.585-.119-.344-.854-.253-.854-.253l-2.455.015s-.182-.025-.317.056c-.132.079-.217.262-.217.262s-.389 1.04-.907 1.925c-1.094 1.874-1.532 1.973-1.71 1.856-.417-.27-.313-1.086-.313-1.667 0-1.814.273-2.57-.528-2.765-.262-.064-.454-.106-1.124-.113-.86-.009-1.588.003-2 .205-.275.135-.487.434-.358.451.16.021.521.098.712.359.246.335.238 1.088.238 1.088s.141 2.147-.33 2.413c-.323.181-.768-.189-1.722-1.886-.489-.85-.858-1.79-.858-1.79s-.071-.176-.2-.271c-.155-.115-.372-.151-.372-.151l-2.334.015s-.35.01-.479.163c-.114.136-.009.417-.009.417s1.826 4.293 3.895 6.457c1.896 1.983 4.05 1.852 4.05 1.852l.958-.012z"/></svg>
+              </div>
+              <div>
+                <h3>ВКонтакте</h3>
+                <p><a href="https://vk.ru/novizavetkirov" target="_blank" rel="noopener noreferrer">vk.ru/novizavetkirov</a></p>
+                <small>Анонсы, фото и&nbsp;новости церкви</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="contacts__map">
+            <div class="contacts__map-canvas" id="map" role="region" aria-label="Карта: церковь «Новый Завет» в Кирове, ул. Профсоюзная, 44"></div>
+            <noscript>
+              <p class="contacts__map-fallback">
+                <a href="https://www.openstreetmap.org/?mlat=58.6146947&amp;mlon=49.6741584#map=18/58.61469/49.67416" target="_blank" rel="noopener noreferrer">Открыть карту в&nbsp;OpenStreetMap</a>
+              </p>
+            </noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="assets/logo_novizavet_white.svg" alt="Церковь «Новый Завет» в Кирове" width="1000" height="183">
+          <p>Церковь «Новый Завет» в&nbsp;Кирове. Церковь, где&nbsp;каждый&nbsp;—&nbsp;часть&nbsp;семьи.</p>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__title">Разделы</h3>
+          <a href="#about">О церкви</a>
+          <a href="#schedule">Расписание</a>
+          <a href="#life">Жизнь церкви</a>
+          <a href="#pastor">Пастор</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__title">Служения</h3>
+          <p><strong>Воскресенье, 11:00</strong><br>Богослужение</p>
+          <p><strong>Среда, 19:00</strong><br>Вечерний молебен</p>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__title">Контакты</h3>
+          <p>г. Киров,<br>ул.&nbsp;Профсоюзная, д.&nbsp;44,<br>1 этаж, вход со&nbsp;двора</p>
+          <a class="footer__vk" href="https://vk.ru/novizavetkirov" target="_blank" rel="noopener noreferrer">
+            <svg class="vk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.193c.136-.148.132-.427.132-.427s-.02-1.304.583-1.496c.594-.19 1.37 1.27 2.186 1.835.617.427 1.085.334 1.085.334l2.18-.03s1.14-.072.599-.973c-.044-.073-.315-.667-1.621-1.887-1.366-1.278-1.183-1.107.462-3.393.999-1.381 1.398-2.224 1.273-2.585-.119-.344-.854-.253-.854-.253l-2.455.015s-.182-.025-.317.056c-.132.079-.217.262-.217.262s-.389 1.04-.907 1.925c-1.094 1.874-1.532 1.973-1.71 1.856-.417-.27-.313-1.086-.313-1.667 0-1.814.273-2.57-.528-2.765-.262-.064-.454-.106-1.124-.113-.86-.009-1.588.003-2 .205-.275.135-.487.434-.358.451.16.021.521.098.712.359.246.335.238 1.088.238 1.088s.141 2.147-.33 2.413c-.323.181-.768-.189-1.722-1.886-.489-.85-.858-1.79-.858-1.79s-.071-.176-.2-.271c-.155-.115-.372-.151-.372-.151l-2.334.015s-.35.01-.479.163c-.114.136-.009.417-.009.417s1.826 4.293 3.895 6.457c1.896 1.983 4.05 1.852 4.05 1.852l.958-.012z"/></svg>
+            vk.ru/novizavetkirov
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Церковь «Новый Завет» в&nbsp;Кирове</span>
+        <span class="footer__credit">Разработка сайта: <a href="https://sitesanddesign.ru" target="_blank" rel="noopener noreferrer">СайтыиДизайн.рф</a></span>
+        <span>Российская Церковь христиан веры евангельской (пятидесятников)</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox__backdrop"></div>
+    <figure class="lightbox__dialog" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+      <button class="lightbox__zoom-btn" type="button" aria-label="Увеличить фото" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>
+      </button>
+      <button class="lightbox__close" type="button" aria-label="Закрыть просмотр">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="lightbox__scroll">
+        <img class="lightbox__img" id="lightbox-img" src="" alt="">
+        <figcaption class="lightbox__cap" id="lightbox-cap"></figcaption>
+      </div>
+    </figure>
+  </div>
+
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      var burger = document.getElementById('burger');
+      var menu = document.getElementById('mobile-menu');
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+      var anchors = Array.prototype.slice.call(document.querySelectorAll('a[href^="#"]'));
+
+      function setMenu(open) {
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        burger.classList.toggle('is-open', open);
+        menu.hidden = !open;
+      }
+
+      burger.addEventListener('click', function () {
+        setMenu(menu.hidden);
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !menu.hidden) {
+          setMenu(false);
+          burger.focus();
+        }
+      });
+
+      document.addEventListener('click', function (event) {
+        if (!menu.hidden && !header.contains(event.target)) {
+          setMenu(false);
+        }
+      });
+
+      anchors.forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (!menu.hidden) setMenu(false);
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 980 && !menu.hidden) setMenu(false);
+      });
+
+      var ids = ['about', 'schedule', 'life', 'pastor', 'contacts'];
+      var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      var mobileLinks = Array.prototype.slice.call(document.querySelectorAll('.mobile-menu nav a[href^="#"]'));
+
+      function setActive(id) {
+        navLinks.concat(mobileLinks).forEach(function (link) {
+          var on = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('is-active', on);
+          if (on) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      function clearActive() {
+        navLinks.concat(mobileLinks).forEach(function (link) {
+          link.classList.remove('is-active');
+          link.removeAttribute('aria-current');
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        var ratios = {};
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            ratios[entry.target.id] = entry.isIntersecting ? entry.intersectionRatio : 0;
+          });
+          var best = null;
+          var bestRatio = 0;
+          ids.forEach(function (id) {
+            if (ratios[id] > bestRatio) {
+              best = id;
+              bestRatio = ratios[id];
+            }
+          });
+          if (best) setActive(best);
+        }, { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.08, 0.25, 0.5, 0.75, 1] });
+        sections.forEach(function (section) { observer.observe(section); });
+
+        var topObserver = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) clearActive();
+        }, { rootMargin: '0px 0px -70% 0px' });
+        topObserver.observe(document.querySelector('.hero'));
+      }
+
+      // Lightbox для галереи: открытие фото, зум, закрытие, фокус
+      var lightbox = document.getElementById('lightbox');
+      var lightboxDialog = lightbox.querySelector('.lightbox__dialog');
+      var lightboxScroll = lightbox.querySelector('.lightbox__scroll');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCap = document.getElementById('lightbox-cap');
+      var lightboxClose = lightbox.querySelector('.lightbox__close');
+      var lightboxZoom = lightbox.querySelector('.lightbox__zoom-btn');
+      var lastFocus = null;
+
+      function setZoom(on) {
+        lightboxDialog.classList.toggle('is-zoomed', on);
+        lightboxZoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+        lightboxZoom.setAttribute('aria-label', on ? 'Уменьшить фото' : 'Увеличить фото');
+        if (on) {
+          lightboxScroll.scrollLeft = Math.max(0, Math.round((lightboxScroll.scrollWidth - lightboxScroll.clientWidth) / 2));
+          lightboxScroll.scrollTop = 0;
+        }
+      }
+
+      function openLightbox(link) {
+        var img = link.querySelector('img');
+        var cap = link.closest('.gallery__item').querySelector('.gallery__cap');
+        lastFocus = link;
+        lightboxImg.src = link.getAttribute('href') || img.getAttribute('src');
+        lightboxImg.alt = img.getAttribute('alt') || '';
+        lightboxCap.textContent = cap ? cap.textContent : '';
+        lightboxDialog.setAttribute('aria-label', 'Фото: ' + (cap ? cap.textContent : ''));
+        setZoom(false);
+        lightbox.hidden = false;
+        document.body.classList.add('no-scroll');
+        lightboxScroll.scrollTop = 0;
+        lightboxScroll.scrollLeft = 0;
+        lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.classList.remove('no-scroll');
+        lightboxImg.removeAttribute('src');
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll('.gallery__open')).forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          openLightbox(link);
+        });
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxZoom.addEventListener('click', function () {
+        setZoom(!lightboxDialog.classList.contains('is-zoomed'));
+      });
+      lightboxImg.addEventListener('click', function () {
+        setZoom(!lightboxDialog.classList.contains('is-zoomed'));
+      });
+      lightbox.addEventListener('click', function (event) {
+        if (event.target === lightbox || event.target.classList.contains('lightbox__backdrop')) {
+          closeLightbox();
+        }
+      });
+      document.addEventListener('keydown', function (event) {
+        if (lightbox.hidden) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeLightbox();
+          return;
+        }
+        if (event.key === 'Tab') {
+          var focusables = [lightboxZoom, lightboxClose];
+          var index = focusables.indexOf(document.activeElement);
+          event.preventDefault();
+          var next;
+          if (event.shiftKey) {
+            next = index <= 0 ? focusables.length - 1 : index - 1;
+          } else {
+            next = index === focusables.length - 1 ? 0 : index + 1;
+          }
+          focusables[next].focus();
+        }
+      });
+
+      // Карта Leaflet на тайлах OpenStreetMap: без рекламы и кнопки пожертвований
+      function initMap() {
+        var mapEl = document.getElementById('map');
+        if (!mapEl || typeof window.L === 'undefined') return;
+        var map = L.map(mapEl, { scrollWheelZoom: false, attributionControl: true, zoomControl: false });
+        L.control.zoom({ zoomInTitle: 'Приблизить карту', zoomOutTitle: 'Отдалить карту' }).addTo(map);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'
+        }).addTo(map);
+        map.attributionControl.setPrefix(false);
+        var icon = L.divIcon({
+          className: 'church-marker',
+          html: '<svg class="church-marker__pin" viewBox="0 0 42 52" width="42" height="52" aria-hidden="true" focusable="false"><path d="M21 0C9.4 0 0 9.4 0 21c0 15.2 21 31 21 31s21-15.8 21-31C42 9.4 32.6 0 21 0Z" fill="#0067B0"/><circle cx="21" cy="21" r="13" fill="#FFFFFF"/><path d="M21 11.5v19M13.5 19.5h15" stroke="#071A36" stroke-width="3" stroke-linecap="round"/></svg>',
+          iconSize: [42, 52],
+          iconAnchor: [21, 51],
+          popupAnchor: [0, -46]
+        });
+        var marker = L.marker([58.6146947, 49.6741584], {
+          icon: icon,
+          title: 'Церковь «Новый Завет», ул. Профсоюзная, 44',
+          alt: 'Церковь «Новый Завет» на карте'
+        }).addTo(map);
+        marker.bindPopup('<strong>Церковь «Новый Завет»</strong>ул.&nbsp;Профсоюзная, д.&nbsp;44<br>1 этаж, вход со&nbsp;двора');
+        map.setView([58.6146947, 49.6741584], 17);
+        window.addEventListener('resize', function () { map.invalidateSize(); });
+        setTimeout(function () { map.invalidateSize(); }, 400);
+      }
+      initMap();
+    })();
+  </script>
+</body>
+</html>
